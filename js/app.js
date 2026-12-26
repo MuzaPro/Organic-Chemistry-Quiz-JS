@@ -11,7 +11,7 @@ const channel = document.querySelector('.channel');
 
 let busy = true;      // a sequence is playing
 let solved = false;   // the current question has been answered correctly
-let results = [];     // one entry per finished question: true if solved
+let explained = [];   // wrong cards the player has been told about in this question
 
 const middle = (element) => {
     const r = element.getBoundingClientRect();
@@ -20,7 +20,6 @@ const middle = (element) => {
 
 /* ---------- Level and progress, remembered on this device ---------- */
 
-const LEVEL_SIZE = 20;
 const recall = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
@@ -28,21 +27,66 @@ const remember = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private window: play on without it */ }
 };
 
-let level = recall('quiz-level', 'starter');
-let solvedIds = recall('quiz-solved', {});   // question ids per level, last solved at the end
+const TOPICS = {
+    substitution: 'Substitution & elimination', alkenes: 'Alkenes & alkynes', carbonyls: 'Carbonyls & acids', aromatics: 'Aromatics',
+    nitrogen: 'Nitrogen', redox: 'Redox', medicine: 'Drugs & biology'
+};
+const SMALLEST_TOPIC = 3;   // fewer questions than this don't make a round
 
-const showLevels = () => {
-    document.querySelectorAll('#levels input').forEach(input => {
-        input.checked = input.value === level;
-        const count = (solvedIds[input.value] || []).length;
-        input.parentElement.querySelector('i').textContent = `${count} of ${LEVEL_SIZE} solved`;
-        input.parentElement.style.setProperty('--done', count / LEVEL_SIZE);
-    });
+let level = recall('quiz-level', 'starter');
+let topic = recall('quiz-topic', 'all');     // 'all', 'mistakes', 'arrows' or one of TOPICS
+let solvedIds = recall('quiz-solved', []);   // last solved at the end
+if (!Array.isArray(solvedIds)) solvedIds = Object.values(solvedIds).flat();   // it used to be one list per level
+let missed = recall('quiz-missed', {});      // question id: the day it went wrong
+let savedIds = recall('quiz-saved', []);     // bookmarked questions, in the order they were saved
+
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+const missedIds = () => Object.keys(missed).sort((a, b) => missed[a] - missed[b]);
+
+const rememberSolved = (id) => {
+    solvedIds = [...solvedIds.filter(other => other !== id), id];
+    remember('quiz-solved', solvedIds);
+};
+const rememberMissed = (id, isMissed) => {
+    if (isMissed) missed[id] = today();
+    else delete missed[id];
+    remember('quiz-missed', missed);
 };
 
-const rememberSolved = ({ id }) => {
-    solvedIds[level] = [...(solvedIds[level] || []).filter(other => other !== id), id];
-    remember('quiz-solved', solvedIds);
+// Which questions a topic stands for, at the chosen level
+const choiceFor = (name) =>
+    name === 'all' ? { level } :
+    name === 'mistakes' ? { ids: missedIds() } :
+    name === 'arrows' ? { ids: Electrons.ids } : { topic: name, level };
+
+const showChoices = () => {
+    const isSolved = ({ id }) => solvedIds.includes(id);
+    const mistakes = missedIds().length;
+    const size = (name) => QuizEngine.findQuestions(choiceFor(name)).length;
+    const usable = (name) => name in TOPICS ? size(name) >= SMALLEST_TOPIC : size(name) > 0;
+    if (!usable(topic)) topic = 'all';
+    
+    document.querySelectorAll('#levels input').forEach(input => {
+        const questions = QuizEngine.findQuestions({ level: input.value });
+        const count = questions.filter(isSolved).length;
+        input.checked = input.value === level;
+        input.parentElement.querySelector('i').textContent = `${count} of ${questions.length} solved`;
+        input.parentElement.style.setProperty('--done', count / questions.length);
+    });
+    $('levels').classList.toggle('idle', topic === 'mistakes' || topic === 'arrows');
+    
+    const chips = [['all', 'All topics'], ...(mistakes ? [['mistakes', `My mistakes (${mistakes})`]] : []), ['arrows', 'Push electrons'], ...Object.entries(TOPICS)];
+    $('topics').innerHTML = chips.map(([name, label]) => `<label><input type="radio" name="topic" value="${name}"
+        ${name === topic ? 'checked' : ''} ${usable(name) ? '' : 'disabled'}><span>${label.replace('&', '&amp;')}</span></label>`).join('');
+    
+    const questions = QuizEngine.findQuestions(choiceFor(topic));
+    const solvedText = `${questions.length} questions, ${questions.filter(isSolved).length} solved`;
+    $('topic-note').textContent =
+        topic === 'all' ? 'Pick a topic, or mix them all' :
+        topic === 'mistakes' ? 'Reactions you missed or skipped' :
+        topic === 'arrows' ? 'Solve it, then draw the arrows yourself' :
+        level === 'starter' ? solvedText : `Starter to ${level}: ${solvedText}`;
+    $('saved-btn').textContent = savedIds.length ? `Saved reactions (${savedIds.length})` : 'Saved reactions';
 };
 
 /* ---------- Molecules ---------- */
@@ -110,7 +154,7 @@ const drawDial = (dial, { value, total, won, turn }) => {
     const arc = (radius, from, length, name) => `<circle class="${name}" cx="60" cy="60" r="${radius}" pathLength="360"
         ${name === 'ticks' ? '' : `stroke-dasharray="${length} 360" stroke-dashoffset="${-from}"`}/>`;
     dial.querySelector('svg').innerHTML = arc(55, 0, 0, 'ticks')
-        + Array.from({ length: total }, (_, i) => arc(44.5, i * span + 1.5, span - 3, `seg${won[i] ? ' won' : ''}`)).join('');
+        + Array.from({ length: total }, (_, i) => arc(44.5, i * span + 1.5, span - 3, `seg${won[i] ? ` ${won[i]}` : ''}`)).join('');
     dial.querySelector('.dimple').style.setProperty('--turn', `${-135 + 270 * turn}deg`);
     const [first, second] = dial.querySelectorAll('b');
     first.textContent = value;
@@ -120,31 +164,31 @@ const drawDial = (dial, { value, total, won, turn }) => {
 const updateProgress = () => {
     const current = QuizEngine.getCurrentQuestionNumber();
     const total = QuizEngine.getTotalQuestions();
-    const right = results.filter(Boolean).length;
-    drawDial($('progress'), { value: current + 1, total, won: results, turn: (current + .5) / total });
-    $('progress').setAttribute('aria-label', `Question ${current + 1} of ${total}, ${right} solved`);
+    drawDial($('progress'), { value: current + 1, total, won: QuizEngine.getResults(), turn: (current + .5) / total });
+    $('progress').setAttribute('aria-label', `Question ${current + 1} of ${total}, ${QuizEngine.getScore()} solved`);
 };
 
 const updateButtons = () => {
     const ready = [...wells].every(keyIn);
-    const last = QuizEngine.getCurrentQuestionNumber() === QuizEngine.getTotalQuestions() - 1;
-    $('main-btn').textContent = !solved ? 'Check answer' : last ? 'See your score' : 'Next question';
+    $('main-btn').textContent = !solved ? 'Check answer' : QuizEngine.isLast() ? 'See your score' : 'Next question';
     $('main-btn').disabled = busy || (!solved && !ready);
     $('skip-btn').hidden = solved;
     $('skip-btn').disabled = busy;
+    $('push-btn').hidden = busy || !solved || !Electrons.ids.includes(QuizEngine.getCurrentQuestion().id);
     $('console').classList.toggle('locked', busy || solved);
 };
 
 const showQuestion = async () => {
     busy = true;
     solved = false;
+    explained = [];
     const question = QuizEngine.getCurrentQuestion();
     
     wells.forEach(well => { well.replaceChildren(); well.classList.remove('live'); });
     $('product').classList.remove('live');
     channel.classList.remove('hot');
     flow.getAnimations().forEach(animation => animation.cancel());
-    $('question-text').textContent = question.questionText.replace(/:\s*$/, '');
+    $('question-text').textContent = (QuizEngine.isBack() ? 'Once more. ' : '') + question.questionText.replace(/:\s*$/, '');
     say('');
     updateProgress();
     updateButtons();
@@ -225,8 +269,6 @@ const runFlow = (keyframes, duration) => flow.animate(keyframes, { duration, fil
 
 const reactionWorks = async (feedback) => {
     solved = true;
-    results[QuizEngine.getCurrentQuestionNumber()] = true;
-    rememberSolved(QuizEngine.getCurrentQuestion());
     const time = Effects.calm ? 0 : 1;
     
     AudioManager.play('charge');
@@ -254,7 +296,7 @@ const reactionWorks = async (feedback) => {
     await sleep(350 * time);
 };
 
-const reactionFails = async (feedback) => {
+const reactionFails = async (feedback, wrong) => {
     const time = Effects.calm ? 0 : 1;
     // The energy starts down the channel, then drains back
     AudioManager.play('charge');
@@ -268,21 +310,41 @@ const reactionFails = async (feedback) => {
         { translate: '0' }, { translate: '-9px' }, { translate: '8px' }, { translate: '-5px' }, { translate: '3px' }, { translate: '0' }
     ], { duration: 380 });
     await sleep(420 * time);
-    // The magnets let go and both reagents spring back to the tray
-    [...wells].map(keyIn).forEach((key, i) => Effects.moveInto(key, key.home, { duration: 460, delay: i * 70 }));
+    // The magnets let go of the wrong reagents. A right one stays in its slot
+    [...wells].map(keyIn).filter(key => wrong.includes(key.dataset.id)).forEach((key, i) => Effects.moveInto(key, key.home, { duration: 460, delay: i * 70 }));
     AudioManager.play('lift');
     await sleep(520 * time);
+};
+
+// Why the chosen cards don't work. Wrong again with the same cards: a hint about the reaction
+const explain = (question, answer, wrong) => {
+    const card = (id) => question.reagents.find(reagent => reagent.id === id);
+    if (wrong.every(id => explained.includes(id))) return question.incorrectFeedback.replace(/^Incorrect\.\s*|\s*Try again!$/g, '');
+    explained.push(...wrong);
+    const kept = answer.find(id => !wrong.includes(id));
+    return [kept ? `${card(kept).name} fits.` : '', ...wrong.map(id => card(id).whyNot)].join(' ').trim();
 };
 
 const checkAnswer = async () => {
     busy = true;
     updateButtons();
     const answer = [...wells].map(well => keyIn(well).dataset.id);
-    if (QuizEngine.checkAnswer(answer)) await reactionWorks(QuizEngine.getCurrentQuestion().correctFeedback);
-    else await reactionFails(QuizEngine.getCurrentQuestion().incorrectFeedback);
+    const question = QuizEngine.getCurrentQuestion();
+    const { correct, first, wrong } = QuizEngine.checkAnswer(answer);
+    if (correct && first) rememberSolved(question.id);
+    // Coming back in the same round is only practice: a mistake is cleared by getting it right another time
+    if (first && !QuizEngine.isBack()) rememberMissed(question.id, !correct);
+    if (correct) await reactionWorks(question.correctFeedback);
+    else await reactionFails(explain(question, answer, wrong), wrong);
     busy = false;
     updateButtons();
     if (solved) $('main-btn').focus({ preventScroll: true });
+};
+
+const skip = () => {
+    rememberMissed(QuizEngine.getCurrentQuestion().id, true);
+    QuizEngine.skip();
+    return goToNext();
 };
 
 const goToNext = () => {
@@ -425,6 +487,8 @@ const openNotebook = (question) => {
         $('note-tip').innerHTML = html(page.tip);
         $('note-use').textContent = question.whereItMatters;
     }
+    openedId = question.id;
+    showBookmark();
     AudioManager.play('lift');
     $('notes').showModal();
     $('notes').scrollTop = 0;
@@ -437,6 +501,46 @@ const openNotebook = (question) => {
     }
 };
 
+/* ---------- Bookmarks ---------- */
+
+let openedId = '';   // the question whose notes are open
+
+const showBookmark = () => {
+    const isSaved = savedIds.includes(openedId);
+    $('bookmark').setAttribute('aria-pressed', isSaved);
+    $('bookmark').title = isSaved ? 'Remove from your saved reactions' : 'Save this reaction';
+    $('bookmark').classList.remove('told');
+};
+
+const toggleBookmark = () => {
+    const isSaved = savedIds.includes(openedId);
+    savedIds = isSaved ? savedIds.filter(id => id !== openedId) : [...savedIds, openedId];
+    remember('quiz-saved', savedIds);
+    showBookmark();
+    $('bookmark').firstChild.textContent = isSaved ? 'Removed' : 'Saved';
+    void $('bookmark').offsetWidth;   // restart the little note beside the ribbon
+    $('bookmark').classList.add('told');
+    AudioManager.play(isSaved ? 'lift' : 'snap', 2);
+    if (!isSaved) Effects.animate($('bookmark'), [{ translate: '0 -46px' }, { translate: '0 7px' }, { translate: '0 0' }], { duration: 340, easing: 'ease-out' });
+};
+
+const reactionName = (question) => Mechanisms.get(question.id)?.name || question.reactionType;
+
+const showSaved = () => {
+    const questions = savedIds.map(id => QuizEngine.findQuestions({ ids: [id] })[0]).filter(Boolean);
+    $('saved-empty').hidden = questions.length > 0;
+    $('saved-list').replaceChildren(...questions.map(question => {
+        const row = document.createElement('button');
+        row.innerHTML = '<b></b><span></span>';
+        row.firstChild.textContent = reactionName(question);
+        row.lastChild.textContent = question.topics.map(name => TOPICS[name]).join(', ');
+        row.addEventListener('click', () => openNotebook(question));
+        const item = document.createElement('li');
+        item.append(row);
+        return item;
+    }));
+};
+
 /* ---------- Screens ---------- */
 
 const enter = (element) => {
@@ -446,17 +550,19 @@ const enter = (element) => {
     ], { duration: 620, easing: 'cubic-bezier(.25,1.3,.45,1)' });
 };
 
-const startQuiz = async () => {
+const startQuiz = async (name = topic) => {
     busy = true;
+    const isOld = (id) => missed[id] < today();
     try {
-        await QuizEngine.loadQuestions(level, solvedIds[level]);
+        // Practising mistakes: the oldest first. Otherwise a few old mistakes, then new reactions
+        await QuizEngine.startRound(choiceFor(name), name === 'mistakes' ? { solved: missedIds() }
+            : { solved: solvedIds, due: missedIds().filter(isOld), recent: missedIds().filter(id => !isOld(id)) });
     } catch (error) {
         document.querySelector('#intro p').textContent = "The questions didn't load. Check your connection and reload the page.";
         $('start-slider').style.setProperty('--at', 0);
         $('intro').hidden = false;
         return;
     }
-    results = [];
     $('intro').hidden = true;
     $('results').hidden = true;
     enter($('console'));
@@ -465,11 +571,13 @@ const startQuiz = async () => {
 
 // The round's reactions, each opening its notebook page
 const showReview = () => {
+    const results = QuizEngine.getResults();
     $('review').replaceChildren(...QuizEngine.getQuestions().map((question, i) => {
         const row = document.createElement('button');
-        row.className = results[i] ? 'solved' : 'missed';
-        row.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${results[i] ? 'M5 13l5 5 9-11' : 'M7 7l10 10M17 7L7 17'}"/></svg><b></b><span>${results[i] ? 'solved' : 'missed'}</span>`;
-        row.querySelector('b').textContent = Mechanisms.get(question.id)?.name || question.reactionType;
+        row.className = results[i];
+        const text = { won: 'solved', helped: 'solved with help', missed: 'missed' }[results[i]];
+        row.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${results[i] === 'missed' ? 'M7 7l10 10M17 7L7 17' : 'M5 13l5 5 9-11'}"/></svg><b></b><span>${text}</span>`;
+        row.querySelector('b').textContent = reactionName(question);
         row.addEventListener('click', () => openNotebook(question));
         const item = document.createElement('li');
         item.append(row);
@@ -477,11 +585,18 @@ const showReview = () => {
     }));
 };
 
+// On phones the topics are one long row: bring the chosen one into sight
+const showChosenTopic = () => {
+    const chosen = document.querySelector('#topics input:checked').parentElement;
+    $('topics').scrollLeft = chosen.offsetLeft - $('topics').firstElementChild.offsetLeft - 40;
+};
+
 const chooseLevel = () => {
     $('results').hidden = true;
-    showLevels();
+    showChoices();
     resetSlider();
     enter($('intro'));
+    showChosenTopic();
     document.querySelector('#levels input:checked').focus({ preventScroll: true });
 };
 
@@ -491,7 +606,7 @@ const showResults = async () => {
     const share = score / total;
     $('console').hidden = true;
     const dial = $('result-dial');
-    const showScore = (value) => drawDial(dial, { value, total, won: Array(value).fill(true), turn: value / total });
+    const showScore = (value) => drawDial(dial, { value, total, won: Array(value).fill('won'), turn: value / total });
     showScore(0);
     dial.setAttribute('aria-label', `Your score: ${score} of ${total}`);
     $('result-text').textContent =
@@ -500,6 +615,9 @@ const showResults = async () => {
         share >= .5 ? 'Good work. Another round will sharpen it.' :
         'A tough set. Read the notes below, then try again.';
     showReview();
+    const mistakes = missedIds().length;
+    $('practise-btn').hidden = !mistakes;
+    $('practise-btn').textContent = `Practise mistakes (${mistakes})`;
     enter($('results'));
     $('result-text').focus({ preventScroll: true });
     
@@ -592,7 +710,8 @@ Effects.initialize();
 setupSlider();
 setupPad();
 if (!document.querySelector(`#levels input[value="${level}"]`)) level = 'starter';
-showLevels();
+Electrons.initialize();
+QuizEngine.loadBank().catch(() => {}).then(() => { showChoices(); showChosenTopic(); });
 
 DragDrop.initialize({
     wells,
@@ -604,14 +723,33 @@ DragDrop.initialize({
 });
 
 $('main-btn').addEventListener('click', () => solved ? goToNext() : checkAnswer());
-$('skip-btn').addEventListener('click', goToNext);
-$('again-btn').addEventListener('click', startQuiz);
+$('skip-btn').addEventListener('click', skip);
+$('push-btn').addEventListener('click', () => Electrons.open(QuizEngine.getCurrentQuestion().id));
+$('again-btn').addEventListener('click', () => startQuiz());
+$('practise-btn').addEventListener('click', () => startQuiz('mistakes'));
 $('level-btn').addEventListener('click', chooseLevel);
 $('levels').addEventListener('change', (event) => {
     level = event.target.value;
+    if (topic === 'mistakes' || topic === 'arrows') topic = 'all';
     remember('quiz-level', level);
+    remember('quiz-topic', topic);
     AudioManager.play('tick', 4);
+    showChoices();
 });
+$('topics').addEventListener('change', (event) => {
+    topic = event.target.value;
+    remember('quiz-topic', topic);
+    AudioManager.play('tick', 4);
+    const { scrollLeft } = $('topics');
+    showChoices();
+    $('topics').scrollLeft = scrollLeft;
+    document.querySelector('#topics input:checked').focus({ preventScroll: true });
+});
+$('bookmark').addEventListener('click', toggleBookmark);
+$('saved-btn').addEventListener('click', () => { showSaved(); $('saved').showModal(); });
+$('saved-close').addEventListener('click', () => $('saved').close());
+$('saved').addEventListener('close', showChoices);
+$('notes').addEventListener('close', () => { if ($('saved').open) showSaved(); });
 $('notes-btn').addEventListener('click', () => openNotebook(QuizEngine.getCurrentQuestion()));
 $('notes-close').addEventListener('click', () => $('notes').close());
 $('notes').addEventListener('click', (event) => { if (event.target === $('notes') && !onPhone.matches) $('notes').close(); });

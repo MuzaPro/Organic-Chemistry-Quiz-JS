@@ -32,13 +32,14 @@ Each question object must include the following fields:
 |-------|------|-------------|
 | `id` | String | Unique identifier for the question (e.g., "q6") |
 | `level` | String | `starter`, `core` or `advanced`. Each level has 20 questions |
+| `topics` | Array | One or more of `substitution`, `alkenes`, `carbonyls`, `aromatics`, `nitrogen`, `redox`, `medicine` |
 | `questionText` | String | The displayed question prompt |
 | `product` | Object | Details of the reaction product (see below) |
 | `reagents` | Array | List of available reagent options (see below) |
 | `correctReagents` | Array | List of reagent IDs that form the correct answer |
 | `reactionType` | String | Classification of the reaction type |
 | `correctFeedback` | String | Message displayed for correct answers |
-| `incorrectFeedback` | String | Message displayed for incorrect answers |
+| `incorrectFeedback` | String | A hint, shown when the player picks the same wrong cards again |
 | `whereItMatters` | String | One or two short sentences: where the reaction turns up in medicine, biology or industry |
 | `chemistryNotes` | String | Educational notes about the reaction (supports HTML) |
 
@@ -63,12 +64,15 @@ Both the `product` object and each item in the `reagents` array must follow this
 
 For reagents, an additional `id` field is required, which must be unique and used in the `correctReagents` array.
 
+Every wrong card also needs a `whyNot`: at most 95 characters, naming the card and saying why it doesn't work here (what it would give instead, or what it lacks). Right cards have none.
+
 ### Example Question Object
 
 ```json
 {
   "id": "q6",
   "level": "core",
+  "topics": ["carbonyls"],
   "questionText": "Select the two carbonyl compounds that combine in this base-catalyzed aldol condensation:",
   "product": {
     "name": "4-Phenyl-3-buten-2-one",

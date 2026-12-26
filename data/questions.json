@@ -3,6 +3,7 @@
     {
       "id": "q1",
       "level": "starter",
+      "topics": ["substitution"],
       "questionText": "Drag reactants to complete the following Williamson Ether Synthesis:",
       "product": {
         "name": "Methyl Ethyl Ether",
@@ -16,14 +17,16 @@
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol is only a weak nucleophile. Take off its H⁺ and it attacks well."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol has no leaving group: OH⁻ won't leave by itself."
         },
         {
           "id": "sodium-methoxide",
@@ -44,14 +47,16 @@
           "name": "Acetone",
           "formula": "C3H6O",
           "imagePath": "assets/molecules/acetone.svg",
-          "textRepresentation": "CH3-CO-CH3"
+          "textRepresentation": "CH3-CO-CH3",
+          "whyNot": "Acetone has a C=O but no leaving group. The product has no C=O."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide would put an OH on the carbon. That gives an alcohol, not an ether."
         }
       ],
       "correctReagents": ["sodium-methoxide", "bromoethane"],
@@ -64,6 +69,7 @@
     {
       "id": "q2",
       "level": "starter",
+      "topics": ["substitution"],
       "questionText": "Select the reagents needed for this SN1 reaction to form tert-butyl ethyl ether:",
       "product": {
         "name": "tert-Butyl Ethyl Ether",
@@ -91,28 +97,32 @@
           "name": "Sodium Ethoxide",
           "formula": "C2H5ONa",
           "imagePath": "assets/molecules/sodium-ethoxide.svg",
-          "textRepresentation": "CH3CH2O-Na+"
+          "textRepresentation": "CH3CH2O-Na+",
+          "whyNot": "Ethoxide is a strong base. With a tertiary halide it gives an alkene (E2)."
         },
         {
           "id": "sulfuric-acid",
           "name": "Sulfuric Acid",
           "formula": "H2SO4",
           "imagePath": "assets/molecules/sulfuric-acid.svg",
-          "textRepresentation": "H2SO4"
+          "textRepresentation": "H2SO4",
+          "whyNot": "Sulfuric acid brings no carbon. Both halves of the ether must come from your cards."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide is a strong base: it would push a tertiary halide towards an alkene."
         },
         {
           "id": "bromoethane",
           "name": "Bromoethane",
           "formula": "C2H5Br",
           "imagePath": "assets/molecules/bromoethane.svg",
-          "textRepresentation": "Br-CH2CH3"
+          "textRepresentation": "Br-CH2CH3",
+          "whyNot": "Bromoethane is primary. Its cation is too unstable for SN1."
         }
       ],
       "correctReagents": ["ethanol", "tert-butyl-chloride"],
@@ -125,6 +135,7 @@
     {
       "id": "q3",
       "level": "starter",
+      "topics": ["substitution", "alkenes"],
       "questionText": "Select reagents to complete this E2 elimination reaction:",
       "product": {
         "name": "2-Methylprop-1-ene",
@@ -152,28 +163,32 @@
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol is a weak base. E2 needs a strong one to pull off the H."
         },
         {
           "id": "hydrochloric-acid",
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "Hydrochloric acid is an acid. E2 needs a strong base."
         },
         {
           "id": "bromoethane",
           "name": "Bromoethane",
           "formula": "C2H5Br",
           "imagePath": "assets/molecules/bromoethane.svg",
-          "textRepresentation": "Br-CH2CH3"
+          "textRepresentation": "Br-CH2CH3",
+          "whyNot": "Bromoethane has two carbons. The product has four."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water is far too weak a base for E2."
         }
       ],
       "correctReagents": ["potassium-tert-butoxide", "2-bromo-2-methylpropane"],
@@ -186,6 +201,7 @@
     {
       "id": "q4",
       "level": "starter",
+      "topics": ["carbonyls"],
       "questionText": "Select the carboxylic acid and the alcohol for this acid-catalyzed esterification:",
       "product": {
         "name": "Ethyl Acetate",
@@ -213,28 +229,32 @@
           "name": "Sulfuric Acid",
           "formula": "H2SO4",
           "imagePath": "assets/molecules/sulfuric-acid.svg",
-          "textRepresentation": "H2SO4 (catalyst)"
+          "textRepresentation": "H2SO4 (catalyst)",
+          "whyNot": "Sulfuric acid is the catalyst. It speeds things up but isn't part of the ester."
         },
         {
           "id": "sodium-acetate",
           "name": "Sodium Acetate",
           "formula": "CH3COONa",
           "imagePath": "assets/molecules/sodium-acetate.svg",
-          "textRepresentation": "CH3-COO-Na+"
+          "textRepresentation": "CH3-COO-Na+",
+          "whyNot": "Acetate is negatively charged, so an alcohol won't attack its C=O."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol would give the methyl ester. Count the carbons on the O side."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water is what comes out. Adding more pushes the reaction backwards."
         }
       ],
       "correctReagents": ["acetic-acid", "ethanol"],
@@ -247,6 +267,7 @@
     {
       "id": "q5",
       "level": "core",
+      "topics": ["substitution", "aromatics"],
       "questionText": "Select reagents for this Grignard reaction to form 2-phenylethanol:",
       "product": {
         "name": "2-Phenylethanol",
@@ -274,28 +295,32 @@
           "name": "Benzaldehyde",
           "formula": "C7H6O",
           "imagePath": "assets/molecules/benzaldehyde.svg",
-          "textRepresentation": "C6H5-CHO"
+          "textRepresentation": "C6H5-CHO",
+          "whyNot": "Benzaldehyde would put the OH next to the ring. Here it is two carbons away."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol's acidic H would destroy the Grignard reagent."
         },
         {
           "id": "sodium-borohydride",
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride delivers H⁻. This reaction has to build a C-C bond."
         },
         {
           "id": "hydrochloric-acid",
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "Acid comes only at the end. Added now, it would destroy the Grignard reagent."
         }
       ],
       "correctReagents": ["phenylmagnesium-bromide", "ethylene-oxide"],
@@ -308,6 +333,7 @@
     {
       "id": "q6",
       "level": "core",
+      "topics": ["carbonyls"],
       "questionText": "Select the two carbonyl compounds that combine in this base-catalyzed aldol condensation:",
       "product": {
         "name": "4-Phenyl-3-buten-2-one",
@@ -335,28 +361,32 @@
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Sodium hydroxide is the catalyst. You need the two molecules that join."
         },
         {
           "id": "hydrochloric-acid",
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "Hydrochloric acid adds no carbon, and this version runs in base."
         },
         {
           "id": "sodium-cyanide",
           "name": "Sodium Cyanide",
           "formula": "NaCN",
           "imagePath": "assets/molecules/sodium-cyanide.svg",
-          "textRepresentation": "Na+-CN"
+          "textRepresentation": "Na+-CN",
+          "whyNot": "Cyanide would add a C≡N group. The product has no nitrogen."
         },
         {
           "id": "lithium-aluminum-hydride",
           "name": "Lithium Aluminum Hydride",
           "formula": "LiAlH4",
           "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
-          "textRepresentation": "LiAlH4"
+          "textRepresentation": "LiAlH4",
+          "whyNot": "LiAlH4 would reduce the C=O. The product still has one."
         }
       ],
       "correctReagents": ["benzaldehyde", "acetone"],
@@ -369,6 +399,7 @@
     {
       "id": "q7",
       "level": "core",
+      "topics": ["alkenes"],
       "questionText": "Select the reagents for this Diels-Alder reaction:",
       "product": {
         "name": "Norbornene",
@@ -396,28 +427,32 @@
           "name": "Maleic Anhydride",
           "formula": "C4H2O3",
           "imagePath": "assets/molecules/maleic-anhydride.svg",
-          "textRepresentation": "Maleic anhydride"
+          "textRepresentation": "Maleic anhydride",
+          "whyNot": "Maleic anhydride is a great dienophile, but the product would keep its anhydride ring."
         },
         {
           "id": "aluminum-chloride",
           "name": "Aluminum Chloride",
           "formula": "AlCl3",
           "imagePath": "assets/molecules/aluminum-chloride.svg",
-          "textRepresentation": "AlCl3"
+          "textRepresentation": "AlCl3",
+          "whyNot": "Aluminum chloride can speed up some Diels-Alders, but it isn't a partner."
         },
         {
           "id": "benzoyl-peroxide",
           "name": "Benzoyl Peroxide",
           "formula": "C14H10O4",
           "imagePath": "assets/molecules/benzoyl-peroxide.svg",
-          "textRepresentation": "Benzoyl peroxide"
+          "textRepresentation": "Benzoyl peroxide",
+          "whyNot": "Benzoyl peroxide starts radical chains. Diels-Alder has no radicals."
         },
         {
           "id": "palladium-acetate",
           "name": "Palladium Acetate",
           "formula": "Pd(OAc)2",
           "imagePath": "assets/molecules/palladium-acetate.svg",
-          "textRepresentation": "Pd(OAc)2"
+          "textRepresentation": "Pd(OAc)2",
+          "whyNot": "Palladium isn't needed. Diels-Alder needs only a diene, a dienophile and heat."
         }
       ],
       "correctReagents": ["cyclopentadiene", "ethylene"],
@@ -430,6 +465,7 @@
     {
       "id": "q8",
       "level": "core",
+      "topics": ["aromatics"],
       "questionText": "Select the two starting materials that combine in this Friedel-Crafts alkylation:",
       "product": {
         "name": "Ethylbenzene",
@@ -457,28 +493,32 @@
           "name": "Aluminum Chloride",
           "formula": "AlCl3",
           "imagePath": "assets/molecules/aluminum-chloride.svg",
-          "textRepresentation": "AlCl3"
+          "textRepresentation": "AlCl3",
+          "whyNot": "Aluminum chloride is the catalyst. Which two molecules end up in the product?"
         },
         {
           "id": "acetyl-chloride",
           "name": "Acetyl Chloride",
           "formula": "C2H3OCl",
           "imagePath": "assets/molecules/acetyl-chloride.svg",
-          "textRepresentation": "CH3COCl"
+          "textRepresentation": "CH3COCl",
+          "whyNot": "Acetyl chloride would leave a C=O next to the ring. That is acylation."
         },
         {
           "id": "sulfuric-acid",
           "name": "Sulfuric Acid",
           "formula": "H2SO4",
           "imagePath": "assets/molecules/sulfuric-acid.svg",
-          "textRepresentation": "H2SO4"
+          "textRepresentation": "H2SO4",
+          "whyNot": "Sulfuric acid can't supply the two new carbons."
         },
         {
           "id": "ferric-chloride",
           "name": "Ferric Chloride",
           "formula": "FeCl3",
           "imagePath": "assets/molecules/ferric-chloride.svg",
-          "textRepresentation": "FeCl3"
+          "textRepresentation": "FeCl3",
+          "whyNot": "Ferric chloride is another catalyst. It adds no carbon to the ring."
         }
       ],
       "correctReagents": ["benzene", "chloroethane"],
@@ -491,6 +531,7 @@
     {
       "id": "q9",
       "level": "advanced",
+      "topics": ["alkenes", "carbonyls"],
       "questionText": "Complete this Wittig reaction by selecting the correct reagents:",
       "product": {
         "name": "Styrene",
@@ -518,28 +559,32 @@
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride would turn the aldehyde into an alcohol, with no new C=C."
         },
         {
           "id": "potassium-tert-butoxide",
           "name": "Potassium tert-butoxide",
           "formula": "C4H9OK",
           "imagePath": "assets/molecules/potassium-tert-butoxide.svg",
-          "textRepresentation": "(CH3)3CO-K+"
+          "textRepresentation": "(CH3)3CO-K+",
+          "whyNot": "This base is used earlier, to make the ylide. The ylide itself is what you need."
         },
         {
           "id": "vinyl-magnesium-bromide",
           "name": "Vinyl Magnesium Bromide",
           "formula": "C2H3MgBr",
           "imagePath": "assets/molecules/vinyl-magnesium-bromide.svg",
-          "textRepresentation": "CH2=CH-MgBr"
+          "textRepresentation": "CH2=CH-MgBr",
+          "whyNot": "Vinyl Grignard adds to the C=O but leaves an OH. It also adds one carbon too many."
         },
         {
           "id": "palladium-acetate",
           "name": "Palladium Acetate",
           "formula": "Pd(OAc)2",
           "imagePath": "assets/molecules/palladium-acetate.svg",
-          "textRepresentation": "Pd(OAc)2"
+          "textRepresentation": "Pd(OAc)2",
+          "whyNot": "Palladium is for couplings such as Heck. A Wittig needs a phosphorus ylide."
         }
       ],
       "correctReagents": ["benzaldehyde", "methyltriphenylphosphonium-ylide"],
@@ -552,6 +597,7 @@
     {
       "id": "q10",
       "level": "core",
+      "topics": ["alkenes"],
       "questionText": "Select the alkene and the reagent for the first step (hydroboration) of this synthesis:",
       "product": {
         "name": "1-Butanol",
@@ -579,28 +625,32 @@
           "name": "Hydrogen Peroxide",
           "formula": "H2O2",
           "imagePath": "assets/molecules/hydrogen-peroxide.svg",
-          "textRepresentation": "H2O2"
+          "textRepresentation": "H2O2",
+          "whyNot": "Hydrogen peroxide comes in step two, to swap B for OH."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Sodium hydroxide belongs to step two, with the peroxide."
         },
         {
           "id": "ozone",
           "name": "Ozone",
           "formula": "O3",
           "imagePath": "assets/molecules/ozone.svg",
-          "textRepresentation": "O3"
+          "textRepresentation": "O3",
+          "whyNot": "Ozone would cut the C=C in two. Here all four carbons stay together."
         },
         {
           "id": "potassium-permanganate",
           "name": "Potassium Permanganate",
           "formula": "KMnO4",
           "imagePath": "assets/molecules/potassium-permanganate.svg",
-          "textRepresentation": "KMnO4"
+          "textRepresentation": "KMnO4",
+          "whyNot": "Permanganate puts an OH on both carbons, or cuts the C=C."
         }
       ],
       "correctReagents": ["borane-thf", "1-butene"],
@@ -613,6 +663,7 @@
     {
       "id": "q11",
       "level": "advanced",
+      "topics": ["carbonyls"],
       "questionText": "Select the ester and the base for this Claisen condensation:",
       "product": {
         "name": "Ethyl acetoacetate",
@@ -640,28 +691,32 @@
           "name": "Lithium Aluminum Hydride",
           "formula": "LiAlH4",
           "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
-          "textRepresentation": "LiAlH4"
+          "textRepresentation": "LiAlH4",
+          "whyNot": "LiAlH4 would reduce the ester to an alcohol."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide would hydrolyze the ester. The base should match its OEt group."
         },
         {
           "id": "acetone",
           "name": "Acetone",
           "formula": "C3H6O",
           "imagePath": "assets/molecules/acetone.svg",
-          "textRepresentation": "CH3-CO-CH3"
+          "textRepresentation": "CH3-CO-CH3",
+          "whyNot": "Acetone and an ester would give a diketone. This product still has its ester."
         },
         {
           "id": "diethyl-malonate",
           "name": "Diethyl Malonate",
           "formula": "C7H12O4",
           "imagePath": "assets/molecules/diethyl-malonate.svg",
-          "textRepresentation": "CH2(COOEt)2"
+          "textRepresentation": "CH2(COOEt)2",
+          "whyNot": "Diethyl malonate would leave two ester groups. The product has one."
         }
       ],
       "correctReagents": ["ethyl-acetate", "sodium-ethoxide"],
@@ -674,6 +729,7 @@
     {
       "id": "q12",
       "level": "advanced",
+      "topics": ["alkenes", "aromatics"],
       "questionText": "Select the two coupling partners for this Heck reaction:",
       "product": {
         "name": "trans-Stilbene",
@@ -701,28 +757,32 @@
           "name": "Palladium Acetate",
           "formula": "Pd(OAc)2",
           "imagePath": "assets/molecules/palladium-acetate.svg",
-          "textRepresentation": "Pd(OAc)2"
+          "textRepresentation": "Pd(OAc)2",
+          "whyNot": "Palladium is the catalyst. It joins the partners but isn't in the product."
         },
         {
           "id": "triphenylphosphine",
           "name": "Triphenylphosphine",
           "formula": "P(C6H5)3",
           "imagePath": "assets/molecules/triphenylphosphine.svg",
-          "textRepresentation": "PPh3"
+          "textRepresentation": "PPh3",
+          "whyNot": "Triphenylphosphine only holds on to the palladium. It isn't a partner."
         },
         {
           "id": "triethylamine",
           "name": "Triethylamine",
           "formula": "N(CH2CH3)3",
           "imagePath": "assets/molecules/triethylamine.svg",
-          "textRepresentation": "Et3N"
+          "textRepresentation": "Et3N",
+          "whyNot": "Triethylamine is the base that mops up HI. It isn't a partner."
         },
         {
           "id": "benzaldehyde",
           "name": "Benzaldehyde",
           "formula": "C7H6O",
           "imagePath": "assets/molecules/benzaldehyde.svg",
-          "textRepresentation": "C6H5-CHO"
+          "textRepresentation": "C6H5-CHO",
+          "whyNot": "Benzaldehyde has a C=O, not a C=C. Heck coupling needs an alkene."
         }
       ],
       "correctReagents": ["styrene", "iodobenzene"],
@@ -735,6 +795,7 @@
     {
       "id": "q13",
       "level": "advanced",
+      "topics": ["carbonyls"],
       "questionText": "Select the Michael donor and the Michael acceptor for this conjugate addition:",
       "product": {
         "name": "Triethyl Propane-1,1,3-tricarboxylate",
@@ -748,7 +809,8 @@
           "name": "Benzylacetone",
           "formula": "C10H12O",
           "imagePath": "assets/molecules/benzylacetone.svg",
-          "textRepresentation": "C6H5-CH2-CH2-CO-CH3"
+          "textRepresentation": "C6H5-CH2-CH2-CO-CH3",
+          "whyNot": "Benzylacetone has no C=C next to its C=O, so it can't be the acceptor."
         },
         {
           "id": "ethyl-acrylate",
@@ -762,21 +824,24 @@
           "name": "Sodium Ethoxide",
           "formula": "C2H5ONa",
           "imagePath": "assets/molecules/sodium-ethoxide.svg",
-          "textRepresentation": "CH3CH2O-Na+"
+          "textRepresentation": "CH3CH2O-Na+",
+          "whyNot": "Sodium ethoxide is the catalyst that makes the enolate."
         },
         {
           "id": "lithium-aluminum-hydride",
           "name": "Lithium Aluminum Hydride",
           "formula": "LiAlH4",
           "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
-          "textRepresentation": "LiAlH4"
+          "textRepresentation": "LiAlH4",
+          "whyNot": "LiAlH4 would reduce the esters. All three survive here."
         },
         {
           "id": "benzaldehyde",
           "name": "Benzaldehyde",
           "formula": "C7H6O",
           "imagePath": "assets/molecules/benzaldehyde.svg",
-          "textRepresentation": "C6H5-CHO"
+          "textRepresentation": "C6H5-CHO",
+          "whyNot": "Benzaldehyde would add a phenyl ring. The product has none."
         },
         {
           "id": "diethyl-malonate",
@@ -796,6 +861,7 @@
     {
       "id": "q14",
       "level": "core",
+      "topics": ["redox", "carbonyls"],
       "questionText": "Select reagents for this alcohol oxidation reaction:",
       "product": {
         "name": "Cyclohexanone",
@@ -823,28 +889,32 @@
           "name": "Sulfuric Acid",
           "formula": "H2SO4",
           "imagePath": "assets/molecules/sulfuric-acid.svg",
-          "textRepresentation": "H2SO4"
+          "textRepresentation": "H2SO4",
+          "whyNot": "Sulfuric acid would remove water and give cyclohexene. It is no use as the oxidant here."
         },
         {
           "id": "sodium-borohydride",
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride goes the other way: it turns ketones into alcohols."
         },
         {
           "id": "lithium-aluminum-hydride",
           "name": "Lithium Aluminum Hydride",
           "formula": "LiAlH4",
           "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
-          "textRepresentation": "LiAlH4"
+          "textRepresentation": "LiAlH4",
+          "whyNot": "LiAlH4 is a reducing agent. This reaction needs an oxidizing agent."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Sodium hydroxide is a base. It can't oxidize an alcohol."
         }
       ],
       "correctReagents": ["cyclohexanol", "pyridinium-chlorochromate"],
@@ -857,6 +927,7 @@
     {
       "id": "q15",
       "level": "core",
+      "topics": ["redox", "carbonyls"],
       "questionText": "Select reagents for this ketone reduction reaction:",
       "product": {
         "name": "4-tert-Butylcyclohexanol",
@@ -884,28 +955,32 @@
           "name": "Hydrogen Peroxide",
           "formula": "H2O2",
           "imagePath": "assets/molecules/hydrogen-peroxide.svg",
-          "textRepresentation": "H2O2"
+          "textRepresentation": "H2O2",
+          "whyNot": "Hydrogen peroxide is an oxidizing agent. You need a source of hydride."
         },
         {
           "id": "potassium-permanganate",
           "name": "Potassium Permanganate",
           "formula": "KMnO4",
           "imagePath": "assets/molecules/potassium-permanganate.svg",
-          "textRepresentation": "KMnO4"
+          "textRepresentation": "KMnO4",
+          "whyNot": "Permanganate oxidizes. A ketone becomes an alcohol by reduction."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide has no H⁻ to give. Its hydrogen comes off as H⁺."
         },
         {
           "id": "pyridinium-chlorochromate",
           "name": "Pyridinium Chlorochromate",
           "formula": "C5H5NHClCrO3",
           "imagePath": "assets/molecules/pyridinium-chlorochromate.svg",
-          "textRepresentation": "PCC"
+          "textRepresentation": "PCC",
+          "whyNot": "PCC does the reverse: it oxidizes alcohols to ketones."
         }
       ],
       "correctReagents": ["4-tert-butylcyclohexanone", "sodium-borohydride"],
@@ -918,6 +993,7 @@
     {
       "id": "q16",
       "level": "starter",
+      "topics": ["carbonyls"],
       "questionText": "Select reagents for this acid-base neutralization reaction:",
       "product": {
         "name": "Sodium Acetate",
@@ -945,28 +1021,32 @@
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "Hydrochloric acid with a sodium base would give table salt."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "CH3-CH2-OH"
+          "textRepresentation": "CH3-CH2-OH",
+          "whyNot": "Ethanol is a very weak acid, and it can't become acetate just by losing H⁺."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia would give ammonium acetate. The product contains sodium."
         },
         {
           "id": "potassium-hydroxide",
           "name": "Potassium Hydroxide",
           "formula": "KOH",
           "imagePath": "assets/molecules/potassium-hydroxide.svg",
-          "textRepresentation": "K+-OH"
+          "textRepresentation": "K+-OH",
+          "whyNot": "Potassium hydroxide would give the potassium salt. Check the metal in the product."
         }
       ],
       "correctReagents": ["acetic-acid", "sodium-hydroxide"],
@@ -979,6 +1059,7 @@
     {
       "id": "q17",
       "level": "starter",
+      "topics": ["substitution"],
       "questionText": "Select reagents for this simple SN2 reaction:",
       "product": {
         "name": "1-Butanol",
@@ -1006,28 +1087,32 @@
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol would add an O-CH3 group. The product has a plain OH."
         },
         {
           "id": "potassium-permanganate",
           "name": "Potassium Permanganate",
           "formula": "KMnO4",
           "imagePath": "assets/molecules/potassium-permanganate.svg",
-          "textRepresentation": "KMnO4"
+          "textRepresentation": "KMnO4",
+          "whyNot": "Permanganate is an oxidizing agent. This is a swap of Br for OH."
         },
         {
           "id": "sodium-cyanide",
           "name": "Sodium Cyanide",
           "formula": "NaCN",
           "imagePath": "assets/molecules/sodium-cyanide.svg",
-          "textRepresentation": "Na+-CN"
+          "textRepresentation": "Na+-CN",
+          "whyNot": "Cyanide would give a nitrile, with one more carbon."
         },
         {
           "id": "sodium-ethoxide",
           "name": "Sodium Ethoxide",
           "formula": "C2H5ONa",
           "imagePath": "assets/molecules/sodium-ethoxide.svg",
-          "textRepresentation": "CH3CH2O-Na+"
+          "textRepresentation": "CH3CH2O-Na+",
+          "whyNot": "Ethoxide would give an ether. The product is an alcohol."
         }
       ],
       "correctReagents": ["1-bromobutane", "sodium-hydroxide"],
@@ -1040,6 +1125,7 @@
     {
       "id": "q18",
       "level": "starter",
+      "topics": ["substitution", "alkenes"],
       "questionText": "Select reagents for this alcohol dehydration reaction:",
       "product": {
         "name": "Ethene",
@@ -1067,28 +1153,32 @@
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "OH⁻ won't leave by itself. It takes acid, not base, to make it leave as water."
         },
         {
           "id": "acetic-acid",
           "name": "Acetic Acid",
           "formula": "CH3COOH",
           "imagePath": "assets/molecules/acetic-acid.svg",
-          "textRepresentation": "CH3-COOH"
+          "textRepresentation": "CH3-COOH",
+          "whyNot": "Acetic acid would give an ester with ethanol. You need a strong acid that removes water."
         },
         {
           "id": "potassium-dichromate",
           "name": "Potassium Dichromate",
           "formula": "K2Cr2O7",
           "imagePath": "assets/molecules/potassium-dichromate.svg",
-          "textRepresentation": "K2Cr2O7"
+          "textRepresentation": "K2Cr2O7",
+          "whyNot": "Dichromate would oxidize the alcohol to a C=O."
         },
         {
           "id": "sodium-borohydride",
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride reduces C=O groups. There is none here."
         }
       ],
       "correctReagents": ["ethanol", "sulfuric-acid"],
@@ -1101,6 +1191,7 @@
     {
       "id": "q19",
       "level": "core",
+      "topics": ["redox", "carbonyls"],
       "questionText": "Select reagents for this primary alcohol oxidation, run in acid while the product is distilled off:",
       "product": {
         "name": "Acetaldehyde",
@@ -1128,28 +1219,32 @@
           "name": "Lithium Aluminum Hydride",
           "formula": "LiAlH4",
           "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
-          "textRepresentation": "LiAlH4"
+          "textRepresentation": "LiAlH4",
+          "whyNot": "LiAlH4 reduces. Going from alcohol to aldehyde is an oxidation."
         },
         {
           "id": "sodium-borohydride",
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride would turn the aldehyde back into the alcohol."
         },
         {
           "id": "hydrogen-peroxide",
           "name": "Hydrogen Peroxide",
           "formula": "H2O2",
           "imagePath": "assets/molecules/hydrogen-peroxide.svg",
-          "textRepresentation": "H2O2"
+          "textRepresentation": "H2O2",
+          "whyNot": "Hydrogen peroxide alone is too slow with a simple alcohol. Think chromium(VI)."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Sodium hydroxide is a base. It can't oxidize the alcohol."
         }
       ],
       "correctReagents": ["ethanol", "potassium-dichromate"],
@@ -1162,6 +1257,7 @@
     {
       "id": "q20",
       "level": "starter",
+      "topics": ["carbonyls", "nitrogen"],
       "questionText": "Select reagents for this amide formation reaction:",
       "product": {
         "name": "Acetamide",
@@ -1175,7 +1271,8 @@
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "CH3-CH2-OH"
+          "textRepresentation": "CH3-CH2-OH",
+          "whyNot": "Ethanol would give an ester. The product has nitrogen."
         },
         {
           "id": "ammonia",
@@ -1196,21 +1293,24 @@
           "name": "Methylamine",
           "formula": "CH3NH2",
           "imagePath": "assets/molecules/methylamine.svg",
-          "textRepresentation": "CH3-NH2"
+          "textRepresentation": "CH3-NH2",
+          "whyNot": "Methylamine would leave a CH3 on nitrogen. The product has a plain NH2."
         },
         {
           "id": "acetaldehyde",
           "name": "Acetaldehyde",
           "formula": "C2H4O",
           "imagePath": "assets/molecules/acetaldehyde.svg",
-          "textRepresentation": "CH3-CHO"
+          "textRepresentation": "CH3-CHO",
+          "whyNot": "Acetaldehyde has no leaving group on its C=O. Ammonia would give an imine."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide would give acetate. Where would the nitrogen come from?"
         }
       ],
       "correctReagents": ["acetyl-chloride", "ammonia"],
@@ -1223,6 +1323,7 @@
     {
       "id": "q21",
       "level": "starter",
+      "topics": ["alkenes"],
       "questionText": "Select the reagents for this addition to an alkene:",
       "product": {
         "name": "2-Bromopropane",
@@ -1250,28 +1351,32 @@
           "name": "Sodium Bromide",
           "formula": "NaBr",
           "imagePath": "assets/molecules/sodium-bromide.svg",
-          "textRepresentation": "NaBr"
+          "textRepresentation": "NaBr",
+          "whyNot": "Sodium bromide has the Br but no H⁺ to start the addition."
         },
         {
           "id": "bromine",
           "name": "Bromine",
           "formula": "Br2",
           "imagePath": "assets/molecules/bromine.svg",
-          "textRepresentation": "Br2"
+          "textRepresentation": "Br2",
+          "whyNot": "Bromine would add two Br atoms. The product has one."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water would bring an OH, not a Br, and it needs an acid catalyst."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide is electron-rich, and so is the C=C. They don't react."
         }
       ],
       "correctReagents": ["propene", "hydrogen-bromide"],
@@ -1284,6 +1389,7 @@
     {
       "id": "q22",
       "level": "starter",
+      "topics": ["alkenes"],
       "questionText": "Select the reagents for this halogen addition:",
       "product": {
         "name": "trans-1,2-Dibromo-cyclohexane",
@@ -1311,28 +1417,32 @@
           "name": "Cyclohexane",
           "formula": "C6H12",
           "imagePath": "assets/molecules/cyclohexane.svg",
-          "textRepresentation": "C6H12"
+          "textRepresentation": "C6H12",
+          "whyNot": "Cyclohexane has no C=C for bromine to add to."
         },
         {
           "id": "hydrogen-bromide",
           "name": "Hydrogen Bromide",
           "formula": "HBr",
           "imagePath": "assets/molecules/hydrogen-bromide.svg",
-          "textRepresentation": "HBr"
+          "textRepresentation": "HBr",
+          "whyNot": "Hydrogen bromide would add only one Br."
         },
         {
           "id": "sodium-bromide",
           "name": "Sodium Bromide",
           "formula": "NaBr",
           "imagePath": "assets/molecules/sodium-bromide.svg",
-          "textRepresentation": "NaBr"
+          "textRepresentation": "NaBr",
+          "whyNot": "Bromide is already electron-rich. The C=C needs an electrophile."
         },
         {
           "id": "benzene",
           "name": "Benzene",
           "formula": "C6H6",
           "imagePath": "assets/molecules/benzene.svg",
-          "textRepresentation": "C6H6"
+          "textRepresentation": "C6H6",
+          "whyNot": "Benzene is aromatic, so it doesn't add bromine the way an alkene does."
         }
       ],
       "correctReagents": ["cyclohexene", "bromine"],
@@ -1345,6 +1455,7 @@
     {
       "id": "q23",
       "level": "starter",
+      "topics": ["redox", "alkenes"],
       "questionText": "Select the reagents for this reduction, run over a palladium catalyst:",
       "product": {
         "name": "Cyclohexane",
@@ -1372,28 +1483,32 @@
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride reduces C=O groups. It leaves a plain C=C alone."
         },
         {
           "id": "bromine",
           "name": "Bromine",
           "formula": "Br2",
           "imagePath": "assets/molecules/bromine.svg",
-          "textRepresentation": "Br2"
+          "textRepresentation": "Br2",
+          "whyNot": "Bromine would add two Br atoms, not two H."
         },
         {
           "id": "cyclohexanol",
           "name": "Cyclohexanol",
           "formula": "C6H12O",
           "imagePath": "assets/molecules/cyclohexanol.svg",
-          "textRepresentation": "Cyclohexanol"
+          "textRepresentation": "Cyclohexanol",
+          "whyNot": "Cyclohexanol has no C=C. Hydrogen over palladium leaves its OH alone."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water would add H and OH, and only with an acid catalyst."
         }
       ],
       "correctReagents": ["cyclohexene", "hydrogen"],
@@ -1406,6 +1521,7 @@
     {
       "id": "q24",
       "level": "starter",
+      "topics": ["substitution"],
       "questionText": "Select the reagents that make this chain one carbon longer:",
       "product": {
         "name": "Pentanenitrile",
@@ -1433,28 +1549,32 @@
           "name": "1-Bromopropane",
           "formula": "C3H7Br",
           "imagePath": "assets/molecules/1-bromopropane.svg",
-          "textRepresentation": "C3H7Br"
+          "textRepresentation": "C3H7Br",
+          "whyNot": "1-Bromopropane has three carbons. With cyanide you would get four, not five."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide would give an alcohol and no extra carbon."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia brings nitrogen but no carbon, so the chain wouldn't grow."
         },
         {
           "id": "1-butanol",
           "name": "1-Butanol",
           "formula": "C4H10O",
           "imagePath": "assets/molecules/1-butanol.svg",
-          "textRepresentation": "CH3-CH2-CH2-CH2-OH"
+          "textRepresentation": "CH3-CH2-CH2-CH2-OH",
+          "whyNot": "1-Butanol has the right carbons but no good leaving group."
         }
       ],
       "correctReagents": ["1-bromobutane", "sodium-cyanide"],
@@ -1467,6 +1587,7 @@
     {
       "id": "q25",
       "level": "starter",
+      "topics": ["carbonyls", "medicine"],
       "questionText": "Select the reagents for this ester hydrolysis (saponification):",
       "product": {
         "name": "Sodium Acetate",
@@ -1494,28 +1615,32 @@
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol is what comes out of this reaction, along with the salt."
         },
         {
           "id": "potassium-hydroxide",
           "name": "Potassium Hydroxide",
           "formula": "KOH",
           "imagePath": "assets/molecules/potassium-hydroxide.svg",
-          "textRepresentation": "K+-OH"
+          "textRepresentation": "K+-OH",
+          "whyNot": "Potassium hydroxide would work, but it gives the potassium salt."
         },
         {
           "id": "hydrochloric-acid",
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "Acid would give acetic acid, not its sodium salt."
         },
         {
           "id": "sodium-chloride",
           "name": "Sodium Chloride",
           "formula": "NaCl",
           "imagePath": "assets/molecules/sodium-chloride.svg",
-          "textRepresentation": "NaCl"
+          "textRepresentation": "NaCl",
+          "whyNot": "Chloride is too weak a nucleophile to open an ester."
         }
       ],
       "correctReagents": ["ethyl-acetate", "sodium-hydroxide"],
@@ -1528,6 +1653,7 @@
     {
       "id": "q26",
       "level": "starter",
+      "topics": ["aromatics", "medicine"],
       "questionText": "Select the acid and the base that give this salt:",
       "product": {
         "name": "Sodium Phenoxide",
@@ -1555,28 +1681,32 @@
           "name": "Cyclohexanol",
           "formula": "C6H12O",
           "imagePath": "assets/molecules/cyclohexanol.svg",
-          "textRepresentation": "Cyclohexanol"
+          "textRepresentation": "Cyclohexanol",
+          "whyNot": "Cyclohexanol isn't acidic enough, and its ring isn't aromatic."
         },
         {
           "id": "sodium-bicarbonate",
           "name": "Sodium Bicarbonate",
           "formula": "NaHCO3",
           "imagePath": "assets/molecules/sodium-bicarbonate.svg",
-          "textRepresentation": "NaHCO3"
+          "textRepresentation": "NaHCO3",
+          "whyNot": "Bicarbonate is too weak a base for a phenol. It only works on stronger acids."
         },
         {
           "id": "sodium-chloride",
           "name": "Sodium Chloride",
           "formula": "NaCl",
           "imagePath": "assets/molecules/sodium-chloride.svg",
-          "textRepresentation": "NaCl"
+          "textRepresentation": "NaCl",
+          "whyNot": "Chloride is an extremely weak base. It can't take H⁺ from anything here."
         },
         {
           "id": "benzene",
           "name": "Benzene",
           "formula": "C6H6",
           "imagePath": "assets/molecules/benzene.svg",
-          "textRepresentation": "C6H6"
+          "textRepresentation": "C6H6",
+          "whyNot": "Benzene has no OH, so there is no acidic H to remove."
         }
       ],
       "correctReagents": ["phenol", "sodium-hydroxide"],
@@ -1589,6 +1719,7 @@
     {
       "id": "q27",
       "level": "starter",
+      "topics": ["nitrogen", "medicine"],
       "questionText": "Select the reagents that turn this amine into a water-soluble salt:",
       "product": {
         "name": "Methylammonium Chloride",
@@ -1616,28 +1747,32 @@
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia would give ammonium chloride. The product has a CH3 group."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Sodium hydroxide is a base, like the amine. You need an acid."
         },
         {
           "id": "sodium-chloride",
           "name": "Sodium Chloride",
           "formula": "NaCl",
           "imagePath": "assets/molecules/sodium-chloride.svg",
-          "textRepresentation": "NaCl"
+          "textRepresentation": "NaCl",
+          "whyNot": "Sodium chloride has the Cl⁻ but no H⁺ for the nitrogen."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol is far too weak an acid, and it has no chlorine."
         }
       ],
       "correctReagents": ["methylamine", "hydrochloric-acid"],
@@ -1650,6 +1785,7 @@
     {
       "id": "q28",
       "level": "starter",
+      "topics": ["aromatics", "carbonyls", "medicine"],
       "questionText": "Select the reagents for making this well-known painkiller:",
       "product": {
         "name": "Aspirin",
@@ -1677,28 +1813,32 @@
           "name": "Benzoic Acid",
           "formula": "C7H6O2",
           "imagePath": "assets/molecules/benzoic-acid.svg",
-          "textRepresentation": "C7H6O2"
+          "textRepresentation": "C7H6O2",
+          "whyNot": "Benzoic acid has no phenol OH to carry the acetyl group."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol could give a methyl ester. That is oil of wintergreen, not aspirin."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide would cut an acetyl group off, not put one on."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol has no acetyl group (CH3-C=O) to give."
         }
       ],
       "correctReagents": ["salicylic-acid", "acetic-anhydride"],
@@ -1711,6 +1851,7 @@
     {
       "id": "q29",
       "level": "starter",
+      "topics": ["substitution"],
       "questionText": "Select the reagents for this substitution, started by light:",
       "product": {
         "name": "Chloromethane",
@@ -1738,28 +1879,32 @@
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "HCl comes out of this reaction. Light splits Cl-Cl, not H-Cl."
         },
         {
           "id": "sodium-chloride",
           "name": "Sodium Chloride",
           "formula": "NaCl",
           "imagePath": "assets/molecules/sodium-chloride.svg",
-          "textRepresentation": "NaCl"
+          "textRepresentation": "NaCl",
+          "whyNot": "Chloride already has a full octet. You need Cl atoms with one free electron."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water has no chlorine, and it doesn't react with methane here."
         },
         {
           "id": "ethylene",
           "name": "Ethylene",
           "formula": "C2H4",
           "imagePath": "assets/molecules/ethylene.svg",
-          "textRepresentation": "CH2=CH2"
+          "textRepresentation": "CH2=CH2",
+          "whyNot": "Ethylene has two carbons. The product has one."
         }
       ],
       "correctReagents": ["methane", "chlorine"],
@@ -1772,6 +1917,7 @@
     {
       "id": "q30",
       "level": "starter",
+      "topics": ["substitution", "alkenes"],
       "questionText": "Select the reagents that form a new C-C bond to this alkyne:",
       "product": {
         "name": "1-Butyne",
@@ -1783,7 +1929,7 @@
         {
           "id": "sodium-acetylide",
           "name": "Sodium Acetylide",
-          "formula": "C19H17P",
+          "formula": "C2HNa",
           "imagePath": "assets/molecules/sodium-acetylide.svg",
           "textRepresentation": "NaC2H"
         },
@@ -1799,28 +1945,32 @@
           "name": "Bromobenzene",
           "formula": "C6H5Br",
           "imagePath": "assets/molecules/bromobenzene.svg",
-          "textRepresentation": "C6H5Br"
+          "textRepresentation": "C6H5Br",
+          "whyNot": "Bromobenzene can't do SN2: its Br sits on a flat ring carbon."
         },
         {
           "id": "sodium-ethoxide",
           "name": "Sodium Ethoxide",
           "formula": "C2H5ONa",
           "imagePath": "assets/molecules/sodium-ethoxide.svg",
-          "textRepresentation": "CH3CH2O-Na+"
+          "textRepresentation": "CH3CH2O-Na+",
+          "whyNot": "Ethoxide forms a C-O bond. You need a carbon nucleophile."
         },
         {
           "id": "ethylene",
           "name": "Ethylene",
           "formula": "C2H4",
           "imagePath": "assets/molecules/ethylene.svg",
-          "textRepresentation": "CH2=CH2"
+          "textRepresentation": "CH2=CH2",
+          "whyNot": "Ethylene has no leaving group and no charge, so it won't react here."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water would destroy the acetylide by giving it H⁺."
         }
       ],
       "correctReagents": ["sodium-acetylide", "bromoethane"],
@@ -1833,6 +1983,7 @@
     {
       "id": "q31",
       "level": "starter",
+      "topics": ["substitution"],
       "questionText": "Select the reagents for this substitution of an alcohol:",
       "product": {
         "name": "tert-Butyl Chloride",
@@ -1860,28 +2011,32 @@
           "name": "Sodium Chloride",
           "formula": "NaCl",
           "imagePath": "assets/molecules/sodium-chloride.svg",
-          "textRepresentation": "NaCl"
+          "textRepresentation": "NaCl",
+          "whyNot": "Sodium chloride has the Cl⁻ but no H⁺ to turn OH into water."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol has one carbon and no chlorine. It would lead to an ether."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "In base, OH⁻ would have to leave by itself, and it won't."
         },
         {
           "id": "1-butanol",
           "name": "1-Butanol",
           "formula": "C4H10O",
           "imagePath": "assets/molecules/1-butanol.svg",
-          "textRepresentation": "CH3-CH2-CH2-CH2-OH"
+          "textRepresentation": "CH3-CH2-CH2-CH2-OH",
+          "whyNot": "1-Butanol is primary, so it doesn't form a cation. The product is tertiary."
         }
       ],
       "correctReagents": ["tert-butanol", "hydrochloric-acid"],
@@ -1894,6 +2049,7 @@
     {
       "id": "q32",
       "level": "starter",
+      "topics": ["alkenes"],
       "questionText": "Select the reagents for this hydration, with sulfuric acid as catalyst:",
       "product": {
         "name": "tert-Butanol",
@@ -1921,28 +2077,32 @@
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol would add its OEt group and give an ether."
         },
         {
           "id": "hydrogen-peroxide",
           "name": "Hydrogen Peroxide",
           "formula": "H2O2",
           "imagePath": "assets/molecules/hydrogen-peroxide.svg",
-          "textRepresentation": "H2O2"
+          "textRepresentation": "H2O2",
+          "whyNot": "Hydrogen peroxide belongs to hydroboration. Here acid adds plain H and OH."
         },
         {
           "id": "sodium-hydroxide",
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide won't attack an electron-rich C=C, and it would kill the acid catalyst."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol would give a methyl ether (MTBE). The product is an alcohol."
         }
       ],
       "correctReagents": ["2-methylprop-1-ene", "water"],
@@ -1955,10 +2115,11 @@
     {
       "id": "q33",
       "level": "core",
+      "topics": ["carbonyls", "nitrogen", "medicine"],
       "questionText": "Select the reagents for this imine formation:",
       "product": {
         "name": "N-Benzylidene-methylamine",
-        "formula": "C19H17P",
+        "formula": "C8H9N",
         "imagePath": "assets/molecules/n-benzylidenemethylamine.svg",
         "textRepresentation": "C8H9N"
       },
@@ -1982,28 +2143,32 @@
           "name": "Triethylamine",
           "formula": "N(CH2CH3)3",
           "imagePath": "assets/molecules/triethylamine.svg",
-          "textRepresentation": "Et3N"
+          "textRepresentation": "Et3N",
+          "whyNot": "Triethylamine has no N-H, so it can't form a C=N."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia would leave an H on nitrogen. The product has a CH3 there."
         },
         {
           "id": "benzoic-acid",
           "name": "Benzoic Acid",
           "formula": "C7H6O2",
           "imagePath": "assets/molecules/benzoic-acid.svg",
-          "textRepresentation": "C7H6O2"
+          "textRepresentation": "C7H6O2",
+          "whyNot": "Benzoic acid would only form a salt with the amine. You need an aldehyde."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol has no nitrogen for the C=N."
         }
       ],
       "correctReagents": ["benzaldehyde", "methylamine"],
@@ -2016,6 +2181,7 @@
     {
       "id": "q34",
       "level": "core",
+      "topics": ["carbonyls"],
       "questionText": "Select the reagents for this acid-catalyzed protection of a ketone:",
       "product": {
         "name": "2,2-Dimethyl-1,3-dioxolane",
@@ -2043,28 +2209,32 @@
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol would give two separate O-CH3 groups. The product is a ring."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Two ethanols would give an open acetal. A ring needs both OH groups in one molecule."
         },
         {
           "id": "acetic-acid",
           "name": "Acetic Acid",
           "formula": "CH3COOH",
           "imagePath": "assets/molecules/acetic-acid.svg",
-          "textRepresentation": "CH3-COOH"
+          "textRepresentation": "CH3-COOH",
+          "whyNot": "Acetic acid isn't an alcohol. Its OH won't make a stable acetal."
         },
         {
           "id": "acetaldehyde",
           "name": "Acetaldehyde",
           "formula": "C2H4O",
           "imagePath": "assets/molecules/acetaldehyde.svg",
-          "textRepresentation": "CH3-CHO"
+          "textRepresentation": "CH3-CHO",
+          "whyNot": "Acetaldehyde would leave only one CH3 on the ring carbon. Count them: two."
         }
       ],
       "correctReagents": ["acetone", "ethylene-glycol"],
@@ -2077,6 +2247,7 @@
     {
       "id": "q35",
       "level": "core",
+      "topics": ["carbonyls", "medicine"],
       "questionText": "Select the reagents that turn this sugar into a glycoside, with acid as catalyst:",
       "product": {
         "name": "Methyl α-D-gluco-pyranoside",
@@ -2104,28 +2275,32 @@
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol would give the ethyl glycoside. Look at the small group on O."
         },
         {
           "id": "sodium-borohydride",
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride would reduce the sugar to sorbitol and lose the ring."
         },
         {
           "id": "acetic-acid",
           "name": "Acetic Acid",
           "formula": "CH3COOH",
           "imagePath": "assets/molecules/acetic-acid.svg",
-          "textRepresentation": "CH3-COOH"
+          "textRepresentation": "CH3-COOH",
+          "whyNot": "Acetic acid would make esters of the OH groups, not a glycoside."
         },
         {
           "id": "acetone",
           "name": "Acetone",
           "formula": "C3H6O",
           "imagePath": "assets/molecules/acetone.svg",
-          "textRepresentation": "CH3-CO-CH3"
+          "textRepresentation": "CH3-CO-CH3",
+          "whyNot": "Acetone would tie up pairs of OH groups as acetals."
         }
       ],
       "correctReagents": ["d-glucose", "methanol"],
@@ -2138,6 +2313,7 @@
     {
       "id": "q36",
       "level": "core",
+      "topics": ["redox", "medicine"],
       "questionText": "Select the reagents that join two molecules through sulfur:",
       "product": {
         "name": "Diethyl Disulfide",
@@ -2165,28 +2341,32 @@
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol has oxygen, not sulfur. Look at what joins the two halves."
         },
         {
           "id": "sodium-iodide",
           "name": "Sodium Iodide",
           "formula": "NaI",
           "imagePath": "assets/molecules/sodium-iodide.svg",
-          "textRepresentation": "NaI"
+          "textRepresentation": "NaI",
+          "whyNot": "Iodide is what iodine turns into. It can't take up any more electrons."
         },
         {
           "id": "hydrochloric-acid",
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "Hydrochloric acid doesn't oxidize thiols. Making S-S is an oxidation."
         },
         {
           "id": "triethylamine",
           "name": "Triethylamine",
           "formula": "N(CH2CH3)3",
           "imagePath": "assets/molecules/triethylamine.svg",
-          "textRepresentation": "Et3N"
+          "textRepresentation": "Et3N",
+          "whyNot": "Triethylamine only takes H⁺. Something must also take the electrons."
         }
       ],
       "correctReagents": ["ethanethiol", "iodine"],
@@ -2199,6 +2379,7 @@
     {
       "id": "q37",
       "level": "core",
+      "topics": ["alkenes", "redox", "medicine"],
       "questionText": "Select the reagents for this epoxidation:",
       "product": {
         "name": "Cyclohexene Oxide",
@@ -2226,28 +2407,32 @@
           "name": "Cyclohexanol",
           "formula": "C6H12O",
           "imagePath": "assets/molecules/cyclohexanol.svg",
-          "textRepresentation": "Cyclohexanol"
+          "textRepresentation": "Cyclohexanol",
+          "whyNot": "Cyclohexanol has no C=C to add an oxygen to."
         },
         {
           "id": "benzoic-acid",
           "name": "Benzoic Acid",
           "formula": "C7H6O2",
           "imagePath": "assets/molecules/benzoic-acid.svg",
-          "textRepresentation": "C7H6O2"
+          "textRepresentation": "C7H6O2",
+          "whyNot": "Benzoic acid has no O-O bond, so it has no spare oxygen to give."
         },
         {
           "id": "bromine",
           "name": "Bromine",
           "formula": "Br2",
           "imagePath": "assets/molecules/bromine.svg",
-          "textRepresentation": "Br2"
+          "textRepresentation": "Br2",
+          "whyNot": "Bromine would add two Br atoms and no oxygen."
         },
         {
           "id": "potassium-permanganate",
           "name": "Potassium Permanganate",
           "formula": "KMnO4",
           "imagePath": "assets/molecules/potassium-permanganate.svg",
-          "textRepresentation": "KMnO4"
+          "textRepresentation": "KMnO4",
+          "whyNot": "Permanganate would leave two OH groups, or cut the C=C."
         }
       ],
       "correctReagents": ["cyclohexene", "mcpba"],
@@ -2260,6 +2445,7 @@
     {
       "id": "q38",
       "level": "core",
+      "topics": ["aromatics", "nitrogen"],
       "questionText": "Select the reagents for this aromatic nitration, with sulfuric acid as catalyst:",
       "product": {
         "name": "Nitrobenzene",
@@ -2287,28 +2473,32 @@
           "name": "Cyclohexane",
           "formula": "C6H12",
           "imagePath": "assets/molecules/cyclohexane.svg",
-          "textRepresentation": "C6H12"
+          "textRepresentation": "C6H12",
+          "whyNot": "Cyclohexane isn't aromatic. It has no π electrons to attack with."
         },
         {
           "id": "sodium-cyanide",
           "name": "Sodium Cyanide",
           "formula": "NaCN",
           "imagePath": "assets/molecules/sodium-cyanide.svg",
-          "textRepresentation": "Na+-CN"
+          "textRepresentation": "Na+-CN",
+          "whyNot": "Cyanide is a nucleophile. Benzene needs an electrophile."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia is a nucleophile. The electron-rich ring won't react with it."
         },
         {
           "id": "hydrochloric-acid",
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "Hydrochloric acid has no nitrogen for the NO2 group."
         }
       ],
       "correctReagents": ["benzene", "nitric-acid"],
@@ -2321,6 +2511,7 @@
     {
       "id": "q39",
       "level": "core",
+      "topics": ["aromatics", "carbonyls", "medicine"],
       "questionText": "Select the reagents for this Friedel-Crafts acylation, with aluminum chloride:",
       "product": {
         "name": "Acetophenone",
@@ -2348,28 +2539,32 @@
           "name": "Chloroethane",
           "formula": "C2H5Cl",
           "imagePath": "assets/molecules/chloroethane.svg",
-          "textRepresentation": "CH3CH2-Cl"
+          "textRepresentation": "CH3CH2-Cl",
+          "whyNot": "Chloroethane would give ethylbenzene. The product has a C=O."
         },
         {
           "id": "acetaldehyde",
           "name": "Acetaldehyde",
           "formula": "C2H4O",
           "imagePath": "assets/molecules/acetaldehyde.svg",
-          "textRepresentation": "CH3-CHO"
+          "textRepresentation": "CH3-CHO",
+          "whyNot": "Acetaldehyde has no leaving group, so it can't form the acylium ion."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol has no C=O to put on the ring."
         },
         {
           "id": "cyclohexane",
           "name": "Cyclohexane",
           "formula": "C6H12",
           "imagePath": "assets/molecules/cyclohexane.svg",
-          "textRepresentation": "C6H12"
+          "textRepresentation": "C6H12",
+          "whyNot": "Cyclohexane isn't aromatic, so it can't attack the acylium ion."
         }
       ],
       "correctReagents": ["benzene", "acetyl-chloride"],
@@ -2382,6 +2577,7 @@
     {
       "id": "q40",
       "level": "core",
+      "topics": ["carbonyls"],
       "questionText": "Select the reagents for this Grignard reaction (acid is added at the end):",
       "product": {
         "name": "tert-Butanol",
@@ -2409,28 +2605,32 @@
           "name": "Acetaldehyde",
           "formula": "C2H4O",
           "imagePath": "assets/molecules/acetaldehyde.svg",
-          "textRepresentation": "CH3-CHO"
+          "textRepresentation": "CH3-CHO",
+          "whyNot": "Acetaldehyde would give 2-propanol. You need three CH3 groups on one carbon."
         },
         {
           "id": "phenylmagnesium-bromide",
           "name": "Phenylmagnesium Bromide",
           "formula": "C6H5MgBr",
           "imagePath": "assets/molecules/phenylmagnesium-bromide.svg",
-          "textRepresentation": "C6H5-MgBr"
+          "textRepresentation": "C6H5-MgBr",
+          "whyNot": "This Grignard would add a phenyl ring. The product has only CH3 groups."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol's acidic H would destroy the Grignard reagent."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water comes at the end. Now it would turn the Grignard into methane."
         }
       ],
       "correctReagents": ["acetone", "methylmagnesium-bromide"],
@@ -2443,6 +2643,7 @@
     {
       "id": "q41",
       "level": "core",
+      "topics": ["aromatics", "carbonyls", "nitrogen", "medicine"],
       "questionText": "Select the reagents for making this fever and pain medicine:",
       "product": {
         "name": "Paracetamol",
@@ -2470,28 +2671,32 @@
           "name": "Aniline",
           "formula": "C6H7N",
           "imagePath": "assets/molecules/aniline.svg",
-          "textRepresentation": "C6H7N"
+          "textRepresentation": "C6H7N",
+          "whyNot": "Aniline has no OH. You would get acetanilide, an older pain medicine."
         },
         {
           "id": "phenol",
           "name": "Phenol",
           "formula": "C6H6O",
           "imagePath": "assets/molecules/phenol.svg",
-          "textRepresentation": "C6H6O"
+          "textRepresentation": "C6H6O",
+          "whyNot": "Phenol has no nitrogen. You would get an ester, not an amide."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol has no acetyl group (CH3-C=O) to give."
         },
         {
           "id": "methylamine",
           "name": "Methylamine",
           "formula": "CH3NH2",
           "imagePath": "assets/molecules/methylamine.svg",
-          "textRepresentation": "CH3-NH2"
+          "textRepresentation": "CH3-NH2",
+          "whyNot": "Methylamine has no aromatic ring. The product has one."
         }
       ],
       "correctReagents": ["4-aminophenol", "acetic-anhydride"],
@@ -2504,6 +2709,7 @@
     {
       "id": "q42",
       "level": "core",
+      "topics": ["carbonyls", "medicine"],
       "questionText": "Select the reagents for this cyanohydrin:",
       "product": {
         "name": "Mandelonitrile",
@@ -2531,28 +2737,32 @@
           "name": "Benzoic Acid",
           "formula": "C7H6O2",
           "imagePath": "assets/molecules/benzoic-acid.svg",
-          "textRepresentation": "C7H6O2"
+          "textRepresentation": "C7H6O2",
+          "whyNot": "The OH in an acid makes its C=O much less reactive. Cyanide won't add here."
         },
         {
           "id": "acetone",
           "name": "Acetone",
           "formula": "C3H6O",
           "imagePath": "assets/molecules/acetone.svg",
-          "textRepresentation": "CH3-CO-CH3"
+          "textRepresentation": "CH3-CO-CH3",
+          "whyNot": "Acetone would work, but the product would carry two CH3 groups and no ring."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia would start an imine. The product has a C≡N and an OH."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol would give an acetal. The product needs a C≡N group."
         }
       ],
       "correctReagents": ["benzaldehyde", "hydrogen-cyanide"],
@@ -2565,6 +2775,7 @@
     {
       "id": "q43",
       "level": "core",
+      "topics": ["redox", "carbonyls", "aromatics"],
       "questionText": "Select the reagents for this ester reduction (water is added at the end):",
       "product": {
         "name": "Benzyl Alcohol",
@@ -2592,28 +2803,32 @@
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide would cut the ester into a benzoate salt, not reduce it."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol is what the ester loses. It can't reduce anything here."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water comes at the end. LiAlH4 reacts violently with it."
         },
         {
           "id": "pyridinium-chlorochromate",
           "name": "Pyridinium Chlorochromate",
           "formula": "C5H5NHClCrO3",
           "imagePath": "assets/molecules/pyridinium-chlorochromate.svg",
-          "textRepresentation": "PCC"
+          "textRepresentation": "PCC",
+          "whyNot": "PCC oxidizes. Ester to alcohol is a reduction."
         }
       ],
       "correctReagents": ["methyl-benzoate", "lithium-aluminum-hydride"],
@@ -2626,6 +2841,7 @@
     {
       "id": "q44",
       "level": "core",
+      "topics": ["carbonyls"],
       "questionText": "Select the reagents that activate this carboxylic acid:",
       "product": {
         "name": "Benzoyl Chloride",
@@ -2653,28 +2869,32 @@
           "name": "Sodium Chloride",
           "formula": "NaCl",
           "imagePath": "assets/molecules/sodium-chloride.svg",
-          "textRepresentation": "NaCl"
+          "textRepresentation": "NaCl",
+          "whyNot": "Chloride can't push out OH⁻, which is a much worse leaving group."
         },
         {
           "id": "hydrochloric-acid",
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "HCl can't make an acid chloride: any water formed would turn it back into the acid."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol would give an ester. The product has a chlorine."
         },
         {
           "id": "chlorine",
           "name": "Chlorine",
           "formula": "Cl2",
           "imagePath": "assets/molecules/chlorine.svg",
-          "textRepresentation": "Cl2"
+          "textRepresentation": "Cl2",
+          "whyNot": "Chlorine doesn't swap the OH of an acid for Cl."
         }
       ],
       "correctReagents": ["benzoic-acid", "thionyl-chloride"],
@@ -2687,6 +2907,7 @@
     {
       "id": "q45",
       "level": "advanced",
+      "topics": ["aromatics"],
       "questionText": "Select the coupling partners for this Suzuki reaction (Pd catalyst and base):",
       "product": {
         "name": "Biphenyl",
@@ -2714,28 +2935,32 @@
           "name": "Styrene",
           "formula": "C8H8",
           "imagePath": "assets/molecules/styrene.svg",
-          "textRepresentation": "C6H5-CH=CH2"
+          "textRepresentation": "C6H5-CH=CH2",
+          "whyNot": "Styrene would give a Heck product, with two carbons between the rings."
         },
         {
           "id": "triethylamine",
           "name": "Triethylamine",
           "formula": "N(CH2CH3)3",
           "imagePath": "assets/molecules/triethylamine.svg",
-          "textRepresentation": "Et3N"
+          "textRepresentation": "Et3N",
+          "whyNot": "Triethylamine can only be the base. It isn't a coupling partner."
         },
         {
           "id": "cyclohexane",
           "name": "Cyclohexane",
           "formula": "C6H12",
           "imagePath": "assets/molecules/cyclohexane.svg",
-          "textRepresentation": "C6H12"
+          "textRepresentation": "C6H12",
+          "whyNot": "Cyclohexane has no boron or halogen, and its ring isn't aromatic."
         },
         {
           "id": "phenol",
           "name": "Phenol",
           "formula": "C6H6O",
           "imagePath": "assets/molecules/phenol.svg",
-          "textRepresentation": "C6H6O"
+          "textRepresentation": "C6H6O",
+          "whyNot": "Phenol would first need its OH turned into a good leaving group."
         }
       ],
       "correctReagents": ["phenylboronic-acid", "iodobenzene"],
@@ -2748,6 +2973,7 @@
     {
       "id": "q46",
       "level": "advanced",
+      "topics": ["nitrogen", "carbonyls"],
       "questionText": "Select the reagents for this enamine (acid catalyst, water removed):",
       "product": {
         "name": "1-Pyrrolidino-cyclohexene",
@@ -2775,28 +3001,32 @@
           "name": "Triethylamine",
           "formula": "N(CH2CH3)3",
           "imagePath": "assets/molecules/triethylamine.svg",
-          "textRepresentation": "Et3N"
+          "textRepresentation": "Et3N",
+          "whyNot": "Triethylamine has no N-H to lose, so it can't form an enamine."
         },
         {
           "id": "methylamine",
           "name": "Methylamine",
           "formula": "CH3NH2",
           "imagePath": "assets/molecules/methylamine.svg",
-          "textRepresentation": "CH3-NH2"
+          "textRepresentation": "CH3-NH2",
+          "whyNot": "Methylamine is primary, so it would give an imine (C=N)."
         },
         {
           "id": "cyclohexanol",
           "name": "Cyclohexanol",
           "formula": "C6H12O",
           "imagePath": "assets/molecules/cyclohexanol.svg",
-          "textRepresentation": "Cyclohexanol"
+          "textRepresentation": "Cyclohexanol",
+          "whyNot": "Cyclohexanol has no C=O for the nitrogen to attack."
         },
         {
           "id": "acetone",
           "name": "Acetone",
           "formula": "C3H6O",
           "imagePath": "assets/molecules/acetone.svg",
-          "textRepresentation": "CH3-CO-CH3"
+          "textRepresentation": "CH3-CO-CH3",
+          "whyNot": "Acetone would give a small open-chain enamine. The product has a six-ring."
         }
       ],
       "correctReagents": ["cyclohexanone", "pyrrolidine"],
@@ -2809,6 +3039,7 @@
     {
       "id": "q47",
       "level": "advanced",
+      "topics": ["carbonyls"],
       "questionText": "Select the reagents for this Robinson annulation (base, then heat):",
       "product": {
         "name": "Δ1(9)-2-Octalone",
@@ -2836,28 +3067,32 @@
           "name": "Acetone",
           "formula": "C3H6O",
           "imagePath": "assets/molecules/acetone.svg",
-          "textRepresentation": "CH3-CO-CH3"
+          "textRepresentation": "CH3-CO-CH3",
+          "whyNot": "Acetone has no ring and no C=C. The product needs two fused rings."
         },
         {
           "id": "ethyl-acrylate",
           "name": "Ethyl Acrylate",
           "formula": "C5H8O2",
           "imagePath": "assets/molecules/ethyl-acrylate.svg",
-          "textRepresentation": "CH2=CH-COOEt"
+          "textRepresentation": "CH2=CH-COOEt",
+          "whyNot": "Ethyl acrylate can do the Michael step, but it has no CH3 ketone to close this ring."
         },
         {
           "id": "cyclohexanol",
           "name": "Cyclohexanol",
           "formula": "C6H12O",
           "imagePath": "assets/molecules/cyclohexanol.svg",
-          "textRepresentation": "Cyclohexanol"
+          "textRepresentation": "Cyclohexanol",
+          "whyNot": "Cyclohexanol can't form an enolate. You need the ketone."
         },
         {
           "id": "styrene",
           "name": "Styrene",
           "formula": "C8H8",
           "imagePath": "assets/molecules/styrene.svg",
-          "textRepresentation": "C6H5-CH=CH2"
+          "textRepresentation": "C6H5-CH=CH2",
+          "whyNot": "Styrene has no C=O next to its C=C, so an enolate won't add to it."
         }
       ],
       "correctReagents": ["cyclohexanone", "methyl-vinyl-ketone"],
@@ -2870,6 +3105,7 @@
     {
       "id": "q48",
       "level": "advanced",
+      "topics": ["redox", "carbonyls"],
       "questionText": "Select the reagents for this Baeyer-Villiger oxidation:",
       "product": {
         "name": "ε-Caprolactone",
@@ -2897,28 +3133,32 @@
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride would reduce the ketone to an alcohol."
         },
         {
           "id": "cyclohexanol",
           "name": "Cyclohexanol",
           "formula": "C6H12O",
           "imagePath": "assets/molecules/cyclohexanol.svg",
-          "textRepresentation": "Cyclohexanol"
+          "textRepresentation": "Cyclohexanol",
+          "whyNot": "Cyclohexanol has no C=O for the peracid to attack."
         },
         {
           "id": "benzoic-acid",
           "name": "Benzoic Acid",
           "formula": "C7H6O2",
           "imagePath": "assets/molecules/benzoic-acid.svg",
-          "textRepresentation": "C7H6O2"
+          "textRepresentation": "C7H6O2",
+          "whyNot": "Benzoic acid lacks the O-O bond that supplies the extra oxygen."
         },
         {
           "id": "pyridinium-chlorochromate",
           "name": "Pyridinium Chlorochromate",
           "formula": "C5H5NHClCrO3",
           "imagePath": "assets/molecules/pyridinium-chlorochromate.svg",
-          "textRepresentation": "PCC"
+          "textRepresentation": "PCC",
+          "whyNot": "PCC oxidizes alcohols. It leaves a ketone alone."
         }
       ],
       "correctReagents": ["cyclohexanone", "mcpba"],
@@ -2931,6 +3171,7 @@
     {
       "id": "q49",
       "level": "advanced",
+      "topics": ["nitrogen", "carbonyls"],
       "questionText": "Select the reagents for this Beckmann rearrangement (with heat):",
       "product": {
         "name": "ε-Caprolactam",
@@ -2958,28 +3199,32 @@
           "name": "Sodium Hydroxide",
           "formula": "NaOH",
           "imagePath": "assets/molecules/sodium-hydroxide.svg",
-          "textRepresentation": "Na+-OH"
+          "textRepresentation": "Na+-OH",
+          "whyNot": "Hydroxide can't turn the N-OH into a good leaving group. Acid can."
         },
         {
           "id": "cyclohexanol",
           "name": "Cyclohexanol",
           "formula": "C6H12O",
           "imagePath": "assets/molecules/cyclohexanol.svg",
-          "textRepresentation": "Cyclohexanol"
+          "textRepresentation": "Cyclohexanol",
+          "whyNot": "Cyclohexanol has no nitrogen. The product has one in its ring."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia isn't needed: the nitrogen is already in one of the cards."
         },
         {
           "id": "sodium-borohydride",
           "name": "Sodium Borohydride",
           "formula": "NaBH4",
           "imagePath": "assets/molecules/sodium-borohydride.svg",
-          "textRepresentation": "NaBH4"
+          "textRepresentation": "NaBH4",
+          "whyNot": "Borohydride is a reducing agent. This is a rearrangement."
         }
       ],
       "correctReagents": ["cyclohexanone-oxime", "sulfuric-acid"],
@@ -2992,6 +3237,7 @@
     {
       "id": "q50",
       "level": "advanced",
+      "topics": ["nitrogen", "substitution"],
       "questionText": "Select the reagents for the first step of this Gabriel amine synthesis:",
       "product": {
         "name": "N-Ethyl-phthalimide",
@@ -3019,28 +3265,32 @@
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol's OH is a poor leaving group, so SN2 won't happen."
         },
         {
           "id": "bromobenzene",
           "name": "Bromobenzene",
           "formula": "C6H5Br",
           "imagePath": "assets/molecules/bromobenzene.svg",
-          "textRepresentation": "C6H5Br"
+          "textRepresentation": "C6H5Br",
+          "whyNot": "Bromobenzene can't do SN2: its Br sits on a flat ring carbon."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia gets alkylated again and again by bromoethane. The Gabriel synthesis avoids that."
         },
         {
           "id": "sodium-cyanide",
           "name": "Sodium Cyanide",
           "formula": "NaCN",
           "imagePath": "assets/molecules/sodium-cyanide.svg",
-          "textRepresentation": "Na+-CN"
+          "textRepresentation": "Na+-CN",
+          "whyNot": "Cyanide would give a nitrile. The product keeps the phthalimide."
         }
       ],
       "correctReagents": ["potassium-phthalimide", "bromoethane"],
@@ -3053,6 +3303,7 @@
     {
       "id": "q51",
       "level": "advanced",
+      "topics": ["aromatics", "nitrogen", "medicine"],
       "questionText": "Select the reagents for this azo dye (kept cold, mildly basic):",
       "product": {
         "name": "4-Hydroxy-azobenzene",
@@ -3080,28 +3331,32 @@
           "name": "Aniline",
           "formula": "C6H7N",
           "imagePath": "assets/molecules/aniline.svg",
-          "textRepresentation": "C6H7N"
+          "textRepresentation": "C6H7N",
+          "whyNot": "Aniline would leave a nitrogen group where the product has an OH."
         },
         {
           "id": "benzene",
           "name": "Benzene",
           "formula": "C6H6",
           "imagePath": "assets/molecules/benzene.svg",
-          "textRepresentation": "C6H6"
+          "textRepresentation": "C6H6",
+          "whyNot": "Benzene isn't electron-rich enough for a diazonium ion."
         },
         {
           "id": "nitrobenzene",
           "name": "Nitrobenzene",
           "formula": "C6H5NO2",
           "imagePath": "assets/molecules/nitrobenzene.svg",
-          "textRepresentation": "C6H5NO2"
+          "textRepresentation": "C6H5NO2",
+          "whyNot": "The nitro group pulls electrons out of the ring, so it won't attack."
         },
         {
           "id": "sodium-chloride",
           "name": "Sodium Chloride",
           "formula": "NaCl",
           "imagePath": "assets/molecules/sodium-chloride.svg",
-          "textRepresentation": "NaCl"
+          "textRepresentation": "NaCl",
+          "whyNot": "Sodium chloride has no ring. You need two aromatic partners."
         }
       ],
       "correctReagents": ["benzenediazonium-chloride", "phenol"],
@@ -3114,6 +3369,7 @@
     {
       "id": "q52",
       "level": "advanced",
+      "topics": ["nitrogen", "alkenes", "medicine"],
       "questionText": "Select the partners for this copper-catalyzed click reaction:",
       "product": {
         "name": "1-Benzyl-4-phenyl-1,2,3-triazole",
@@ -3141,28 +3397,32 @@
           "name": "Styrene",
           "formula": "C8H8",
           "imagePath": "assets/molecules/styrene.svg",
-          "textRepresentation": "C6H5-CH=CH2"
+          "textRepresentation": "C6H5-CH=CH2",
+          "whyNot": "Styrene has a C=C. The copper-catalyzed click needs a terminal alkyne."
         },
         {
           "id": "benzyl-alcohol",
           "name": "Benzyl Alcohol",
           "formula": "C7H8O",
           "imagePath": "assets/molecules/benzyl-alcohol.svg",
-          "textRepresentation": "C7H8O"
+          "textRepresentation": "C7H8O",
+          "whyNot": "Benzyl alcohol has no N3 group. The triazole needs three nitrogens."
         },
         {
           "id": "sodium-cyanide",
           "name": "Sodium Cyanide",
           "formula": "NaCN",
           "imagePath": "assets/molecules/sodium-cyanide.svg",
-          "textRepresentation": "Na+-CN"
+          "textRepresentation": "Na+-CN",
+          "whyNot": "Cyanide has only one nitrogen, and it would tie up the copper."
         },
         {
           "id": "benzene",
           "name": "Benzene",
           "formula": "C6H6",
           "imagePath": "assets/molecules/benzene.svg",
-          "textRepresentation": "C6H6"
+          "textRepresentation": "C6H6",
+          "whyNot": "Benzene has neither an azide nor an alkyne."
         }
       ],
       "correctReagents": ["benzyl-azide", "phenylacetylene"],
@@ -3175,6 +3435,7 @@
     {
       "id": "q53",
       "level": "advanced",
+      "topics": ["aromatics", "nitrogen", "medicine"],
       "questionText": "Select the reagents for this substitution on an aromatic ring:",
       "product": {
         "name": "N-Methyl-2,4-dinitroaniline",
@@ -3202,28 +3463,32 @@
           "name": "Fluorobenzene",
           "formula": "C6H5F",
           "imagePath": "assets/molecules/fluorobenzene.svg",
-          "textRepresentation": "C6H5F"
+          "textRepresentation": "C6H5F",
+          "whyNot": "Fluorobenzene has no nitro groups to hold the extra negative charge."
         },
         {
           "id": "nitrobenzene",
           "name": "Nitrobenzene",
           "formula": "C6H5NO2",
           "imagePath": "assets/molecules/nitrobenzene.svg",
-          "textRepresentation": "C6H5NO2"
+          "textRepresentation": "C6H5NO2",
+          "whyNot": "Nitrobenzene has no fluorine here to leave."
         },
         {
           "id": "triethylamine",
           "name": "Triethylamine",
           "formula": "N(CH2CH3)3",
           "imagePath": "assets/molecules/triethylamine.svg",
-          "textRepresentation": "Et3N"
+          "textRepresentation": "Et3N",
+          "whyNot": "Triethylamine has no N-H and would bring three ethyl groups."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol has no nitrogen. The product has a new C-N bond."
         }
       ],
       "correctReagents": ["1-fluoro-2-4-dinitrobenzene", "methylamine"],
@@ -3236,6 +3501,7 @@
     {
       "id": "q54",
       "level": "advanced",
+      "topics": ["medicine", "nitrogen"],
       "questionText": "A paracetamol overdose makes a toxic quinone imine. Select it and the amino acid it binds:",
       "product": {
         "name": "3-(Cystein-S-yl)-paracetamol",
@@ -3263,28 +3529,32 @@
           "name": "L-Serine",
           "formula": "C3H7NO3",
           "imagePath": "assets/molecules/l-serine.svg",
-          "textRepresentation": "C3H7NO3"
+          "textRepresentation": "C3H7NO3",
+          "whyNot": "Serine has an OH where cysteine has an SH. Sulfur is the better nucleophile here."
         },
         {
           "id": "glycine",
           "name": "Glycine",
           "formula": "C2H5NO2",
           "imagePath": "assets/molecules/glycine.svg",
-          "textRepresentation": "C2H5NO2"
+          "textRepresentation": "C2H5NO2",
+          "whyNot": "Glycine has no sulfur side chain. Look for the S in the product."
         },
         {
           "id": "paracetamol",
           "name": "Paracetamol",
           "formula": "C8H9NO2",
           "imagePath": "assets/molecules/paracetamol.svg",
-          "textRepresentation": "C8H9NO2"
+          "textRepresentation": "C8H9NO2",
+          "whyNot": "Paracetamol is the safe form. The liver oxidizes it to the toxic one."
         },
         {
           "id": "acetic-anhydride",
           "name": "Acetic Anhydride",
           "formula": "C4H6O3",
           "imagePath": "assets/molecules/acetic-anhydride.svg",
-          "textRepresentation": "C4H6O3"
+          "textRepresentation": "C4H6O3",
+          "whyNot": "Acetic anhydride adds acetyl groups. It isn't an amino acid."
         }
       ],
       "correctReagents": ["napqi", "l-cysteine"],
@@ -3297,10 +3567,11 @@
     {
       "id": "q55",
       "level": "advanced",
+      "topics": ["carbonyls", "medicine"],
       "questionText": "Select the reagents for this Knoevenagel condensation (amine base as catalyst):",
       "product": {
         "name": "Diethyl Benzylidene-malonate",
-        "formula": "C19H17P",
+        "formula": "C14H16O4",
         "imagePath": "assets/molecules/diethyl-benzylidenemalonate.svg",
         "textRepresentation": "C14H16O4"
       },
@@ -3324,28 +3595,32 @@
           "name": "Ethyl Acetate",
           "formula": "C4H8O2",
           "imagePath": "assets/molecules/ethyl-acetate.svg",
-          "textRepresentation": "CH3-COO-CH2CH3"
+          "textRepresentation": "CH3-COO-CH2CH3",
+          "whyNot": "Ethyl acetate has one ester, so its CH isn't acidic enough. The product has two."
         },
         {
           "id": "triethylamine",
           "name": "Triethylamine",
           "formula": "N(CH2CH3)3",
           "imagePath": "assets/molecules/triethylamine.svg",
-          "textRepresentation": "Et3N"
+          "textRepresentation": "Et3N",
+          "whyNot": "An amine is only the catalyst here. It isn't part of the product."
         },
         {
           "id": "benzoic-acid",
           "name": "Benzoic Acid",
           "formula": "C7H6O2",
           "imagePath": "assets/molecules/benzoic-acid.svg",
-          "textRepresentation": "C7H6O2"
+          "textRepresentation": "C7H6O2",
+          "whyNot": "Benzoic acid isn't an aldehyde. The enolate would only take its H⁺."
         },
         {
           "id": "ethanol",
           "name": "Ethanol",
           "formula": "C2H5OH",
           "imagePath": "assets/molecules/ethanol.svg",
-          "textRepresentation": "HO-CH2CH3"
+          "textRepresentation": "HO-CH2CH3",
+          "whyNot": "Ethanol has no acidic CH2 and no C=O."
         }
       ],
       "correctReagents": ["benzaldehyde", "diethyl-malonate"],
@@ -3358,6 +3633,7 @@
     {
       "id": "q56",
       "level": "advanced",
+      "topics": ["alkenes", "redox"],
       "questionText": "Select the reagents for this cleavage (dimethyl sulfide is added at the end):",
       "product": {
         "name": "Acetone",
@@ -3385,28 +3661,32 @@
           "name": "Bromine",
           "formula": "Br2",
           "imagePath": "assets/molecules/bromine.svg",
-          "textRepresentation": "Br2"
+          "textRepresentation": "Br2",
+          "whyNot": "Bromine would add to the C=C, not cut it."
         },
         {
           "id": "hydrogen",
           "name": "Hydrogen",
           "formula": "H2",
           "imagePath": "assets/molecules/hydrogen.svg",
-          "textRepresentation": "H2"
+          "textRepresentation": "H2",
+          "whyNot": "Hydrogen would turn the C=C into C-C. Here it must be cut."
         },
         {
           "id": "hydrochloric-acid",
           "name": "Hydrochloric Acid",
           "formula": "HCl",
           "imagePath": "assets/molecules/hydrochloric-acid.svg",
-          "textRepresentation": "HCl"
+          "textRepresentation": "HCl",
+          "whyNot": "Hydrochloric acid would add H and Cl. No oxygen would come in."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol is only a common solvent for this. It can't cut a C=C."
         }
       ],
       "correctReagents": ["2-3-dimethylbut-2-ene", "ozone"],
@@ -3419,6 +3699,7 @@
     {
       "id": "q57",
       "level": "advanced",
+      "topics": ["alkenes"],
       "questionText": "Select the reagents for this Simmons-Smith reaction (zinc-copper couple):",
       "product": {
         "name": "Norcarane",
@@ -3446,28 +3727,32 @@
           "name": "Iodine",
           "formula": "I2",
           "imagePath": "assets/molecules/iodine.svg",
-          "textRepresentation": "I2"
+          "textRepresentation": "I2",
+          "whyNot": "Iodine has no carbon. The new ring needs one more CH2."
         },
         {
           "id": "methanol",
           "name": "Methanol",
           "formula": "CH3OH",
           "imagePath": "assets/molecules/methanol.svg",
-          "textRepresentation": "HO-CH3"
+          "textRepresentation": "HO-CH3",
+          "whyNot": "Methanol won't give up its carbon as a CH2."
         },
         {
           "id": "cyclohexane",
           "name": "Cyclohexane",
           "formula": "C6H12",
           "imagePath": "assets/molecules/cyclohexane.svg",
-          "textRepresentation": "C6H12"
+          "textRepresentation": "C6H12",
+          "whyNot": "Cyclohexane has no C=C for the CH2 to add to."
         },
         {
           "id": "water",
           "name": "Water",
           "formula": "H2O",
           "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "textRepresentation": "H2O",
+          "whyNot": "Water has no carbon, and it would destroy the zinc reagent."
         }
       ],
       "correctReagents": ["cyclohexene", "diiodomethane"],
@@ -3480,6 +3765,7 @@
     {
       "id": "q58",
       "level": "advanced",
+      "topics": ["nitrogen", "carbonyls", "medicine"],
       "questionText": "Select the reagents for this Paal-Knorr synthesis:",
       "product": {
         "name": "2,5-Dimethylpyrrole",
@@ -3507,28 +3793,32 @@
           "name": "Methylamine",
           "formula": "CH3NH2",
           "imagePath": "assets/molecules/methylamine.svg",
-          "textRepresentation": "CH3-NH2"
+          "textRepresentation": "CH3-NH2",
+          "whyNot": "Methylamine would leave a CH3 on the ring nitrogen. Here it carries an H."
         },
         {
           "id": "acetone",
           "name": "Acetone",
           "formula": "C3H6O",
           "imagePath": "assets/molecules/acetone.svg",
-          "textRepresentation": "CH3-CO-CH3"
+          "textRepresentation": "CH3-CO-CH3",
+          "whyNot": "Acetone has only one C=O. The ring needs two, with two carbons between them."
         },
         {
           "id": "triethylamine",
           "name": "Triethylamine",
           "formula": "N(CH2CH3)3",
           "imagePath": "assets/molecules/triethylamine.svg",
-          "textRepresentation": "Et3N"
+          "textRepresentation": "Et3N",
+          "whyNot": "Triethylamine has no N-H, so it can't join the ring."
         },
         {
           "id": "hydrazine",
           "name": "Hydrazine",
           "formula": "N2H4",
           "imagePath": "assets/molecules/hydrazine.svg",
-          "textRepresentation": "N2H4"
+          "textRepresentation": "N2H4",
+          "whyNot": "Hydrazine would put two nitrogens in the ring. The product has one."
         }
       ],
       "correctReagents": ["hexane-2-5-dione", "ammonia"],
@@ -3541,6 +3831,7 @@
     {
       "id": "q59",
       "level": "advanced",
+      "topics": ["nitrogen", "aromatics", "medicine"],
       "questionText": "Select the reagents for this Fischer indole synthesis (acid and heat):",
       "product": {
         "name": "2-Methylindole",
@@ -3568,28 +3859,32 @@
           "name": "Aniline",
           "formula": "C6H7N",
           "imagePath": "assets/molecules/aniline.svg",
-          "textRepresentation": "C6H7N"
+          "textRepresentation": "C6H7N",
+          "whyNot": "Aniline has one nitrogen. The key step breaks an N-N bond."
         },
         {
           "id": "acetaldehyde",
           "name": "Acetaldehyde",
           "formula": "C2H4O",
           "imagePath": "assets/molecules/acetaldehyde.svg",
-          "textRepresentation": "CH3-CHO"
+          "textRepresentation": "CH3-CHO",
+          "whyNot": "Acetaldehyde has too few carbons to give an indole with a CH3 group."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia comes out of this reaction. It doesn't go in."
         },
         {
           "id": "benzene",
           "name": "Benzene",
           "formula": "C6H6",
           "imagePath": "assets/molecules/benzene.svg",
-          "textRepresentation": "C6H6"
+          "textRepresentation": "C6H6",
+          "whyNot": "Benzene has no nitrogen. The indole keeps one from the hydrazine."
         }
       ],
       "correctReagents": ["phenylhydrazine", "acetone"],
@@ -3602,6 +3897,7 @@
     {
       "id": "q60",
       "level": "advanced",
+      "topics": ["nitrogen", "carbonyls", "medicine"],
       "questionText": "Select the reagents that open this strained ring, as in penicillin (then neutralized):",
       "product": {
         "name": "Methyl 3-Amino-propanoate",
@@ -3629,28 +3925,32 @@
           "name": "2-Pyrrolidinone",
           "formula": "C4H7NO",
           "imagePath": "assets/molecules/2-pyrrolidinone.svg",
-          "textRepresentation": "C4H7NO"
+          "textRepresentation": "C4H7NO",
+          "whyNot": "This five-ring has little strain, so it stays closed. Its chain is also too long."
         },
         {
           "id": "ammonia",
           "name": "Ammonia",
           "formula": "NH3",
           "imagePath": "assets/molecules/ammonia.svg",
-          "textRepresentation": "NH3"
+          "textRepresentation": "NH3",
+          "whyNot": "Ammonia would give an amide. The product is a methyl ester."
         },
         {
           "id": "sodium-chloride",
           "name": "Sodium Chloride",
           "formula": "NaCl",
           "imagePath": "assets/molecules/sodium-chloride.svg",
-          "textRepresentation": "NaCl"
+          "textRepresentation": "NaCl",
+          "whyNot": "Chloride is too weak a nucleophile to open the ring."
         },
         {
           "id": "acetone",
           "name": "Acetone",
           "formula": "C3H6O",
           "imagePath": "assets/molecules/acetone.svg",
-          "textRepresentation": "CH3-CO-CH3"
+          "textRepresentation": "CH3-CO-CH3",
+          "whyNot": "Acetone has no nucleophile to attack the ring's C=O."
         }
       ],
       "correctReagents": ["2-azetidinone", "sodium-methoxide"],

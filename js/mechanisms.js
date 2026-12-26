@@ -585,7 +585,8 @@ const Mechanisms = (() => {
     
     const polar = ([x, y], angle, distance) => [x + distance * Math.cos(angle * Math.PI / 180), y - distance * Math.sin(angle * Math.PI / 180)];
     
-    const drawStep = ({ atoms, bonds, arrows, words }) => {
+    // Where things are on the sheet
+    const geometry = (atoms) => {
         const at = (name) => {
             if (!atoms[name]) throw new Error(`Unknown atom "${name}"`);
             return atoms[name];
@@ -597,6 +598,55 @@ const Mechanisms = (() => {
             const wide = (o.s && direction > .7) || (o.e && direction < -.7);
             return 11 + (wide ? label.slice(1).replace(/\d/g, '').length * 11 + (/\d/.test(label) ? 6 : 0) : 0);
         };
+        // The start or end of an arrow
+        const spot = (end) => {
+            const pair = end.match(/^(\w+):(\d+)$/);
+            if (pair) return { p: polar(at(pair[1]), Number(pair[2]), 19), gap: 0 };
+            if (end.includes('-')) {
+                const names = end.split('-');
+                const [a, b] = names.map(at);
+                const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+                const ra = room(names[0], (b[0] - a[0]) / length);
+                const rb = room(names[1], (a[0] - b[0]) / length);
+                const t = (ra + (length - rb)) / 2 / length;
+                return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], gap: 5 };
+            }
+            return { p: at(end), gap: at(end)[2] ? 14 : 7 };
+        };
+        return { at, room, spot };
+    };
+    
+    const drawArrows = (atoms, arrows) => {
+        const { spot } = geometry(atoms);
+        const out = [];
+        arrows.forEach((arrow, i) => {
+            const [, from, to, bend, half] = arrow.match(/^(.+)>(.+)@(-?\d+)(~?)$/);
+            const a = spot(from);
+            const b = spot(to);
+            const dx = b.p[0] - a.p[0];
+            const dy = b.p[1] - a.p[1];
+            const length = Math.hypot(dx, dy);
+            const c = [a.p[0] + dx / 2 + dy / length * bend, a.p[1] + dy / 2 - dx / length * bend];
+            const toward = (p, gap) => {
+                const d = Math.hypot(c[0] - p[0], c[1] - p[1]);
+                return [p[0] + (c[0] - p[0]) / d * gap, p[1] + (c[1] - p[1]) / d * gap];
+            };
+            // Stop short of a lone pair that is already drawn on the target atom
+            const pairs = (atoms[to] && atoms[to][3] && atoms[to][3].lp) || [];
+            const arriving = Math.atan2(b.p[1] - c[1], c[0] - b.p[0]) * 180 / Math.PI;
+            if (pairs.some(angle => Math.abs((arriving - angle + 540) % 360 - 180) < 42)) b.gap = 21;
+            const s = toward(a.p, a.gap);
+            const e = toward(b.p, b.gap);
+            const angle = Math.atan2(e[1] - c[1], e[0] - c[0]);
+            const barb = (turn) => `${n(e[0] - 10 * Math.cos(angle + turn))} ${n(e[1] - 10 * Math.sin(angle + turn))}`;
+            out.push(`<path class="arrow" style="--i:${i}" pathLength="1" d="M${n(s[0])} ${n(s[1])}Q${n(c[0])} ${n(c[1])} ${n(e[0])} ${n(e[1])}"/>`,
+                `<path class="tip" style="--i:${i}" d="M${half ? '' : `${barb(.5 * Math.sign(-bend))}L`}${n(e[0])} ${n(e[1])}L${barb(.5 * Math.sign(bend))}"/>`);
+        });
+        return out.join('');
+    };
+    
+    const drawStep = ({ atoms, bonds, arrows, words }) => {
+        const { at, room } = geometry(atoms);
         const out = [];
         
         bonds.forEach(bond => {
@@ -630,45 +680,7 @@ const Mechanisms = (() => {
         
         words.forEach(([x, y, text]) => out.push(`<text class="word" x="${x}" y="${y}">${formula(text)}</text>`));
         
-        // Electron arrows, drawn last and in order
-        const spot = (end) => {
-            const pair = end.match(/^(\w+):(\d+)$/);
-            if (pair) return { p: polar(at(pair[1]), Number(pair[2]), 19), gap: 0 };
-            if (end.includes('-')) {
-                const names = end.split('-');
-                const [a, b] = names.map(at);
-                const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-                const ra = room(names[0], (b[0] - a[0]) / length);
-                const rb = room(names[1], (a[0] - b[0]) / length);
-                const t = (ra + (length - rb)) / 2 / length;
-                return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], gap: 5 };
-            }
-            return { p: at(end), gap: at(end)[2] ? 14 : 7 };
-        };
-        arrows.forEach((arrow, i) => {
-            const [, from, to, bend, half] = arrow.match(/^(.+)>(.+)@(-?\d+)(~?)$/);
-            const a = spot(from);
-            const b = spot(to);
-            const dx = b.p[0] - a.p[0];
-            const dy = b.p[1] - a.p[1];
-            const length = Math.hypot(dx, dy);
-            const c = [a.p[0] + dx / 2 + dy / length * bend, a.p[1] + dy / 2 - dx / length * bend];
-            const toward = (p, gap) => {
-                const d = Math.hypot(c[0] - p[0], c[1] - p[1]);
-                return [p[0] + (c[0] - p[0]) / d * gap, p[1] + (c[1] - p[1]) / d * gap];
-            };
-            // Stop short of a lone pair that is already drawn on the target atom
-            const pairs = (atoms[to] && atoms[to][3] && atoms[to][3].lp) || [];
-            const arriving = Math.atan2(b.p[1] - c[1], c[0] - b.p[0]) * 180 / Math.PI;
-            if (pairs.some(angle => Math.abs((arriving - angle + 540) % 360 - 180) < 42)) b.gap = 21;
-            const s = toward(a.p, a.gap);
-            const e = toward(b.p, b.gap);
-            const angle = Math.atan2(e[1] - c[1], e[0] - c[0]);
-            const barb = (turn) => `${n(e[0] - 10 * Math.cos(angle + turn))} ${n(e[1] - 10 * Math.sin(angle + turn))}`;
-            out.push(`<path class="arrow" style="--i:${i}" pathLength="1" d="M${n(s[0])} ${n(s[1])}Q${n(c[0])} ${n(c[1])} ${n(e[0])} ${n(e[1])}"/>`,
-                `<path class="tip" style="--i:${i}" d="M${half ? '' : `${barb(.5 * Math.sign(-bend))}L`}${n(e[0])} ${n(e[1])}L${barb(.5 * Math.sign(bend))}"/>`);
-        });
-        return out.join('');
+        return out.join('') + drawArrows(atoms, arrows);
     };
     
     const drawCycle = (stations) => {
@@ -689,5 +701,5 @@ const Mechanisms = (() => {
     /** The inside of an SVG with viewBox "0 0 340 200" for one step */
     const draw = (item) => item.cycle ? drawCycle(item.cycle) : drawStep(item);
     
-    return { get: (id) => pages[id], draw, formulaHtml };
+    return { get: (id) => pages[id], draw, drawArrows, geometry, formulaHtml };
 })();

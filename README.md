@@ -17,6 +17,11 @@ An interactive educational web application designed to help students learn organ
 - **Lab Notebook**: Hand-drawn mechanisms with electron-pushing arrows, written notes, and where the reaction matters in medicine, biology or industry
 - **Round Review**: Every round ends with its five reactions, each one opening its notebook page
 - **Progress Tracking**: See how much of each level you have solved. Unsolved reactions come up first
+- **Reasons, not just "wrong"**: Every wrong card explains why it doesn't fit, and a right one stays in its slot
+- **Mistakes come back**: A missed or skipped reaction returns at the end of the round and on another day, until it is right first time
+- **Topics**: Play one topic, from Starter up to the chosen level, or only your own mistakes
+- **Push the electrons**: On five reactions (q1, q3, q6, q21, q60) the player draws the curved arrows
+- **Saved reactions**: Tap the ribbon in the lab notes to keep a reaction in a notebook of your own
 - **Mobile-Friendly Design**: Learn on any device with touch support
 - **Audio Feedback**: Sound effects enhance the learning experience
 
@@ -94,6 +99,7 @@ To add new questions to the quiz, edit the `data/questions.json` file:
    {
      "id": "q6",
      "level": "core",
+     "topics": ["carbonyls"],
      "questionText": "Complete this reaction to form...",
      "product": {
        "name": "Product Name",
@@ -195,4 +201,6 @@ Developed with ❤️ for chemistry students
 
 ### Quiz Behavior
 
-The quiz shows 5 questions per round, all from the chosen level. Questions the player hasn't solved yet come first, then the ones solved longest ago. The level and the solved questions are remembered in the player's own browser and never sent anywhere.
+The quiz shows 5 questions per round. Up to three mistakes from earlier days come first, then reactions the player hasn't solved, then the ones solved longest ago. Only a right answer on the first try counts as solved. Level, topic, solved, missed and saved reactions are remembered in the player's own browser and never sent anywhere.
+
+Every wrong card needs a `whyNot` (at most 95 characters). To add electron pushing to a reaction, write one hint per arrow in `js/electrons.js`; the arrows themselves come from `js/mechanisms.js`.

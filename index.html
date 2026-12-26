@@ -12,11 +12,13 @@
     <meta property="og:url" content="https://muzapro.github.io/Organic-Chemistry-Quiz-JS/">
     <meta property="og:image" content="https://muzapro.github.io/Organic-Chemistry-Quiz-JS/assets/images/cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    <link rel="icon" href="assets/images/favicon.ico?v=2" sizes="32x32">
+    <link rel="icon" href="assets/images/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Jost:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
-    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
     <canvas id="wall" aria-hidden="true"></canvas>
@@ -33,6 +35,10 @@
                     <label><input type="radio" name="level" value="core"><b>Core</b><span>Second course, medicine, pharmacy</span><i></i></label>
                     <label><input type="radio" name="level" value="advanced"><b>Advanced</b><span>Chemistry majors and grads</span><i></i></label>
                 </fieldset>
+                <fieldset class="topics">
+                    <legend id="topic-note">Pick a topic, or mix them all</legend>
+                    <div id="topics"></div>
+                </fieldset>
                 <div class="slider" id="start-slider">
                     <div class="slider-fill"></div>
                     <span class="slider-label" aria-hidden="true">Slide to start</span>
@@ -40,6 +46,7 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                     </button>
                 </div>
+                <button class="link" id="saved-btn">Saved reactions</button>
             </div>
         </section>
 
@@ -78,6 +85,7 @@
             <div class="actions">
                 <button id="notes-btn" class="btn">Lab notes</button>
                 <button id="skip-btn" class="btn">Skip</button>
+                <button id="push-btn" class="btn" aria-label="Push the electrons" hidden>Push <span class="long">the electrons</span><span class="short">e⁻</span></button>
                 <button id="main-btn" class="btn main" disabled>Check answer</button>
             </div>
         </section>
@@ -90,6 +98,7 @@
                 <ul class="review" id="review" aria-label="Reactions in this round"></ul>
                 <div class="actions">
                     <button id="level-btn" class="btn">Change level</button>
+                    <button id="practise-btn" class="btn">Practise mistakes</button>
                     <button id="again-btn" class="btn main">Play again</button>
                 </div>
             </div>
@@ -114,6 +123,7 @@
             <div class="words" id="note-words"></div>
             <div class="spine" aria-hidden="true"></div>
         </div>
+        <button id="bookmark" class="ribbon" aria-pressed="false" aria-label="Save this reaction" title="Save this reaction"><span aria-hidden="true"></span></button>
         <!-- Phones get a pad with a coil on top, one step per page -->
         <svg id="coil" aria-hidden="true"></svg>
         <div class="pager">
@@ -130,17 +140,44 @@
         <div id="notes-content" class="written" hidden></div>
     </dialog>
 
+    <!-- Bookmarked reactions -->
+    <dialog id="saved" class="single" aria-labelledby="saved-name">
+        <div class="paper">
+            <h2 id="saved-name">Saved reactions</h2>
+            <p id="saved-empty">Nothing saved yet. Open any lab notes and tap the ribbon at the top right.</p>
+            <ul id="saved-list"></ul>
+        </div>
+        <div class="bar"><button id="saved-close" class="btn main">Close</button></div>
+    </dialog>
+
+    <!-- Push the electrons -->
+    <dialog id="push" class="single" aria-labelledby="push-name" tabindex="-1">
+        <div class="paper">
+            <h2 id="push-name"></h2>
+            <p class="note-type">push the electrons</p>
+            <h3 id="push-title"></h3>
+            <svg id="push-svg" viewBox="0 0 340 200" role="group" aria-label="Mechanism step"></svg>
+            <p id="push-say" role="status"></p>
+        </div>
+        <div class="bar">
+            <button id="push-close" class="round" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <div class="dots" id="push-count" role="img"></div>
+            <button id="push-next" class="btn">Show me</button>
+        </div>
+    </dialog>
+
     <!-- Gives the notebook drawings a slightly unsteady hand -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <filter id="hand"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
     </svg>
 
-    <script src="js/theme-manager.js?v=3"></script>
-    <script src="js/audio.js?v=3"></script>
-    <script src="js/effects.js?v=3"></script>
-    <script src="js/drag-drop.js?v=3"></script>
-    <script src="js/quiz-engine.js?v=3"></script>
-    <script src="js/mechanisms.js?v=3"></script>
-    <script src="js/app.js?v=3"></script>
+    <script src="js/theme-manager.js?v=4"></script>
+    <script src="js/audio.js?v=4"></script>
+    <script src="js/effects.js?v=4"></script>
+    <script src="js/drag-drop.js?v=4"></script>
+    <script src="js/quiz-engine.js?v=4"></script>
+    <script src="js/mechanisms.js?v=4"></script>
+    <script src="js/electrons.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
 </body>
 </html>

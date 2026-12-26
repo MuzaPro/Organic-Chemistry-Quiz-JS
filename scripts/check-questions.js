@@ -8,6 +8,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const TEXT_FIELDS = ['id', 'questionText', 'reactionType', 'correctFeedback', 'incorrectFeedback', 'whereItMatters', 'chemistryNotes'];
 const LEVELS = ['starter', 'core', 'advanced'];
+const TOPICS = ['substitution', 'alkenes', 'carbonyls', 'aromatics', 'nitrogen', 'redox', 'medicine'];
+const LONGEST_WHY_NOT = 95; // two of them have to fit on a phone
 const REAGENTS_PER_ANSWER = 2; // the quiz has two drop zones
 
 // Exact-case check: Windows ignores case in file names, the live site does not
@@ -40,6 +42,8 @@ const checkQuestions = (data) => {
         
         TEXT_FIELDS.filter(field => !question[field]).forEach(field => report(`missing ${field}`));
         if (!LEVELS.includes(question.level)) report(`level must be one of: ${LEVELS.join(', ')}`);
+        const topics = question.topics || [];
+        if (!topics.length || topics.some(topic => !TOPICS.includes(topic))) report(`topics must be one or more of: ${TOPICS.join(', ')}`);
         if (seenIds.has(question.id)) report('id is used twice');
         seenIds.add(question.id);
         
@@ -53,6 +57,12 @@ const checkQuestions = (data) => {
         const answer = question.correctReagents || [];
         if (new Set(answer).size !== REAGENTS_PER_ANSWER) report(`the answer needs ${REAGENTS_PER_ANSWER} different reagents`);
         answer.filter(id => !reagentIds.includes(id)).forEach(id => report(`the answer uses "${id}", which is not a card`));
+        reagents.forEach(({ id, whyNot }) => {
+            if (answer.includes(id)) {
+                if (whyNot) report(`${id} is a right answer, so it can't have a whyNot`);
+            } else if (!whyNot) report(`${id}: missing whyNot (why is this card wrong?)`);
+            else if (whyNot.length > LONGEST_WHY_NOT) report(`${id}: whyNot is longer than ${LONGEST_WHY_NOT} characters`);
+        });
         if (question.alternativeAnswers) report('only one right answer is allowed: swap the card that causes a second one');
     });
     

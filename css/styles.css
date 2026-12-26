@@ -170,6 +170,34 @@ h1 .small { font-size: clamp(20px, 5vw, 34px); font-weight: 700; color: var(--ho
     background: linear-gradient(90deg, var(--hot-hi), var(--hot));
 }
 
+/* The start screen holds a lot, so it is more compact than the results */
+@media (min-width: 761px) {
+    #intro { width: min(820px, 100%); padding: 26px; }
+    #intro .frame-inner { padding: 34px 40px 20px; gap: 19px; }
+    #intro h1 { gap: 8px; }
+    #intro h1 .big { font-size: 78px; }
+    #intro h1 .small { font-size: 28px; }
+    #intro p { max-width: none; }
+}
+
+/* Topics: a row of small keys, same rules as the levels */
+.levels, #topics label { transition: opacity .2s; }
+.levels.idle { opacity: .5; }
+.topics { width: 100%; min-width: 0; border: 0; padding: 0; }
+.topics legend { width: 100%; padding: 0 0 12px; font-weight: 500; }
+#topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; }
+#topics label { position: relative; flex: none; cursor: pointer; }
+#topics input { position: absolute; opacity: 0; pointer-events: none; }
+#topics span {
+    display: block; padding: 8px 15px; border-radius: 20px; font-size: 16px; white-space: nowrap;
+    background: linear-gradient(145deg, var(--face-hi), var(--face-lo));
+    box-shadow: var(--raise-s);
+}
+#topics :checked + span { background: var(--face); box-shadow: var(--press-s), 0 0 0 2.5px var(--hot); font-weight: 500; }
+#topics :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 4px; }
+#topics :disabled + span { box-shadow: none; opacity: .5; cursor: default; }
+.link { padding: 6px 10px; text-decoration: underline; text-underline-offset: 4px; }
+
 /* Round review: each reaction opens its notebook page */
 .review { list-style: none; padding: 0; width: min(470px, 100%); display: grid; gap: 10px; }
 .review button {
@@ -185,7 +213,7 @@ h1 .small { font-size: clamp(20px, 5vw, 34px); font-weight: 700; color: var(--ho
 .review b { font-weight: 500; }
 .review span { font-size: 15px; color: var(--ink-2); }
 .review svg { width: 24px; fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.review .solved svg { stroke: var(--hot); }
+.review .won svg { stroke: var(--hot); }
 #results .dial { width: min(210px, 60vw); }
 
 /* Slide to start */
@@ -301,6 +329,8 @@ h1 .small { font-size: clamp(20px, 5vw, 34px); font-weight: 700; color: var(--ho
 
 .actions { display: flex; gap: 16px; }
 #main-btn { margin-left: auto; min-width: 190px; }
+#push-btn { box-shadow: var(--raise-s), 0 0 0 2.5px var(--hot); }
+.short { display: none; }
 
 /* Dial: a knob in a ring of ticks. Each question owns one piece of the arc */
 .dial { position: relative; width: min(290px, 70vw); aspect-ratio: 1; }
@@ -309,6 +339,7 @@ h1 .small { font-size: clamp(20px, 5vw, 34px); font-weight: 700; color: var(--ho
 .dial .ticks { stroke: color-mix(in srgb, var(--ink) 45%, var(--face)); stroke-width: 4; stroke-dasharray: .7 5.05; }
 .dial .seg { stroke: color-mix(in srgb, var(--shade) 60%, var(--face)); stroke-width: 4.5; }
 .dial .seg.won { stroke: var(--hot); filter: drop-shadow(0 0 2.5px color-mix(in srgb, var(--hot) 80%, transparent)); }
+.dial .seg.helped { stroke: color-mix(in srgb, var(--hot) 38%, var(--face)); }
 .knob {
     position: absolute; inset: 18.5%; border-radius: 50%;
     background: linear-gradient(145deg, var(--face-hi), var(--face-lo));
@@ -335,7 +366,7 @@ dialog {
 dialog[open] { display: grid; grid-template-columns: minmax(0, 1060px); justify-content: center; align-content: safe center; }
 dialog::backdrop { background: color-mix(in srgb, var(--shade) 72%, transparent); backdrop-filter: blur(7px); }
 .book {
-    position: relative; display: grid; grid-template-columns: 1fr 1fr;
+    grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: 1fr 1fr;
     padding: 12px; border-radius: 18px;
     background: #2b2f34;
     box-shadow: 0 34px 80px #0006, inset 0 1px 1px #ffffff40;
@@ -390,6 +421,64 @@ dialog h2 { font: 700 27px/1.15 "Kalam", cursive; }
 .written ul, .written ol { padding-left: 22px; }
 dialog sup, dialog sub { line-height: 0; }
 
+/* The ribbon that saves a reaction */
+.ribbon {
+    grid-area: 1 / 1; z-index: 4; justify-self: end; align-self: start; position: relative;
+    width: 34px; height: 66px; margin: 0 44px 0 0; padding: 0;
+}
+.ribbon::before {
+    content: ""; position: absolute; inset: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    background: linear-gradient(90deg, #c3ccd4, #dfe5ea 45%, #c3ccd4);
+    transition: background .15s;
+}
+.ribbon[aria-pressed="true"]::before { background: linear-gradient(90deg, #d94e00, #ff7a26 45%, #d94e00); }
+.ribbon::after { content: "+"; position: absolute; inset: 14px 0 auto; font: 500 24px/1 "Jost", sans-serif; color: #3c4854; }
+.ribbon[aria-pressed="true"]::after { content: "✓"; color: #fff; font-size: 19px; font-weight: 700; }
+.ribbon span { position: absolute; right: 42px; top: 14px; font: 700 18px/1.3 "Kalam", cursive; color: #1464c0; background: #fdfdfb; padding: 0 6px; border-radius: 6px; opacity: 0; pointer-events: none; }
+.ribbon.told span { animation: told 1.8s; }
+@keyframes told { 0%, 70% { opacity: 1; } }
+
+/* Dialogs with one sheet of paper: saved reactions, push the electrons */
+dialog.single[open] { grid-template-columns: minmax(0, 680px); }
+.paper {
+    display: flex; flex-direction: column; min-height: 0; padding: 26px 34px 20px; border-radius: 8px;
+    background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 20px 20px, var(--paper);
+    box-shadow: 0 34px 80px #0006;
+}
+.bar { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-family: "Jost", sans-serif; color: var(--ink); }
+.bar .round { flex: none; width: 48px; height: 48px; box-shadow: 0 5px 14px #0003; }
+.bar .btn { min-width: 128px; box-shadow: 0 5px 14px #0003; }
+#saved .bar { justify-content: flex-end; }
+.dots { flex: 1; display: flex; justify-content: center; gap: 8px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-2); opacity: .4; }
+.dots .on { background: var(--hot); opacity: 1; scale: 1.35; }
+#saved .paper { min-height: 420px; overflow: auto; }
+#saved-empty { margin-top: 18px; font-size: 19px; max-width: 34ch; }
+#saved-list { list-style: none; padding: 0; margin-top: 12px; }
+#saved-list button { width: 100%; padding: 10px 4px; display: grid; text-align: left; border-bottom: 1.5px dashed #b9c6d1; }
+#saved-list button:hover b { color: #1464c0; }
+#saved-list b { font-size: 20px; line-height: 1.25; }
+#saved-list span { font-size: 15px; color: #56626e; }
+
+#push:focus { outline: 0; }
+#push h3 { font: 700 21px/1.25 "Kalam", cursive; min-height: 1.25em; }
+#push-svg { display: block; width: 100%; height: min(46vh, 360px); margin: 10px 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+#push-svg text { font: 17px "Kalam", cursive; fill: var(--pen); }
+#push-svg .sub { font-size: 11px; }
+#push-svg .charge { font-size: 16px; font-weight: 700; }
+#push-svg .word { font-size: 14px; fill: var(--pencil); }
+#push-svg .dot { fill: var(--pen); }
+.arrow.aim { animation: none; stroke-dasharray: 5 6; }
+.halo { fill: #f25c0533; stroke: #f25c05; stroke-width: 1.6; opacity: 0; pointer-events: none; }
+.halo.on { opacity: 1; }
+.halo.hint { animation: glow 1s infinite alternate ease-in-out; }
+@keyframes glow { to { opacity: .25; } }
+.spot { fill: transparent; pointer-events: none; }
+.spot:focus-visible { outline: 0; stroke: #1c6fc4; stroke-width: 2; }
+#push-say { min-height: 2.6em; font-size: 19px; line-height: 1.3; text-align: center; text-wrap: balance; }
+#push-say.good { color: #a33a00; font-weight: 700; }
+
 /* Orange droplets and shock rings thrown off by a reaction */
 .spark, .ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; }
 .spark { width: 16px; height: 18px; background: linear-gradient(145deg, var(--hot-hi), var(--hot)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
@@ -415,6 +504,11 @@ dialog sup, dialog sub { line-height: 0; }
     .levels label { grid-template: auto auto / 1fr auto; gap: 0 8px; padding: 9px 16px 12px; text-align: left; border-radius: 18px; }
     .levels span { grid-area: 2 / 1 / 3 / 3; }
     .levels i { grid-area: 1 / 2; padding: 0; align-self: center; }
+    /* The topics are one row to swipe through, running off both edges */
+    .topics legend { padding-bottom: 6px; }
+    #topics { flex-wrap: nowrap; justify-content: flex-start; gap: 9px; margin: 0 -16px; padding: 6px 16px 10px; overflow-x: auto; scrollbar-width: none; }
+    #topics span { padding: 7px 13px; font-size: 15px; }
+    .link { padding: 2px 10px; }
     .slider { height: 64px; }
     .slider-knob { width: 48px; height: 48px; }
     .slider-fill { width: calc(48px + var(--at) * (100cqw - 64px)); }
@@ -450,6 +544,10 @@ dialog sup, dialog sub { line-height: 0; }
     .tray { grid-template: 1fr 1fr / repeat(3, 1fr); gap: 10px; min-height: 0; }
     .socket { height: auto; max-height: 200px; min-height: 0; border-radius: 18px; }
     .key { padding: 6px 4px 6px; border-radius: 15px; inset: 4px; gap: 2px; }
+    .long { display: none; }
+    .short { display: inline; }
+    #push-btn { white-space: nowrap; }
+    #results .actions { flex-wrap: wrap; justify-content: center; }
     #main-btn { min-width: 0; flex: 1; padding-inline: 8px; white-space: nowrap; }
     #results .dial { width: 128px; }
     #results .dial .knob { font-size: 32px; }
@@ -458,6 +556,13 @@ dialog sup, dialog sub { line-height: 0; }
     dialog { padding: 0; overflow: hidden; }
     dialog[open] { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); align-content: stretch; }
     .book-actions, .written, .spine { display: none; }
+    .ribbon { margin: 27px 28px 0 0; height: 60px; z-index: 3; }
+    .page.left > h2 { padding-right: 44px; }
+    dialog.single { padding: 10px 10px max(12px, env(safe-area-inset-bottom)); }
+    .paper { padding: 18px 16px 12px; border-radius: 6px 6px 14px 14px; }
+    .bar { margin-top: 12px; }
+    #push-svg { flex: 1 1 0; height: 0; min-height: 0; }
+    #push-say { font-size: 17px; min-height: 3.9em; }
     .book {
         grid-area: 1 / 1; z-index: 1;
         margin: 27px 12px 22px; padding: 42px 18px 16px;
@@ -494,14 +599,28 @@ dialog sup, dialog sub { line-height: 0; }
     .pager .round { flex: none; width: 48px; height: 48px; }
     .pager .round:disabled { opacity: .35; }
     .pager .btn { min-width: 118px; height: 48px; padding: 0 16px; }
-    .dots { flex: 1; display: flex; justify-content: center; gap: 8px; }
-    .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-2); opacity: .4; }
-    .dots .on { background: var(--hot); opacity: 1; scale: 1.35; }
+}
+
+/* Phones where the start screen would just miss fitting */
+@media (max-width: 760px) and (max-height: 790px) {
+    .frame-inner { padding: 16px 16px 12px; gap: 10px; }
+    .levels legend { display: none; }
+    .levels { gap: 9px; }
+    .levels label { padding: 7px 16px 9px; }
+    .topics legend { padding-bottom: 2px; }
+    #results .dial { width: 112px; }
+    footer { padding: 0 0 6px; }
 }
 
 /* Very short phones */
 @media (max-width: 760px) and (max-height: 600px) {
-    .frame-inner { padding: 16px 14px; gap: 10px; }
+    .frame-inner { padding: 12px 14px; gap: 7px; }
+    .frame-inner > p, .levels legend { display: none; }
+    .levels { gap: 8px; }
+    .levels label { padding: 6px 14px 8px; }
+    footer { padding: 0 0 6px; }
+    .slider { height: 58px; }
+    .slider-knob { width: 42px; height: 42px; }
     h1 .big { font-size: 40px; }
     .btn { padding: 9px 14px; }
     .book { padding: 38px 16px 10px; }
