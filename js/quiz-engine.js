@@ -110,6 +110,16 @@ const QuizEngine = (() => {
         return true;
     };
     
+    /** The questions waiting for a second go, once the last new question is done. Empty at any other time */
+    const getRepeats = () => position === round.length - 1 ? queue.slice(round.length).map(i => round[i]) : [];
+    
+    /** In the second go: which one this is, and the results of all of them so far */
+    const getRepeatProgress = () => {
+        const repeats = queue.slice(round.length);
+        const number = position - round.length;
+        return { number, total: repeats.length, results: repeats.map((i, n) => n <= number ? results[i] : undefined) };
+    };
+    
     const isLast = () => position >= queue.length - 1;
     
     return {
@@ -122,6 +132,8 @@ const QuizEngine = (() => {
         nextQuestion,
         isLast,
         isBack,
+        getRepeats,
+        getRepeatProgress,
         getCurrentQuestion,
         getQuestions: () => round,
         getResults: () => results,

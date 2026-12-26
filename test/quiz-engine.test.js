@@ -84,8 +84,11 @@ test('a mistake comes back once, and getting it right then counts', async () => 
     
     assert.ok(engine.nextQuestion());
     assert.ok(answer().first && !engine.isLast() && !engine.isBack());
+    assert.deepStrictEqual(Array.from(engine.getRepeats(), question => question.id), [missedId]);
     assert.ok(engine.nextQuestion());
     assert.ok(engine.isBack() && engine.isLast());
+    assert.strictEqual(engine.getRepeats().length, 0);
+    assert.strictEqual(engine.getRepeatProgress().total, 1);
     assert.strictEqual(engine.getCurrentQuestion().id, missedId);
     assert.ok(answer().correct);
     assert.strictEqual(engine.getScore(), 2);

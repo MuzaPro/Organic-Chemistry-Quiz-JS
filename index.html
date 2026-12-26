@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Jost:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
-    <link rel="stylesheet" href="css/styles.css?v=4">
+    <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
     <canvas id="wall" aria-hidden="true"></canvas>
@@ -54,7 +54,7 @@
         <section id="console" class="console" hidden>
             <header>
                 <div class="dial small" id="progress" role="img"></div>
-                <h2 id="question-text"></h2>
+                <div class="question"><p id="second-go" hidden>Second go</p><h2 id="question-text"></h2></div>
                 <div class="switches">
                     <button id="mute-btn" class="round" title="Mute sounds"></button>
                     <button id="theme-toggle" class="round" title="Switch to dark mode">
@@ -90,11 +90,24 @@
             </div>
         </section>
 
+        <!-- After the last question, if some were missed -->
+        <section id="offer" class="frame" hidden>
+            <div class="frame-inner">
+                <h2 id="offer-title" class="big-line" tabindex="-1"></h2>
+                <ul id="offer-list"></ul>
+                <p id="offer-text"></p>
+                <div class="actions">
+                    <button id="score-btn" class="btn">See my score</button>
+                    <button id="second-btn" class="btn main">Try again now</button>
+                </div>
+            </div>
+        </section>
+
         <!-- Results -->
         <section id="results" class="frame" hidden>
             <div class="frame-inner">
                 <div class="dial" id="result-dial" role="img"></div>
-                <h2 id="result-text" tabindex="-1"></h2>
+                <h2 id="result-text" class="big-line" tabindex="-1"></h2>
                 <ul class="review" id="review" aria-label="Reactions in this round"></ul>
                 <div class="actions">
                     <button id="level-btn" class="btn">Change level</button>
@@ -171,13 +184,13 @@
         <filter id="hand"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
     </svg>
 
-    <script src="js/theme-manager.js?v=4"></script>
-    <script src="js/audio.js?v=4"></script>
-    <script src="js/effects.js?v=4"></script>
-    <script src="js/drag-drop.js?v=4"></script>
-    <script src="js/quiz-engine.js?v=4"></script>
-    <script src="js/mechanisms.js?v=4"></script>
-    <script src="js/electrons.js?v=4"></script>
-    <script src="js/app.js?v=4"></script>
+    <script src="js/theme-manager.js?v=5"></script>
+    <script src="js/audio.js?v=5"></script>
+    <script src="js/effects.js?v=5"></script>
+    <script src="js/drag-drop.js?v=5"></script>
+    <script src="js/quiz-engine.js?v=5"></script>
+    <script src="js/mechanisms.js?v=5"></script>
+    <script src="js/electrons.js?v=5"></script>
+    <script src="js/app.js?v=5"></script>
 </body>
 </html>

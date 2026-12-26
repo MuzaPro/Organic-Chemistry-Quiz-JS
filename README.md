@@ -18,7 +18,7 @@ An interactive educational web application designed to help students learn organ
 - **Round Review**: Every round ends with its five reactions, each one opening its notebook page
 - **Progress Tracking**: See how much of each level you have solved. Unsolved reactions come up first
 - **Reasons, not just "wrong"**: Every wrong card explains why it doesn't fit, and a right one stays in its slot
-- **Mistakes come back**: A missed or skipped reaction returns at the end of the round and on another day, until it is right first time
+- **Mistakes come back**: A missed or skipped reaction can be repeated at the end of the round, and returns on another day, until it is right first time
 - **Topics**: Play one topic, from Starter up to the chosen level, or only your own mistakes
 - **Push the electrons**: On five reactions (q1, q3, q6, q21, q60) the player draws the curved arrows
 - **Saved reactions**: Tap the ribbon in the lab notes to keep a reaction in a notebook of your own

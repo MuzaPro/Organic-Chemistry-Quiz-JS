@@ -164,13 +164,20 @@ const drawDial = (dial, { value, total, won, turn }) => {
 const updateProgress = () => {
     const current = QuizEngine.getCurrentQuestionNumber();
     const total = QuizEngine.getTotalQuestions();
+    if (QuizEngine.isBack()) {
+        // The second go counts only the reactions that came back. They light up once they are right
+        const { number, total: repeats, results } = QuizEngine.getRepeatProgress();
+        drawDial($('progress'), { value: number + 1, total: repeats, won: results.map(result => result === 'won' ? 'won' : ''), turn: (number + .5) / repeats });
+        $('progress').setAttribute('aria-label', `Second go: ${number + 1} of ${repeats}`);
+        return;
+    }
     drawDial($('progress'), { value: current + 1, total, won: QuizEngine.getResults(), turn: (current + .5) / total });
     $('progress').setAttribute('aria-label', `Question ${current + 1} of ${total}, ${QuizEngine.getScore()} solved`);
 };
 
 const updateButtons = () => {
     const ready = [...wells].every(keyIn);
-    $('main-btn').textContent = !solved ? 'Check answer' : QuizEngine.isLast() ? 'See your score' : 'Next question';
+    $('main-btn').textContent = !solved ? 'Check answer' : QuizEngine.isLast() ? 'See your score' : QuizEngine.getRepeats().length ? 'Finish round' : 'Next question';
     $('main-btn').disabled = busy || (!solved && !ready);
     $('skip-btn').hidden = solved;
     $('skip-btn').disabled = busy;
@@ -188,7 +195,8 @@ const showQuestion = async () => {
     $('product').classList.remove('live');
     channel.classList.remove('hot');
     flow.getAnimations().forEach(animation => animation.cancel());
-    $('question-text').textContent = (QuizEngine.isBack() ? 'Once more. ' : '') + question.questionText.replace(/:\s*$/, '');
+    $('question-text').textContent = question.questionText.replace(/:\s*$/, '');
+    $('second-go').hidden = !QuizEngine.isBack();
     say('');
     updateProgress();
     updateButtons();
@@ -348,6 +356,7 @@ const skip = () => {
 };
 
 const goToNext = () => {
+    if (QuizEngine.getRepeats().length) return offerSecondGo();
     if (QuizEngine.nextQuestion()) return showQuestion();
     return showResults();
 };
@@ -600,11 +609,35 @@ const chooseLevel = () => {
     document.querySelector('#levels input:checked').focus({ preventScroll: true });
 };
 
+// After the last new question: repeat the missed ones now, or leave them for another day
+const offerSecondGo = () => {
+    const repeats = QuizEngine.getRepeats();
+    const one = repeats.length === 1;
+    $('console').hidden = true;
+    $('offer-title').textContent = one ? 'One reaction got away' : `${repeats.length} reactions got away`;
+    $('offer-text').textContent = `Want a second go at ${one ? 'it' : 'them'} now? If not, ${one ? 'it' : 'they'} will come back another day.`;
+    $('offer-list').replaceChildren(...repeats.map(question => {
+        const item = document.createElement('li');
+        item.textContent = reactionName(question);
+        return item;
+    }));
+    enter($('offer'));
+    $('offer-title').focus({ preventScroll: true });
+};
+
+const startSecondGo = () => {
+    $('offer').hidden = true;
+    enter($('console'));
+    QuizEngine.nextQuestion();
+    return showQuestion();
+};
+
 const showResults = async () => {
     const score = QuizEngine.getScore();
     const total = QuizEngine.getTotalQuestions();
     const share = score / total;
     $('console').hidden = true;
+    $('offer').hidden = true;
     const dial = $('result-dial');
     const showScore = (value) => drawDial(dial, { value, total, won: Array(value).fill('won'), turn: value / total });
     showScore(0);
@@ -725,6 +758,8 @@ DragDrop.initialize({
 $('main-btn').addEventListener('click', () => solved ? goToNext() : checkAnswer());
 $('skip-btn').addEventListener('click', skip);
 $('push-btn').addEventListener('click', () => Electrons.open(QuizEngine.getCurrentQuestion().id));
+$('second-btn').addEventListener('click', startSecondGo);
+$('score-btn').addEventListener('click', showResults);
 $('again-btn').addEventListener('click', () => startQuiz());
 $('practise-btn').addEventListener('click', () => startQuiz('mistakes'));
 $('level-btn').addEventListener('click', chooseLevel);
