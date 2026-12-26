@@ -86,6 +86,7 @@
                     <ul>
                         <li>Loading and parsing the question data from JSON</li>
                         <li>Randomizing questions for variety</li>
+                        <li>Limiting each quiz session to 5 random questions</li>
                         <li>Providing questions to the UI layer</li>
                         <li>Validating user answers</li>
                         <li>Tracking quiz progress and score</li>
@@ -156,6 +157,7 @@
                                 QuizEngine->>JSON: fetch('data/questions.json')
                                 JSON-->>QuizEngine: question data
                                 QuizEngine->>QuizEngine: shuffleQuestions()
+                                QuizEngine->>QuizEngine: limit to 5 questions
                                 QuizEngine-->>App: Promise resolved
                                 
                                 App->>QuizEngine: loadQuestion(0)
@@ -180,7 +182,8 @@
                     <ol>
                         <li>App initiates question loading via <code>loadQuestions()</code></li>
                         <li>Quiz Engine fetches JSON data asynchronously</li>
-                        <li>Questions are parsed and randomized</li>
+                        <li>Questions are parsed and randomized using Fisher-Yates shuffle</li>
+                        <li>Question set is limited to 5 questions per session (or all questions if fewer than 5 are available)</li>
                         <li>The first question is loaded into the UI</li>
                     </ol>
                     
@@ -266,9 +269,49 @@ QuizEngine.getScore()</code></pre>
                     
                     <ol>
                         <li><strong>Shuffle algorithm</strong>: Questions are randomized using the Fisher-Yates shuffle algorithm to provide a different experience each time</li>
+                        <li><strong>Question limiting</strong>: Each session is limited to 5 randomly selected questions (or all questions if fewer than 5 are available)</li>
                         <li><strong>DOM Updates</strong>: When a question is loaded, the engine updates various DOM elements with question content</li>
                         <li><strong>Visual handling</strong>: The engine determines whether to show images or text representations for molecules based on available resources</li>
                     </ol>
+                    
+                    <div class="code-container">
+                        <pre><code class="language-javascript">/**
+ * Number of questions to display per quiz session
+ * @constant {number}
+ */
+const QUESTIONS_PER_SESSION = 5;
+
+/**
+ * Loads questions from the JSON file and initializes the quiz
+ * @async
+ * @returns {Promise<Array>} The loaded questions
+ */
+async function loadQuestions() {
+    try {
+        const response = await fetch('data/questions.json');
+        if (!response.ok) {
+            throw new Error('Failed to load questions');
+        }
+        
+        let allQuestions = await response.json();
+        
+        // Shuffle all questions first
+        shuffleQuestions(allQuestions);
+        
+        // Limit to QUESTIONS_PER_SESSION (or use all if fewer are available)
+        if (allQuestions.length > QUESTIONS_PER_SESSION) {
+            allQuestions = allQuestions.slice(0, QUESTIONS_PER_SESSION);
+        }
+        
+        questions = allQuestions; // Update the questions array
+        return questions;
+    } catch (error) {
+        console.error('Error loading questions:', error);
+        showError('Failed to load questions. Please try again later.');
+        return [];
+    }
+}</code></pre>
+                    </div>
                     
                     <h3>Answer Validation</h3>
                     
@@ -409,6 +452,7 @@ function handleNextQuestion() {
                     <ol>
                         <li>Edit the <code>shuffleQuestions()</code> function</li>
                         <li>For sequential (non-randomized) questions, comment out the call to <code>shuffleQuestions()</code></li>
+                        <li>Adjust the <code>QUESTIONS_PER_SESSION</code> constant to change the number of questions per quiz</li>
                     </ol>
                     
                     <h3>Adding Additional Features</h3>

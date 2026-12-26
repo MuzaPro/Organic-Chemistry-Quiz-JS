@@ -61,7 +61,7 @@
     },
     {
       "id": "q2",
-      "questionText": "Select the reagents needed for this SN1 reaction to form tert-butyl ethyl ether under acidic conditions:",
+      "questionText": "Select the reagents needed for this SN1 reaction to form tert-butyl ethyl ether:",
       "product": {
         "name": "tert-Butyl Ethyl Ether",
         "formula": "C6H14O",
@@ -105,11 +105,11 @@
           "textRepresentation": "Na+-OH"
         },
         {
-          "id": "tert-butanol",
-          "name": "tert-Butanol",
-          "formula": "C4H10O",
-          "imagePath": "assets/molecules/tert-butanol.svg",
-          "textRepresentation": "(CH3)3C-OH"
+          "id": "bromoethane",
+          "name": "Bromoethane",
+          "formula": "C2H5Br",
+          "imagePath": "assets/molecules/bromoethane.svg",
+          "textRepresentation": "Br-CH2CH3"
         }
       ],
       "correctReagents": ["ethanol", "tert-butyl-chloride"],
@@ -296,6 +296,596 @@
       "chemistryNotes": "<p><strong>Grignard Reactions</strong> use organomagnesium compounds (Grignard reagents) as strong nucleophiles:</p><ul><li>Grignard reagents have the formula R-MgX (where X is a halide, typically Br or Cl)</li><li>They behave as sources of nucleophilic R- groups (carbanions)</li><li>They react with various electrophiles including:</li><ul><li>Aldehydes and ketones to form alcohols</li><li>Epoxides to form alcohols with chain extension</li><li>CO2 to form carboxylic acids</li></ul><li>Must be performed under anhydrous conditions (Grignard reagents are destroyed by water)</li><li>Typically carried out in ether solvents like diethyl ether or THF</li></ul><p>In this case, the phenylmagnesium bromide opens the ethylene oxide ring, creating a new C-C bond and forming 2-phenylethanol after workup.</p>"
     },
     {
+      "id": "q6",
+      "questionText": "Select the two carbonyl compounds that combine in this base-catalyzed aldol condensation:",
+      "product": {
+        "name": "4-Phenyl-3-buten-2-one",
+        "formula": "C10H10O",
+        "imagePath": "assets/molecules/4-phenyl-3-buten-2-one.svg",
+        "textRepresentation": "C6H5-CH=CH-CO-CH3"
+      },
+      "reagents": [
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        },
+        {
+          "id": "benzaldehyde",
+          "name": "Benzaldehyde",
+          "formula": "C7H6O",
+          "imagePath": "assets/molecules/benzaldehyde.svg",
+          "textRepresentation": "C6H5-CHO"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        },
+        {
+          "id": "sodium-cyanide",
+          "name": "Sodium Cyanide",
+          "formula": "NaCN",
+          "imagePath": "assets/molecules/sodium-cyanide.svg",
+          "textRepresentation": "Na+-CN"
+        },
+        {
+          "id": "lithium-aluminum-hydride",
+          "name": "Lithium Aluminum Hydride",
+          "formula": "LiAlH4",
+          "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
+          "textRepresentation": "LiAlH4"
+        }
+      ],
+      "correctReagents": ["benzaldehyde", "acetone"],
+      "reactionType": "Aldol Condensation",
+      "correctFeedback": "Correct! This is an aldol condensation where benzaldehyde reacts with acetone under basic conditions (NaOH) to form 4-phenyl-3-buten-2-one, also known as benzalacetone.",
+      "incorrectFeedback": "Incorrect. Look for the two starting materials, not the catalyst: a ketone that can form an enolate, and an aldehyde with no α-hydrogen for the enolate to attack.",
+      "chemistryNotes": "<p>The <strong>Aldol Condensation</strong> is a powerful C-C bond-forming reaction:</p><ul><li>It occurs between two carbonyl compounds, at least one of which has an α-hydrogen</li><li>Base deprotonates the α-carbon to form an enolate</li><li>The enolate acts as a nucleophile and attacks the carbonyl carbon of the other molecule</li><li>Dehydration occurs to form an α,β-unsaturated carbonyl compound</li></ul><p>The reaction can be either:</p><ol><li>A crossed aldol (between two different carbonyl compounds)</li><li>A self-aldol (between identical carbonyl compounds)</li></ol><p>In this example, the base (NaOH) deprotonates acetone to form an enolate, which attacks benzaldehyde. After dehydration, 4-phenyl-3-buten-2-one is formed with a new C=C bond.</p>"
+    },
+    {
+      "id": "q7",
+      "questionText": "Select the reagents for this Diels-Alder reaction:",
+      "product": {
+        "name": "Norbornene",
+        "formula": "C7H10",
+        "imagePath": "assets/molecules/norbornene.svg",
+        "textRepresentation": "Bicyclo[2.2.1]hept-2-ene"
+      },
+      "reagents": [
+        {
+          "id": "cyclopentadiene",
+          "name": "Cyclopentadiene",
+          "formula": "C5H6",
+          "imagePath": "assets/molecules/cyclopentadiene.svg",
+          "textRepresentation": "Cyclopentadiene"
+        },
+        {
+          "id": "ethylene",
+          "name": "Ethylene",
+          "formula": "C2H4",
+          "imagePath": "assets/molecules/ethylene.svg",
+          "textRepresentation": "CH2=CH2"
+        },
+        {
+          "id": "maleic-anhydride",
+          "name": "Maleic Anhydride",
+          "formula": "C4H2O3",
+          "imagePath": "assets/molecules/maleic-anhydride.svg",
+          "textRepresentation": "Maleic anhydride"
+        },
+        {
+          "id": "aluminum-chloride",
+          "name": "Aluminum Chloride",
+          "formula": "AlCl3",
+          "imagePath": "assets/molecules/aluminum-chloride.svg",
+          "textRepresentation": "AlCl3"
+        },
+        {
+          "id": "benzoyl-peroxide",
+          "name": "Benzoyl Peroxide",
+          "formula": "C14H10O4",
+          "imagePath": "assets/molecules/benzoyl-peroxide.svg",
+          "textRepresentation": "Benzoyl peroxide"
+        },
+        {
+          "id": "palladium-acetate",
+          "name": "Palladium Acetate",
+          "formula": "Pd(OAc)2",
+          "imagePath": "assets/molecules/palladium-acetate.svg",
+          "textRepresentation": "Pd(OAc)2"
+        }
+      ],
+      "correctReagents": ["cyclopentadiene", "ethylene"],
+      "reactionType": "Diels-Alder",
+      "correctFeedback": "Correct! The Diels-Alder reaction between cyclopentadiene (diene) and ethylene (dienophile) forms norbornene, a bicyclic compound. This is a [4+2] cycloaddition reaction.",
+      "incorrectFeedback": "Incorrect. The Diels-Alder reaction requires a diene and a dienophile. Try again with the right combination.",
+      "chemistryNotes": "<p>The <strong>Diels-Alder reaction</strong> is a [4+2] cycloaddition between a conjugated diene and an alkene (dienophile):</p><ul><li>Forms two new carbon-carbon σ bonds</li><li>Creates a six-membered ring</li><li>Occurs in a single concerted step</li><li>Does not require catalysts (though Lewis acids can accelerate it)</li></ul><p>Key features of this reaction:</p><ol><li>It is stereospecific - the stereochemistry of the dienophile is preserved in the product</li><li>It is governed by orbital symmetry (HOMO-LUMO interactions)</li><li>Electron-donating groups on the diene and electron-withdrawing groups on the dienophile increase the reaction rate</li></ol><p>In this example, cyclopentadiene acts as the diene (4π electrons) and ethylene as the dienophile (2π electrons), forming the bicyclic norbornene structure.</p>"
+    },
+    {
+      "id": "q8",
+      "questionText": "Select the two starting materials that combine in this Friedel-Crafts alkylation:",
+      "product": {
+        "name": "Ethylbenzene",
+        "formula": "C8H10",
+        "imagePath": "assets/molecules/ethylbenzene.svg",
+        "textRepresentation": "C6H5-CH2CH3"
+      },
+      "reagents": [
+        {
+          "id": "benzene",
+          "name": "Benzene",
+          "formula": "C6H6",
+          "imagePath": "assets/molecules/benzene.svg",
+          "textRepresentation": "C6H6"
+        },
+        {
+          "id": "chloroethane",
+          "name": "Chloroethane",
+          "formula": "C2H5Cl",
+          "imagePath": "assets/molecules/chloroethane.svg",
+          "textRepresentation": "CH3CH2-Cl"
+        },
+        {
+          "id": "aluminum-chloride",
+          "name": "Aluminum Chloride",
+          "formula": "AlCl3",
+          "imagePath": "assets/molecules/aluminum-chloride.svg",
+          "textRepresentation": "AlCl3"
+        },
+        {
+          "id": "acetyl-chloride",
+          "name": "Acetyl Chloride",
+          "formula": "C2H3OCl",
+          "imagePath": "assets/molecules/acetyl-chloride.svg",
+          "textRepresentation": "CH3COCl"
+        },
+        {
+          "id": "sulfuric-acid",
+          "name": "Sulfuric Acid",
+          "formula": "H2SO4",
+          "imagePath": "assets/molecules/sulfuric-acid.svg",
+          "textRepresentation": "H2SO4"
+        },
+        {
+          "id": "ferric-chloride",
+          "name": "Ferric Chloride",
+          "formula": "FeCl3",
+          "imagePath": "assets/molecules/ferric-chloride.svg",
+          "textRepresentation": "FeCl3"
+        }
+      ],
+      "correctReagents": ["benzene", "chloroethane"],
+      "reactionType": "Friedel-Crafts Alkylation",
+      "correctFeedback": "Correct! The Friedel-Crafts alkylation of benzene with chloroethane, catalyzed by aluminum chloride (a Lewis acid), produces ethylbenzene.",
+      "incorrectFeedback": "Incorrect. Look for the two starting materials, not the Lewis acid catalyst: an aromatic ring and an alkyl halide.",
+      "chemistryNotes": "<p>The <strong>Friedel-Crafts Alkylation</strong> is an electrophilic aromatic substitution reaction:</p><ul><li>Introduces an alkyl group onto an aromatic ring</li><li>Requires a Lewis acid catalyst (typically AlCl3)</li><li>Generates a carbocation, or a carbocation-like complex, that is attacked by the aromatic ring</li></ul><p>Key considerations:</p><ol><li>Carbocation rearrangements can occur, leading to unexpected products</li><li>The reaction works best with electron-rich arenes</li><li>Cannot be performed on aromatic rings with strongly deactivating groups</li><li>May lead to polyalkylation due to the activating effect of the first alkyl group</li></ol><p>In this example, AlCl3 coordinates to the chlorine of chloroethane and makes the ethyl group strongly electrophilic (a free primary carbocation is too unstable to form). The benzene ring then attacks it, and loss of H+ gives ethylbenzene.</p>"
+    },
+    {
+      "id": "q9",
+      "questionText": "Complete this Wittig reaction by selecting the correct reagents:",
+      "product": {
+        "name": "Styrene",
+        "formula": "C8H8",
+        "imagePath": "assets/molecules/styrene.svg",
+        "textRepresentation": "C6H5-CH=CH2"
+      },
+      "reagents": [
+        {
+          "id": "benzaldehyde",
+          "name": "Benzaldehyde",
+          "formula": "C7H6O",
+          "imagePath": "assets/molecules/benzaldehyde.svg",
+          "textRepresentation": "C6H5-CHO"
+        },
+        {
+          "id": "methyltriphenylphosphonium-ylide",
+          "name": "Methyltriphenylphosphonium Ylide",
+          "formula": "C19H15P",
+          "imagePath": "assets/molecules/methyltriphenylphosphonium-ylide.svg",
+          "textRepresentation": "Ph3P=CH2"
+        },
+        {
+          "id": "sodium-borohydride",
+          "name": "Sodium Borohydride",
+          "formula": "NaBH4",
+          "imagePath": "assets/molecules/sodium-borohydride.svg",
+          "textRepresentation": "NaBH4"
+        },
+        {
+          "id": "potassium-tert-butoxide",
+          "name": "Potassium tert-butoxide",
+          "formula": "C4H9OK",
+          "imagePath": "assets/molecules/potassium-tert-butoxide.svg",
+          "textRepresentation": "(CH3)3CO-K+"
+        },
+        {
+          "id": "vinyl-magnesium-bromide",
+          "name": "Vinyl Magnesium Bromide",
+          "formula": "C2H3MgBr",
+          "imagePath": "assets/molecules/vinyl-magnesium-bromide.svg",
+          "textRepresentation": "CH2=CH-MgBr"
+        },
+        {
+          "id": "palladium-acetate",
+          "name": "Palladium Acetate",
+          "formula": "Pd(OAc)2",
+          "imagePath": "assets/molecules/palladium-acetate.svg",
+          "textRepresentation": "Pd(OAc)2"
+        }
+      ],
+      "correctReagents": ["benzaldehyde", "methyltriphenylphosphonium-ylide"],
+      "reactionType": "Wittig",
+      "correctFeedback": "Correct! The Wittig reaction between benzaldehyde and methyltriphenylphosphonium ylide forms styrene (an alkene) and triphenylphosphine oxide as a byproduct.",
+      "incorrectFeedback": "Incorrect. The Wittig reaction converts aldehydes or ketones to alkenes using phosphonium ylides. Try again with the right combination of reagents.",
+      "chemistryNotes": "<p>The <strong>Wittig Reaction</strong> is a valuable method for alkene synthesis:</p><ul><li>Converts aldehydes or ketones to alkenes</li><li>Uses phosphonium ylides (R3P=CR'2) as reagents</li><li>Forms a new C=C bond at the position of the original C=O</li><li>Produces triphenylphosphine oxide as a byproduct</li></ul><p>Mechanism steps:</p><ol><li>The ylide (a nucleophile) attacks the carbonyl carbon</li><li>Formation of an oxaphosphetane intermediate (four-membered ring)</li><li>Decomposition to the alkene and triphenylphosphine oxide</li></ol><p>Advantages of the Wittig reaction:</p><ul><li>Predictable regiochemistry - the new double bond forms at the exact position of the original carbonyl</li><li>Can be used with a wide variety of aldehydes and ketones</li><li>Mild conditions compared to some other alkene-forming reactions</li></ul><p>In this example, the methylene ylide (Ph3P=CH2) reacts with benzaldehyde to form styrene and triphenylphosphine oxide.</p>"
+    },
+    {
+      "id": "q10",
+      "questionText": "Select the alkene and the reagent for the first step (hydroboration) of this synthesis:",
+      "product": {
+        "name": "1-Butanol",
+        "formula": "C4H10O",
+        "imagePath": "assets/molecules/1-butanol.svg",
+        "textRepresentation": "CH3-CH2-CH2-CH2-OH"
+      },
+      "reagents": [
+        {
+          "id": "1-butene",
+          "name": "1-Butene",
+          "formula": "C4H8",
+          "imagePath": "assets/molecules/1-butene.svg",
+          "textRepresentation": "CH3-CH2-CH=CH2"
+        },
+        {
+          "id": "borane-thf",
+          "name": "Borane-THF Complex",
+          "formula": "BH3·THF",
+          "imagePath": "assets/molecules/borane-thf-complex.svg",
+          "textRepresentation": "BH3·THF"
+        },
+        {
+          "id": "hydrogen-peroxide",
+          "name": "Hydrogen Peroxide",
+          "formula": "H2O2",
+          "imagePath": "assets/molecules/hydrogen-peroxide.svg",
+          "textRepresentation": "H2O2"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "ozone",
+          "name": "Ozone",
+          "formula": "O3",
+          "imagePath": "assets/molecules/ozone.svg",
+          "textRepresentation": "O3"
+        },
+        {
+          "id": "potassium-permanganate",
+          "name": "Potassium Permanganate",
+          "formula": "KMnO4",
+          "imagePath": "assets/molecules/potassium-permanganate.svg",
+          "textRepresentation": "KMnO4"
+        }
+      ],
+      "correctReagents": ["borane-thf", "1-butene"],
+      "reactionType": "Hydroboration-Oxidation",
+      "correctFeedback": "Correct! The hydroboration-oxidation of 1-butene using borane-THF followed by hydrogen peroxide/sodium hydroxide produces 1-butanol. This reaction shows anti-Markovnikov regioselectivity.",
+      "incorrectFeedback": "Incorrect. The first step adds B-H across a double bond, so you need an alkene and a source of borane. The oxidation comes afterwards.",
+      "chemistryNotes": "<p>The <strong>Hydroboration-Oxidation</strong> is a two-step process for converting alkenes to alcohols:</p><ul><li>Step 1: Hydroboration - addition of B-H across the double bond</li><li>Step 2: Oxidation - the alkylborane is oxidized to an alcohol</li></ul><p>Key features:</p><ol><li>Anti-Markovnikov orientation - hydrogen adds to the more substituted carbon</li><li>Syn addition - B and H add to the same face of the double bond</li><li>The overall transformation is the equivalent of anti-Markovnikov addition of water across a double bond</li><li>High regioselectivity and stereoselectivity</li></ol><p>Mechanism:</p><ul><li>Borane adds to the less hindered end of the double bond (steric control)</li><li>The resulting trialkylborane is oxidized with H2O2/NaOH to give the alcohol with retention of configuration</li></ul><p>In this example, 1-butene undergoes hydroboration with BH3·THF to form a trialkylborane. Subsequent oxidation with H2O2/NaOH gives 1-butanol as the major product.</p>"
+    },
+    {
+      "id": "q11",
+      "questionText": "Select the ester and the base for this Claisen condensation:",
+      "product": {
+        "name": "Ethyl acetoacetate",
+        "formula": "C6H10O3",
+        "imagePath": "assets/molecules/ethyl-acetoacetate.svg",
+        "textRepresentation": "CH3-CO-CH2-COO-CH2CH3"
+      },
+      "reagents": [
+        {
+          "id": "ethyl-acetate",
+          "name": "Ethyl Acetate",
+          "formula": "C4H8O2",
+          "imagePath": "assets/molecules/ethyl-acetate.svg",
+          "textRepresentation": "CH3-COO-CH2CH3"
+        },
+        {
+          "id": "sodium-ethoxide",
+          "name": "Sodium Ethoxide",
+          "formula": "C2H5ONa",
+          "imagePath": "assets/molecules/sodium-ethoxide.svg",
+          "textRepresentation": "CH3CH2O-Na+"
+        },
+        {
+          "id": "lithium-aluminum-hydride",
+          "name": "Lithium Aluminum Hydride",
+          "formula": "LiAlH4",
+          "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
+          "textRepresentation": "LiAlH4"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        },
+        {
+          "id": "diethyl-malonate",
+          "name": "Diethyl Malonate",
+          "formula": "C7H12O4",
+          "imagePath": "assets/molecules/diethyl-malonate.svg",
+          "textRepresentation": "CH2(COOEt)2"
+        }
+      ],
+      "correctReagents": ["ethyl-acetate", "sodium-ethoxide"],
+      "reactionType": "Claisen Condensation",
+      "correctFeedback": "Correct! Two molecules of ethyl acetate condense in the presence of sodium ethoxide to give ethyl acetoacetate (after acidic workup) and ethanol.",
+      "incorrectFeedback": "Incorrect. The Claisen condensation needs an ester with α-hydrogens and a base that matches the ester's alkoxide group. Hydroxide would hydrolyze the ester instead.",
+      "chemistryNotes": "<p>The <strong>Claisen Condensation</strong> is a carbon-carbon bond-forming reaction between two esters or an ester and a carbonyl compound:</p><ul><li>Requires at least one full equivalent of a strong base, typically the alkoxide that matches the ester (this avoids hydrolysis and ester exchange)</li><li>At least one ester must have α-hydrogens</li><li>Forms a β-keto ester product</li><li>Results in acyl transfer from one molecule to another</li></ul><p>Mechanism steps:</p><ol><li>Base removes an α-proton from the ester, forming an enolate</li><li>The enolate attacks the carbonyl carbon of a second ester molecule</li><li>Tetrahedral intermediate collapses, ejecting an alkoxide</li><li>Acid workup protonates the product</li></ol><p>Applications:</p><ul><li>Provides access to β-dicarbonyl compounds</li><li>These products are versatile synthetic intermediates due to their acidic α-hydrogens</li><li>Can be followed by decarboxylation to yield ketones</li></ul><p>In this example, two molecules of ethyl acetate undergo condensation with sodium ethoxide as the base, forming ethyl acetoacetate (a β-keto ester) and ethanol as a byproduct.</p>"
+    },
+    {
+      "id": "q12",
+      "questionText": "Select the two coupling partners for this Heck reaction:",
+      "product": {
+        "name": "trans-Stilbene",
+        "formula": "C14H12",
+        "imagePath": "assets/molecules/trans-stilbene.svg",
+        "textRepresentation": "C6H5-CH=CH-C6H5"
+      },
+      "reagents": [
+        {
+          "id": "styrene",
+          "name": "Styrene",
+          "formula": "C8H8",
+          "imagePath": "assets/molecules/styrene.svg",
+          "textRepresentation": "C6H5-CH=CH2"
+        },
+        {
+          "id": "iodobenzene",
+          "name": "Iodobenzene",
+          "formula": "C6H5I",
+          "imagePath": "assets/molecules/iodobenzene.svg",
+          "textRepresentation": "C6H5-I"
+        },
+        {
+          "id": "palladium-acetate",
+          "name": "Palladium Acetate",
+          "formula": "Pd(OAc)2",
+          "imagePath": "assets/molecules/palladium-acetate.svg",
+          "textRepresentation": "Pd(OAc)2"
+        },
+        {
+          "id": "triphenylphosphine",
+          "name": "Triphenylphosphine",
+          "formula": "P(C6H5)3",
+          "imagePath": "assets/molecules/triphenylphosphine.svg",
+          "textRepresentation": "PPh3"
+        },
+        {
+          "id": "triethylamine",
+          "name": "Triethylamine",
+          "formula": "N(CH2CH3)3",
+          "imagePath": "assets/molecules/triethylamine.svg",
+          "textRepresentation": "Et3N"
+        },
+        {
+          "id": "benzaldehyde",
+          "name": "Benzaldehyde",
+          "formula": "C7H6O",
+          "imagePath": "assets/molecules/benzaldehyde.svg",
+          "textRepresentation": "C6H5-CHO"
+        }
+      ],
+      "correctReagents": ["styrene", "iodobenzene"],
+      "reactionType": "Heck Reaction",
+      "correctFeedback": "Correct! Iodobenzene couples with styrene, with palladium acetate as the catalyst and triethylamine as the base, to give trans-stilbene.",
+      "incorrectFeedback": "Incorrect. Look for the two coupling partners, not the catalyst, ligand or base: an aryl halide and an alkene.",
+      "chemistryNotes": "<p>The <strong>Heck Reaction</strong> is a palladium-catalyzed cross-coupling reaction:</p><ul><li>Couples aryl or vinyl halides with alkenes</li><li>Forms a new C-C bond</li><li>Requires a palladium catalyst</li><li>Replaces a hydrogen on the alkene with the aryl or vinyl group</li><li>Requires a base to neutralize the HX byproduct</li></ul><p>Catalytic cycle:</p><ol><li>Oxidative addition of the aryl/vinyl halide to Pd(0)</li><li>Alkene coordination and insertion</li><li>β-hydride elimination to form the product</li><li>Reductive elimination of HX and regeneration of the Pd(0) catalyst</li></ol><p>Key features:</p><ul><li>Tolerates many functional groups</li><li>Generally gives trans products</li><li>Often uses phosphine ligands to stabilize Pd intermediates</li><li>Can be performed under relatively mild conditions</li></ul><p>In this example, iodobenzene couples with styrene in the presence of Pd(OAc)2 and triethylamine to yield trans-stilbene. The reaction typically proceeds with high stereoselectivity, favoring the trans isomer.</p>"
+    },
+    {
+      "id": "q13",
+      "questionText": "Select the Michael donor and the Michael acceptor for this conjugate addition:",
+      "product": {
+        "name": "Triethyl Propane-1,1,3-tricarboxylate",
+        "formula": "C12H20O6",
+        "imagePath": "assets/molecules/triethyl-propane-1-1-3-tricarboxylate.svg",
+        "textRepresentation": "(EtO2C)2CH-CH2-CH2-CO2Et"
+      },
+      "reagents": [
+        {
+          "id": "benzylacetone",
+          "name": "Benzylacetone",
+          "formula": "C10H12O",
+          "imagePath": "assets/molecules/benzylacetone.svg",
+          "textRepresentation": "C6H5-CH2-CH2-CO-CH3"
+        },
+        {
+          "id": "ethyl-acrylate",
+          "name": "Ethyl Acrylate",
+          "formula": "C5H8O2",
+          "imagePath": "assets/molecules/ethyl-acrylate.svg",
+          "textRepresentation": "CH2=CH-COOEt"
+        },
+        {
+          "id": "sodium-ethoxide",
+          "name": "Sodium Ethoxide",
+          "formula": "C2H5ONa",
+          "imagePath": "assets/molecules/sodium-ethoxide.svg",
+          "textRepresentation": "CH3CH2O-Na+"
+        },
+        {
+          "id": "lithium-aluminum-hydride",
+          "name": "Lithium Aluminum Hydride",
+          "formula": "LiAlH4",
+          "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
+          "textRepresentation": "LiAlH4"
+        },
+        {
+          "id": "benzaldehyde",
+          "name": "Benzaldehyde",
+          "formula": "C7H6O",
+          "imagePath": "assets/molecules/benzaldehyde.svg",
+          "textRepresentation": "C6H5-CHO"
+        },
+        {
+          "id": "diethyl-malonate",
+          "name": "Diethyl Malonate",
+          "formula": "C7H12O4",
+          "imagePath": "assets/molecules/diethyl-malonate.svg",
+          "textRepresentation": "CH2(COOEt)2"
+        }
+      ],
+      "correctReagents": ["diethyl-malonate", "ethyl-acrylate"],
+      "reactionType": "Michael Addition",
+      "correctFeedback": "Correct! With a catalytic amount of sodium ethoxide, diethyl malonate (the Michael donor) forms an enolate that adds to the β-carbon of ethyl acrylate (the Michael acceptor), giving triethyl propane-1,1,3-tricarboxylate.",
+      "incorrectFeedback": "Incorrect. Look for the donor and the acceptor, not the base: a compound with an acidic CH2 between two carbonyl groups, and an α,β-unsaturated ester.",
+      "chemistryNotes": "<p>The <strong>Michael Addition</strong> is a conjugate addition reaction:</p><ul><li>Involves the addition of a nucleophile to the β position of an α,β-unsaturated carbonyl compound</li><li>The nucleophile (Michael donor) is typically an enolate or other stabilized carbanion</li><li>The electrophile (Michael acceptor) is an α,β-unsaturated carbonyl or related system</li><li>Results in 1,4-addition rather than 1,2-addition</li></ul><p>Mechanism:</p><ol><li>Base deprotonates the Michael donor to form an enolate</li><li>The enolate attacks the β-carbon of the Michael acceptor</li><li>Protonation of the resulting enolate generates the final product</li></ol><p>Key features:</p><ul><li>Forms new carbon-carbon bonds</li><li>Creates 1,5-dicarbonyl compounds which are versatile synthetic intermediates</li><li>Can be performed under mild conditions</li><li>Works with a variety of nucleophiles including enolates, amines, thiols, and others</li></ul><p>In this example, sodium ethoxide deprotonates diethyl malonate (pKa about 13) to form a stabilized enolate, which attacks the β-carbon of ethyl acrylate. Protonation of the resulting enolate gives triethyl propane-1,1,3-tricarboxylate. Ethoxide is used because it matches the ethyl esters, so ester exchange changes nothing.</p>"
+    },
+    {
+      "id": "q14",
+      "questionText": "Select reagents for this alcohol oxidation reaction:",
+      "product": {
+        "name": "Cyclohexanone",
+        "formula": "C6H10O",
+        "imagePath": "assets/molecules/cyclohexanone.svg",
+        "textRepresentation": "Cyclohexanone"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexanol",
+          "name": "Cyclohexanol",
+          "formula": "C6H12O",
+          "imagePath": "assets/molecules/cyclohexanol.svg",
+          "textRepresentation": "Cyclohexanol"
+        },
+        {
+          "id": "pyridinium-chlorochromate",
+          "name": "Pyridinium Chlorochromate",
+          "formula": "C5H5NHClCrO3",
+          "imagePath": "assets/molecules/pyridinium-chlorochromate.svg",
+          "textRepresentation": "PCC"
+        },
+        {
+          "id": "sulfuric-acid",
+          "name": "Sulfuric Acid",
+          "formula": "H2SO4",
+          "imagePath": "assets/molecules/sulfuric-acid.svg",
+          "textRepresentation": "H2SO4"
+        },
+        {
+          "id": "sodium-borohydride",
+          "name": "Sodium Borohydride",
+          "formula": "NaBH4",
+          "imagePath": "assets/molecules/sodium-borohydride.svg",
+          "textRepresentation": "NaBH4"
+        },
+        {
+          "id": "lithium-aluminum-hydride",
+          "name": "Lithium Aluminum Hydride",
+          "formula": "LiAlH4",
+          "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
+          "textRepresentation": "LiAlH4"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        }
+      ],
+      "correctReagents": ["cyclohexanol", "pyridinium-chlorochromate"],
+      "reactionType": "Alcohol Oxidation",
+      "correctFeedback": "Correct! Pyridinium chlorochromate (PCC) oxidizes cyclohexanol (a secondary alcohol) to cyclohexanone (a ketone). PCC is a mild and selective oxidizing agent.",
+      "incorrectFeedback": "Incorrect. Oxidation of secondary alcohols to ketones requires an appropriate oxidizing agent. Try again with the correct combination.",
+      "chemistryNotes": "<p>The <strong>Oxidation of Secondary Alcohols</strong> converts them to ketones:</p><ul><li>Various oxidizing agents can be used with different selectivity and reactivity profiles</li><li>PCC (Pyridinium Chlorochromate) is a mild oxidant that selectively oxidizes alcohols</li><li>Primary alcohols → aldehydes</li><li>Secondary alcohols → ketones</li><li>PCC typically doesn't oxidize aldehydes further to carboxylic acids</li></ul><p>Key features of PCC oxidation:</p><ol><li>Mild reaction conditions (typically in dichloromethane at room temperature)</li><li>Good selectivity for alcohol oxidation</li><li>Minimal overoxidation or side reactions</li><li>Particularly useful for molecules with sensitive functional groups</li></ol><p>Mechanism:</p><ul><li>The alcohol reacts with the Cr(VI) species</li><li>Chromate ester intermediate forms</li><li>Hydride transfer from the α-carbon to chromium</li><li>Reduction of Cr(VI) to Cr(IV)</li><li>Formation of the carbonyl compound</li></ul><p>In this example, cyclohexanol is oxidized to cyclohexanone using PCC, with the oxidation state of chromium being reduced in the process.</p>"
+    },
+    {
+      "id": "q15",
+      "questionText": "Select reagents for this ketone reduction reaction:",
+      "product": {
+        "name": "4-tert-Butylcyclohexanol",
+        "formula": "C10H20O",
+        "imagePath": "assets/molecules/4-tert-butylcyclohexanol.svg",
+        "textRepresentation": "4-tert-Butylcyclohexanol"
+      },
+      "reagents": [
+        {
+          "id": "4-tert-butylcyclohexanone",
+          "name": "4-tert-Butylcyclohexanone",
+          "formula": "C10H18O",
+          "imagePath": "assets/molecules/4-tert-butylcyclohexanone.svg",
+          "textRepresentation": "4-tert-Butylcyclohexanone"
+        },
+        {
+          "id": "sodium-borohydride",
+          "name": "Sodium Borohydride",
+          "formula": "NaBH4",
+          "imagePath": "assets/molecules/sodium-borohydride.svg",
+          "textRepresentation": "NaBH4"
+        },
+        {
+          "id": "hydrogen-peroxide",
+          "name": "Hydrogen Peroxide",
+          "formula": "H2O2",
+          "imagePath": "assets/molecules/hydrogen-peroxide.svg",
+          "textRepresentation": "H2O2"
+        },
+        {
+          "id": "potassium-permanganate",
+          "name": "Potassium Permanganate",
+          "formula": "KMnO4",
+          "imagePath": "assets/molecules/potassium-permanganate.svg",
+          "textRepresentation": "KMnO4"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "pyridinium-chlorochromate",
+          "name": "Pyridinium Chlorochromate",
+          "formula": "C5H5NHClCrO3",
+          "imagePath": "assets/molecules/pyridinium-chlorochromate.svg",
+          "textRepresentation": "PCC"
+        }
+      ],
+      "correctReagents": ["4-tert-butylcyclohexanone", "sodium-borohydride"],
+      "reactionType": "Ketone Reduction",
+      "correctFeedback": "Correct! Sodium borohydride (NaBH4) reduces 4-tert-butylcyclohexanone to 4-tert-butylcyclohexanol. This reaction primarily gives the more stable equatorial alcohol.",
+      "incorrectFeedback": "Incorrect. Reduction of ketones to alcohols requires a suitable reducing agent. Try again with the correct combination.",
+      "chemistryNotes": "<p>The <strong>Reduction of Ketones</strong> converts them to secondary alcohols:</p><ul><li>Sodium borohydride (NaBH4) is a common, mild reducing agent</li><li>It selectively reduces aldehydes and ketones to alcohols</li><li>Does not usually reduce esters, carboxylic acids, or amides</li><li>Works under mild conditions (typically in methanol or ethanol at room temperature)</li></ul><p>Stereochemical considerations:</p><ol><li>Small hydride reagents usually attack unhindered cyclohexanones along the axial direction, which leaves the OH group equatorial</li><li>For 4-tert-butylcyclohexanone, the tert-butyl group is too far away to block either face; it stays equatorial and locks the ring in one chair</li><li>The main product is therefore the trans isomer, with both groups equatorial</li><li>The product distribution is influenced by steric and stereoelectronic effects</li></ol><p>Mechanism:</p><ul><li>Hydride transfer from borohydride to the carbonyl carbon</li><li>Formation of an alkoxide intermediate</li><li>Protonation during workup to give the alcohol product</li></ul><p>In this reaction, sodium borohydride reduces 4-tert-butylcyclohexanone to give 4-tert-butylcyclohexanol, predominantly as the equatorial alcohol isomer because small hydrides prefer axial attack.</p>"
+    },
+    {
       "id": "q16",
       "questionText": "Select reagents for this acid-base neutralization reaction:",
       "product": {
@@ -327,11 +917,11 @@
           "textRepresentation": "HCl"
         },
         {
-          "id": "sodium-bicarbonate",
-          "name": "Sodium Bicarbonate",
-          "formula": "NaHCO3",
-          "imagePath": "assets/molecules/sodium-bicarbonate.svg",
-          "textRepresentation": "NaHCO3"
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "CH3-CH2-OH"
         },
         {
           "id": "ammonia",
@@ -351,7 +941,7 @@
       "correctReagents": ["acetic-acid", "sodium-hydroxide"],
       "reactionType": "Acid-Base Neutralization",
       "correctFeedback": "Correct! This is a simple acid-base neutralization reaction where acetic acid (a weak acid) reacts with sodium hydroxide (a strong base) to form sodium acetate and water.",
-      "incorrectFeedback": "Incorrect. This is a basic acid-base neutralization. Try selecting a carboxylic acid and a suitable base.",
+      "incorrectFeedback": "Incorrect. Look at the product: you need the acid that gives acetate, and a base that brings in sodium.",
       "chemistryNotes": "<p>The <strong>Acid-Base Neutralization</strong> is one of the most fundamental reactions in chemistry:</p><ul><li>An acid donates a proton (H+) to a base</li><li>This forms a salt and, typically, water</li><li>The general reaction is: HA + BOH → BA + H2O</li></ul><p>In this specific case:</p><ol><li>Acetic acid (CH3COOH) is a weak acid with a pKa of about 4.76</li><li>Sodium hydroxide (NaOH) is a strong base that fully dissociates in water</li><li>When mixed, the hydroxide ion (OH-) accepts a proton from acetic acid</li><li>This forms sodium acetate (CH3COONa) and water (H2O)</li></ol><p>This reaction is commonly used in acid-base titrations and is an essential concept in understanding buffer solutions.</p>"
     },
     {
@@ -379,11 +969,11 @@
           "textRepresentation": "Na+-OH"
         },
         {
-          "id": "water",
-          "name": "Water",
-          "formula": "H2O",
-          "imagePath": "assets/molecules/water.svg",
-          "textRepresentation": "H2O"
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
         },
         {
           "id": "potassium-permanganate",
@@ -445,11 +1035,11 @@
           "textRepresentation": "Na+-OH"
         },
         {
-          "id": "phosphoric-acid",
-          "name": "Phosphoric Acid",
-          "formula": "H3PO4",
-          "imagePath": "assets/molecules/phosphoric-acid.svg",
-          "textRepresentation": "H3PO4"
+          "id": "acetic-acid",
+          "name": "Acetic Acid",
+          "formula": "CH3COOH",
+          "imagePath": "assets/molecules/acetic-acid.svg",
+          "textRepresentation": "CH3-COOH"
         },
         {
           "id": "potassium-dichromate",
@@ -459,11 +1049,11 @@
           "textRepresentation": "K2Cr2O7"
         },
         {
-          "id": "aluminum-oxide",
-          "name": "Aluminum Oxide",
-          "formula": "Al2O3",
-          "imagePath": "assets/molecules/aluminum-oxide.svg",
-          "textRepresentation": "Al2O3"
+          "id": "sodium-borohydride",
+          "name": "Sodium Borohydride",
+          "formula": "NaBH4",
+          "imagePath": "assets/molecules/sodium-borohydride.svg",
+          "textRepresentation": "NaBH4"
         }
       ],
       "correctReagents": ["ethanol", "sulfuric-acid"],
@@ -474,7 +1064,7 @@
     },
     {
       "id": "q19",
-      "questionText": "Select reagents for this primary alcohol oxidation:",
+      "questionText": "Select reagents for this primary alcohol oxidation, run in acid while the product is distilled off:",
       "product": {
         "name": "Acetaldehyde",
         "formula": "C2H4O",
@@ -497,11 +1087,11 @@
           "textRepresentation": "K2Cr2O7"
         },
         {
-          "id": "potassium-permanganate",
-          "name": "Potassium Permanganate",
-          "formula": "KMnO4",
-          "imagePath": "assets/molecules/potassium-permanganate.svg",
-          "textRepresentation": "KMnO4"
+          "id": "lithium-aluminum-hydride",
+          "name": "Lithium Aluminum Hydride",
+          "formula": "LiAlH4",
+          "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
+          "textRepresentation": "LiAlH4"
         },
         {
           "id": "sodium-borohydride",
@@ -518,11 +1108,11 @@
           "textRepresentation": "H2O2"
         },
         {
-          "id": "pyridinium-chlorochromate",
-          "name": "Pyridinium Chlorochromate",
-          "formula": "C5H5NHClCrO3",
-          "imagePath": "assets/molecules/pyridinium-chlorochromate.svg",
-          "textRepresentation": "PCC"
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
         }
       ],
       "correctReagents": ["ethanol", "potassium-dichromate"],
@@ -542,11 +1132,11 @@
       },
       "reagents": [
         {
-          "id": "acetic-acid",
-          "name": "Acetic Acid",
-          "formula": "CH3COOH",
-          "imagePath": "assets/molecules/acetic-acid.svg",
-          "textRepresentation": "CH3-COOH"
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "CH3-CH2-OH"
         },
         {
           "id": "ammonia",
@@ -570,25 +1160,25 @@
           "textRepresentation": "CH3-NH2"
         },
         {
-          "id": "acetic-anhydride",
-          "name": "Acetic Anhydride",
-          "formula": "C4H6O3",
-          "imagePath": "assets/molecules/acetic-anhydride.svg",
-          "textRepresentation": "CH3-CO-O-CO-CH3"
+          "id": "acetaldehyde",
+          "name": "Acetaldehyde",
+          "formula": "C2H4O",
+          "imagePath": "assets/molecules/acetaldehyde.svg",
+          "textRepresentation": "CH3-CHO"
         },
         {
-          "id": "dicyclohexylcarbodiimide",
-          "name": "Dicyclohexylcarbodiimide",
-          "formula": "C13H22N2",
-          "imagePath": "assets/molecules/dicyclohexylcarbodiimide.svg",
-          "textRepresentation": "DCC"
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
         }
       ],
-      "correctReagents": ["acetic-acid", "ammonia"],
+      "correctReagents": ["acetyl-chloride", "ammonia"],
       "reactionType": "Amide Formation",
-      "correctFeedback": "Correct! Acetic acid reacts with ammonia to form acetamide. This direct amide formation requires heating to overcome the energy barrier.",
-      "incorrectFeedback": "Incorrect. Amide formation requires a carboxylic acid (or derivative) and an amine. Try again with the correct combination of reagents.",
-      "chemistryNotes": "<p>The <strong>Formation of Amides</strong> is a key reaction in organic and biological chemistry:</p><ul><li>Amides are formed from carboxylic acids and amines</li><li>Direct reaction between these groups is possible but typically requires heat</li><li>The reaction involves nucleophilic acyl substitution</li><li>Water is eliminated during the reaction</li></ul><p>Mechanism of direct amide formation:</p><ol><li>Nucleophilic attack by the amine nitrogen on the carbonyl carbon</li><li>Proton transfer steps</li><li>Elimination of water</li><li>Formation of the amide bond (C-N)</li></ol><p>While direct heating of carboxylic acids with amines can form amides, more efficient methods include:</p><ul><li>Converting the acid to an acid chloride first (more reactive)</li><li>Using coupling reagents like DCC</li><li>Using acid anhydrides as acylating agents</li></ul><p>In this example, acetic acid reacts with ammonia upon heating to form acetamide, a simple and fundamental amide. This type of bond is critical in proteins (peptide bonds) and many pharmaceuticals.</p>"
+      "correctFeedback": "Correct! Ammonia attacks acetyl chloride, and chloride leaves, to give acetamide. A second equivalent of ammonia neutralizes the HCl formed.",
+      "incorrectFeedback": "Incorrect. Look for a reactive acid derivative with a good leaving group, and a nitrogen nucleophile that adds no extra carbon.",
+      "chemistryNotes": "<p>The <strong>Formation of Amides</strong> is a key reaction in organic and biological chemistry. Acid chlorides react with ammonia and amines quickly, without heating.</p><p>Mechanism (nucleophilic acyl substitution):</p><ol><li>The nitrogen lone pair attacks the carbonyl carbon</li><li>The C=O reforms and chloride leaves</li><li>A second ammonia molecule removes a proton from nitrogen</li></ol><p>Good to know:</p><ul><li>Two equivalents of ammonia are needed: one becomes the amide, the other neutralizes the HCl as NH4Cl</li><li>Acid anhydrides react in the same way, a little more slowly</li><li>Carboxylic acids first form a salt with ammonia, so they need strong heating or a coupling reagent such as DCC</li><li>Methylamine would give N-methylacetamide instead</li></ul><p>Amide bonds hold proteins together (peptide bonds) and appear in many medicines.</p>"
     }
   ]
 }

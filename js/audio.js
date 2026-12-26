@@ -8,8 +8,6 @@ const AudioManager = (() => {
     
     // Define sound effects
     const sounds = {
-        pickup: new Audio('assets/sound/pickup_card.mp3'),
-        drop: new Audio('assets/sound/drop_card.mp3'),
         correct: new Audio('assets/sound/correct_answer.mp3'),
         wrong: new Audio('assets/sound/wrong_answer.mp3')
     };
@@ -22,9 +20,68 @@ const AudioManager = (() => {
         }
     };
     
+    // Short mechanical sounds, made on the fly so they never lag behind the hand
+    let audio = null;
+    
+    const tone = ({ type = 'sine', from, to = from, length, volume, delay = 0 }) => {
+        const start = audio.currentTime + delay;
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(from, start);
+        oscillator.frequency.exponentialRampToValueAtTime(to, start + length);
+        gain.gain.setValueAtTime(volume, start);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + length);
+        oscillator.connect(gain).connect(audio.destination);
+        oscillator.start(start);
+        oscillator.stop(start + length);
+    };
+    
+    const click = (volume, pitch) => {
+        const length = Math.floor(audio.sampleRate * .03);
+        const buffer = audio.createBuffer(1, length, audio.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 6;
+        const source = audio.createBufferSource();
+        const filter = audio.createBiquadFilter();
+        const gain = audio.createGain();
+        source.buffer = buffer;
+        filter.type = 'bandpass';
+        filter.frequency.value = pitch;
+        gain.gain.value = volume;
+        source.connect(filter).connect(gain).connect(audio.destination);
+        source.start();
+    };
+    
+    // step raises the pitch, so repeated sounds climb
+    const synths = {
+        tick: (step) => click(.35, 2200 + step * 260),
+        lift: () => { click(.3, 1500); tone({ from: 260, to: 420, length: .07, volume: .06 }); },
+        snap: (step) => {
+            click(1.1, 2600);
+            tone({ from: 190 + step * 28, to: 85, length: .11, volume: .4 });
+            tone({ type: 'triangle', from: 740 * 1.122 ** step, length: .09, volume: .07, delay: .015 });
+        },
+        charge: () => tone({ type: 'sawtooth', from: 70, to: 520, length: .7, volume: .035 }),
+        boom: () => tone({ from: 150, to: 38, length: .5, volume: .5 })
+    };
+    
+    const playSynth = (name, step) => {
+        const Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) return;
+        audio = audio || new Context();
+        if (audio.state === 'suspended') audio.resume();
+        synths[name](step);
+    };
+    
     // Play a specific sound
-    const play = (soundName) => {
-        if (muted || !sounds[soundName]) return;
+    const play = (soundName, step = 0) => {
+        if (muted) return;
+        if (synths[soundName]) {
+            playSynth(soundName, step);
+            return;
+        }
+        if (!sounds[soundName]) return;
         
         // Stop the sound if it's already playing
         sounds[soundName].pause();
@@ -64,11 +121,8 @@ const AudioManager = (() => {
             muteButton.innerHTML = `
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
                     stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                    <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"></path>
-                    <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"></path>
-                    <line x1="12" y1="19" x2="12" y2="23"></line>
-                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M16 9.500l5 5M21 9.500l-5 5"></path>
                 </svg>`;
             muteButton.setAttribute('title', 'Unmute sounds');
         } else {

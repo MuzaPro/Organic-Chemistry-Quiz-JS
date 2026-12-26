@@ -1,14 +1,10 @@
 # Organic Chemistry Quiz Game
 
-<div align="center">
-  <img src="assets/images/favicon.png" alt="Organic Chemistry Quiz Logo" width="120px" height="120px"/>
-  <h3>Interactive Learning for Chemistry Students</h3>
-</div>
+[![Organic Chemistry Quiz: acetone and benzaldehyde snap into place and light up the product](assets/images/cover.jpg)](https://muzapro.github.io/Organic-Chemistry-Quiz-JS/)
+
+**[Play it here](https://muzapro.github.io/Organic-Chemistry-Quiz-JS/)**
 
 An interactive educational web application designed to help students learn organic chemistry reactions through drag-and-drop quizzes.
-
-
-https://github.com/user-attachments/assets/3c32e596-fe78-42b6-866c-c2507ff08955
 
 
 ## Features
@@ -20,7 +16,7 @@ https://github.com/user-attachments/assets/3c32e596-fe78-42b6-866c-c2507ff08955
   - Williamson Ether Synthesis
   - Esterification
   - Grignard Reactions
-- **Chemistry Notes**: Access detailed explanations for each reaction type
+- **Lab Notebook**: Hand-drawn mechanisms with electron-pushing arrows, plus written notes, for every reaction
 - **Progress Tracking**: Monitor your learning with scoring and progress indicators
 - **Mobile-Friendly Design**: Learn on any device with touch support
 - **Audio Feedback**: Sound effects enhance the learning experience
@@ -44,6 +40,7 @@ Try the live demo: [https://muzapro.github.io/Organic-Chemistry-Quiz-JS/](https:
 3. Open the project in VS Code or your preferred editor
 
 4. Launch with a local server:
+   - With Node.js: `npm start`, then open http://localhost:8766
    - Using VS Code Live Server extension
    - Or with Python: `python -m http.server`
    - Or with Node.js: `npx serve`
@@ -60,8 +57,11 @@ organic-chemistry-quiz/
 ├── js/
 │   ├── app.js              # Main application logic
 │   ├── quiz-engine.js      # Quiz functionality
-│   ├── drag-drop.js        # Drag and drop functionality
-│   └── audio.js            # Audio system for sound effects
+│   ├── mechanisms.js       # Notebook drawings, one page per question
+│   ├── drag-drop.js        # Dragging and magnetic slots
+│   ├── effects.js          # Honeycomb wall, light and bursts
+│   ├── theme-manager.js    # Light and dark mode
+│   └── audio.js            # Sound effects
 │
 ├── data/
 │   └── questions.json      # Question database
@@ -110,6 +110,16 @@ To add new questions to the quiz, edit the `data/questions.json` file:
    }
    ```
 
+3. Make sure only one pair of cards is right. See `data/question-authoring-guide.md`.
+
+4. Draw its notebook page in `js/mechanisms.js`, under the same id. The top of that file explains the format.
+
+5. Check your work (needs Node.js, nothing to install):
+   ```
+   npm run check
+   npm test
+   ```
+
 ## Adding New Molecule SVGs
 
 1. Create SVG files for new molecules
@@ -136,8 +146,8 @@ The application supports touch interactions on mobile devices:
 - HTML5
 - CSS3 
 - JavaScript (ES6+)
-- Drag and Drop API
-- Hammer.js for touch events
+- Pointer Events
+- Canvas and SVG
 - Web Audio API
 
 ## Browser Support
@@ -161,6 +171,12 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+## The Original Version
+
+The quiz as it was in 2025 is kept under the tag `v1-original`. Its trailer:
+
+https://github.com/user-attachments/assets/3c32e596-fe78-42b6-866c-c2507ff08955
 
 ## Acknowledgments
 

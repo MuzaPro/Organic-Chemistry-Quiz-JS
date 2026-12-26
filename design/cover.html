@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- The repo cover, 1280 x 640. Built from the quiz's own styles and molecules.
+     Run "npm start", open http://localhost:8766/design/cover.html and capture it at 1280 x 640, twice the size,
+     as assets/images/cover.jpg. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+    body { width: 1280px; height: 640px; min-height: 0; overflow: hidden; position: relative; display: block; }
+    #hexes { position: absolute; inset: 0; }
+    h1 { position: absolute; left: 70px; top: 66px; gap: 12px; }
+    h1 .big { font-size: 158px; line-height: .86; padding-top: 14px; margin-left: -6px; }
+    h1 .small { font-size: 62px; }
+    .tile { position: absolute; width: var(--s); height: var(--s); border-radius: 23%; background: var(--face); box-shadow: var(--press); }
+    .tile::before {
+        content: ""; position: absolute; inset: -9px; border-radius: 25%; border: 5px solid var(--hot);
+        box-shadow: 0 0 44px color-mix(in srgb, var(--hot) 65%, transparent), inset 0 0 30px color-mix(in srgb, var(--hot) 40%, transparent);
+    }
+    .face {
+        position: absolute; inset: 5%; border-radius: 20%; padding: 4%;
+        background: linear-gradient(145deg, var(--face-hi), var(--face-lo));
+        box-shadow: 7px 9px 18px var(--shade), inset 2px 2px 3px var(--light);
+    }
+    .face svg { width: 100%; height: 100%; overflow: visible; }
+    .face svg path { stroke-width: 2.6px !important; }
+    #product .face svg path { stroke-width: 1.7px !important; }
+    #product .face { box-shadow: 18px 24px 44px #8b5a3a66, inset 3px 3px 4px var(--light); }
+    .plus { position: absolute; width: 42px; height: 42px; }
+    .plus::before, .plus::after { inset: 16px 0; border-radius: 5px; }
+    .track { position: absolute; left: 566px; top: 452px; width: 244px; height: 32px; border-radius: 16px; box-shadow: var(--press); }
+    .track::before { content: ""; position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(90deg, var(--hot-hi), var(--hot) 65%, #fff2e0); box-shadow: 0 0 30px color-mix(in srgb, var(--hot) 60%, transparent); }
+    .tip { position: absolute; left: 786px; top: 430px; width: 50px; animation: none; fill: none; stroke: var(--hot); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg id="hexes" width="1280" height="640" aria-hidden="true">
+    <defs>
+        <linearGradient id="calm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfcfd"/><stop offset="1" stop-color="#e6ebf0"/></linearGradient>
+        <linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a4d"/><stop offset="1" stop-color="#f25c05"/></linearGradient>
+        <filter id="lift" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="5" dy="6" stdDeviation="5" flood-color="#aeb9c5" flood-opacity=".75"/><feDropShadow dx="-4" dy="-4" stdDeviation="3" flood-color="#fff"/></filter>
+    </defs>
+</svg>
+<h1><span class="big">Organic</span> <span class="small">Chemistry quiz</span></h1>
+<div class="tile" style="--s:200px; left:74px; top:368px" data-molecule="acetone"></div>
+<div class="plus" style="left:289px; top:447px"></div>
+<div class="tile" style="--s:200px; left:346px; top:368px" data-molecule="benzaldehyde"></div>
+<div class="track"></div>
+<svg class="tip" viewBox="0 0 24 36"><path d="M5 5l14 13L5 31"/></svg>
+<div class="tile" id="product" style="--s:352px; left:862px; top:226px" data-molecule="4-phenyl-3-buten-2-one"></div>
+<script type="module">
+    const CENTER = [1038, 402];
+    const SIZE = 47;
+    const hexes = document.getElementById('hexes');
+    const add = (x, y, size, fill) => {
+        const points = Array.from({ length: 6 }, (_, i) => {
+            const angle = (i * 60 + 30) * Math.PI / 180;
+            return `${x + size * Math.cos(angle)},${y + size * Math.sin(angle)}`;
+        });
+        const hex = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        const set = { points: points.join(' '), fill: `url(#${fill})`, filter: fill === 'calm' ? 'url(#lift)' : '', stroke: `url(#${fill})`, 'stroke-width': 4, 'stroke-linejoin': 'round' };
+        Object.entries(set).forEach(([key, value]) => hex.setAttribute(key, value));
+        hexes.append(hex);
+    };
+    // The wall, with the ring of light that a right answer sends through it
+    for (let row = -1; row < 10; row++) for (let col = -1; col < 17; col++) {
+        const x = (col + (row % 2 ? .5 : 0)) * 86;
+        const y = row * 75;
+        const distance = Math.hypot(x - CENTER[0], y - CENTER[1]);
+        const glow = Math.max(0, 1 - Math.abs(distance - 292) / 90);
+        const clear = (x < 880 && y < 235) || (x < 860 && y > 400 && y < 540); // around the title and the arrow
+        add(x, y, SIZE - 4, 'calm');
+        // Tiles light up from their middle, fullest at the crest of the wave
+        if (glow > .12 && !clear) add(x, y, (SIZE - 4) * Math.min(1, .2 + glow), 'hot');
+    }
+    for (const tile of document.querySelectorAll('[data-molecule]')) {
+        const text = (await (await fetch(`../assets/molecules/${tile.dataset.molecule}.svg`)).text()).replace(/#000000/gi, '#30363d').replace(/#FF0000/gi, '#d8321c');
+        const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+        [...svg.children].filter(child => child.localName === 'rect').forEach(rect => rect.remove());
+        const face = document.createElement('div');
+        face.className = 'face';
+        face.append(document.importNode(svg, true));
+        tile.append(face);
+    }
+</script>
+</body>
+</html>

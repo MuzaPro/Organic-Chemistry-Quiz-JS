@@ -40,6 +40,14 @@ Each question object must include the following fields:
 | `incorrectFeedback` | String | Message displayed for incorrect answers |
 | `chemistryNotes` | String | Educational notes about the reaction (supports HTML) |
 
+### Answers
+
+The quiz has two drop zones, so every answer is exactly two different reagents. Order doesn't matter, and the cards are shuffled automatically.
+
+Every question has exactly one right answer. Before adding one, check every other pair of cards: could a chemist defend it, even as a slow or less common route? If so, swap that card for one that is clearly wrong. For example, don't put two oxidants that both make the product in the same question.
+
+If a catalyst or base is among the cards but isn't part of the answer, say in `questionText` what to look for (e.g. "Select the two starting materials...").
+
 ### Product and Reagent Objects
 
 Both the `product` object and each item in the `reagents` array must follow this structure:
@@ -58,7 +66,7 @@ For reagents, an additional `id` field is required, which must be unique and use
 ```json
 {
   "id": "q6",
-  "questionText": "Select the reagents for this Aldol Condensation reaction:",
+  "questionText": "Select the two carbonyl compounds that combine in this base-catalyzed aldol condensation:",
   "product": {
     "name": "4-Phenyl-3-buten-2-one",
     "formula": "C10H10O",
@@ -82,13 +90,22 @@ For reagents, an additional `id` field is required, which must be unique and use
     },
     // Additional reagents...
   ],
-  "correctReagents": ["benzaldehyde", "sodium-hydroxide"],
+  "correctReagents": ["benzaldehyde", "acetone"],
   "reactionType": "Aldol Condensation",
   "correctFeedback": "Correct! This is an aldol condensation where benzaldehyde reacts with acetone under basic conditions (NaOH) to form 4-phenyl-3-buten-2-one, also known as benzalacetone.",
-  "incorrectFeedback": "Incorrect. The aldol condensation requires an aldehyde and a base to deprotonate the alpha carbon of the ketone. Try again with the correct combination.",
+  "incorrectFeedback": "Incorrect. Look for the two starting materials, not the catalyst: a ketone that can form an enolate, and an aldehyde with no α-hydrogen for the enolate to attack.",
   "chemistryNotes": "<p>The <strong>Aldol Condensation</strong> is a powerful C-C bond-forming reaction:</p><ul><li>It occurs between two carbonyl compounds, at least one of which has an α-hydrogen</li><li>Base deprotonates the α-carbon to form an enolate</li><li>The enolate acts as a nucleophile and attacks the carbonyl carbon of the other molecule</li><li>Dehydration occurs to form an α,β-unsaturated carbonyl compound</li></ul>"
 }
 ```
+
+### Notebook Page
+
+Every question also needs a page in `js/mechanisms.js`, under the same id: a name, a type, 1 to 4 drawn steps, what the reaction gives, and one short tip. The top of that file explains how atoms, bonds and electron arrows are written.
+
+- An arrow starts at electrons (a lone pair or a bond) and ends where they go (an atom or a new bond)
+- Charges must balance from one step to the next
+- Keep the words short. The drawing should explain itself
+- Look at every step in the browser: `npm test` finds broken drawings, not wrong chemistry
 
 ### Common Mistakes to Avoid
 
@@ -144,10 +161,10 @@ The CSV file will be used with RDKit to generate SVG representations of the mole
 2. List all unique molecules used in the questions
 3. Generate the SMILES notation for each molecule
 4. Create the CSV file with name-SMILES pairs
-5. Process the CSV with RDKit to generate SVG files
+5. Process the CSV with prometheus-molgen (RDKit) to generate SVG files. Metals need brackets in SMILES (`[Cr]`, not `Cr`), and molecules it can't parse are skipped with only a warning
 6. Verify that all SVG files are correctly named and placed
 7. Finalize the JSON file with correct references to SVG files
-8. Validate the JSON structure before deploying
+8. Run `npm run check` and `npm test` before deploying
 
 ## Validation Checklist
 
@@ -155,7 +172,10 @@ Before submitting the questions:
 
 - [ ] JSON has the correct parent `"questions"` property
 - [ ] All required fields are present for each question
-- [ ] Reagent IDs are unique across all questions
+- [ ] `npm run check` reports no problems (needs Node.js)
+- [ ] Every question has a notebook page, and its arrows were checked by eye
+- [ ] Question IDs are unique, and reagent IDs are unique within each question
+- [ ] No other pair of cards is a defensible answer
 - [ ] `correctReagents` only reference valid reagent IDs
 - [ ] All molecules have corresponding entries in the CSV file
 - [ ] SMILES notations are valid and accurately represent the molecules

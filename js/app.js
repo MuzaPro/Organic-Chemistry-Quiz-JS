@@ -1,478 +1,452 @@
 /**
- * Organic Chemistry Quiz Game
- * Main Application Script
+ * Organic Chemistry Quiz
+ * Screens, reagents and the reaction sequence. Questions and scoring live in quiz-engine.js.
  */
+const $ = (id) => document.getElementById(id);
+const { sleep } = Effects;
 
-// Wait for DOM to be fully loaded
-document.addEventListener('DOMContentLoaded', async () => {
-    try {
-        // Initialize audio first
-        AudioManager.initialize();
-        
-        // Initialize theme manager
-        ThemeManager.initialize();
-        
-        // Set up intro screen event listener
-        const startButton = document.getElementById('start-quiz-btn');
-        startButton.addEventListener('click', startQuiz);
-        
-        // Set up other event listeners
-        setupEventListeners();
-    } catch (error) {
-        console.error('Failed to initialize application:', error);
-        showErrorMessage('Failed to initialize application. Please refresh the page or try again later.');
+const wells = document.querySelectorAll('.well[data-zone]');
+const flow = document.querySelector('.flow');
+const channel = document.querySelector('.channel');
+
+let busy = true;      // a sequence is playing
+let solved = false;   // the current question has been answered correctly
+let results = [];     // one entry per finished question: true if solved
+
+const middle = (element) => {
+    const r = element.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+};
+
+/* ---------- Molecules ---------- */
+
+const ATOM_COLORS = {
+    '#000000': 'currentColor', '#FF0000': 'var(--m-o)', '#0000FF': 'var(--m-n)', '#00CC00': 'var(--m-cl)',
+    '#7F4C19': 'var(--m-br)', '#FF7F00': 'var(--m-p)', '#CCCC00': 'var(--m-s)', '#A01EEF': 'var(--m-i)'
+};
+const moleculeCache = new Map();
+
+// Load a molecule drawing without its white background, in the colours of the theme
+const loadMolecule = (path) => {
+    if (!moleculeCache.has(path)) {
+        moleculeCache.set(path, fetch(path).then(async (response) => {
+            if (!response.ok) throw new Error(`Image not found: ${path}`);
+            const text = (await response.text()).replace(/#[0-9a-f]{6}/gi, c => ATOM_COLORS[c.toUpperCase()] || c);
+            const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+            [...svg.children].filter(child => child.localName === 'rect').forEach(rect => rect.remove());
+            svg.setAttribute('aria-hidden', 'true');
+            return svg;
+        }).catch(error => {
+            console.error(error);
+            return null;
+        }));
     }
-    createDynamicBackground();
-});
+    return moleculeCache.get(path);
+};
 
-/**
- * Start the quiz when the start button is clicked
- */
-async function startQuiz() {
-    // Hide main intro screen with fade
-    const introScreen = document.getElementById('intro-screen');
-    introScreen.style.transition = 'opacity 0.7s ease';
-    introScreen.style.opacity = '0';
+const drawMolecule = async (molecule, parent) => {
+    const picture = document.createElement('div');
+    picture.className = 'pic';
+    const svg = molecule.imagePath ? await loadMolecule(molecule.imagePath) : null;
+    if (svg) picture.append(document.importNode(svg, true));
+    else picture.textContent = molecule.textRepresentation || molecule.formula || '';
+    const name = document.createElement('div');
+    name.className = 'name';
+    // Let very long names break between their parts, with a hyphen
+    name.textContent = molecule.name.replace(/(cyclohexyl|phenyl|cyclo(?=penta))(?=[a-z])/gi, '$1\u00AD');
+    parent.replaceChildren(picture, name);
+};
+
+/* ---------- Questions ---------- */
+
+const say = (text, type = '') => {
+    $('feedback').textContent = text;
+    $('feedback').className = `feedback ${type}`;
+};
+
+const keyIn = (well) => well.querySelector('.key');
+
+// Draw a knob with one arc segment per question. The dimple points at the current one.
+const drawDial = (dial, { value, total, won, turn }) => {
+    if (!dial.firstChild) {
+        dial.innerHTML = `<svg viewBox="0 0 120 120" aria-hidden="true"></svg>
+            <div class="knob"><div class="dimple"></div><b></b><i></i><b></b></div>`;
+    }
+    const span = 270 / total;
+    const arc = (radius, from, length, name) => `<circle class="${name}" cx="60" cy="60" r="${radius}" pathLength="360"
+        ${name === 'ticks' ? '' : `stroke-dasharray="${length} 360" stroke-dashoffset="${-from}"`}/>`;
+    dial.querySelector('svg').innerHTML = arc(55, 0, 0, 'ticks')
+        + Array.from({ length: total }, (_, i) => arc(44.5, i * span + 1.5, span - 3, `seg${won[i] ? ' won' : ''}`)).join('');
+    dial.querySelector('.dimple').style.setProperty('--turn', `${-135 + 270 * turn}deg`);
+    const [first, second] = dial.querySelectorAll('b');
+    first.textContent = value;
+    second.textContent = total;
+};
+
+const updateProgress = () => {
+    const current = QuizEngine.getCurrentQuestionNumber();
+    const total = QuizEngine.getTotalQuestions();
+    const right = results.filter(Boolean).length;
+    drawDial($('progress'), { value: current + 1, total, won: results, turn: (current + .5) / total });
+    $('progress').setAttribute('aria-label', `Question ${current + 1} of ${total}, ${right} solved`);
+};
+
+const updateButtons = () => {
+    const ready = [...wells].every(keyIn);
+    const last = QuizEngine.getCurrentQuestionNumber() === QuizEngine.getTotalQuestions() - 1;
+    $('main-btn').textContent = !solved ? 'Check answer' : last ? 'See your score' : 'Next question';
+    $('main-btn').disabled = busy || (!solved && !ready);
+    $('skip-btn').hidden = solved;
+    $('skip-btn').disabled = busy;
+    $('console').classList.toggle('locked', busy || solved);
+};
+
+const showQuestion = async () => {
+    busy = true;
+    solved = false;
+    const question = QuizEngine.getCurrentQuestion();
     
-    // After intro screen fade completes, show instruction screen
+    wells.forEach(well => { well.replaceChildren(); well.classList.remove('live'); });
+    $('product').classList.remove('live');
+    channel.classList.remove('hot');
+    flow.getAnimations().forEach(animation => animation.cancel());
+    $('question-text').textContent = question.questionText.replace(/:\s*$/, '');
+    say('');
+    updateProgress();
+    updateButtons();
+    
+    const sockets = await Promise.all(question.reagents.map(async (reagent) => {
+        const socket = document.createElement('div');
+        socket.className = 'socket';
+        const key = document.createElement('button');
+        key.className = 'key';
+        key.dataset.id = reagent.id;
+        key.home = socket;
+        await drawMolecule(reagent, key);
+        socket.append(key);
+        return socket;
+    }));
+    await drawMolecule(question.product, $('product'));
+    $('tray').replaceChildren(...sockets);
+    
+    // Reagents drop into the tray one by one
+    sockets.forEach((socket, i) => {
+        Effects.animate(socket.firstChild, [
+            { transform: 'translateY(-70px) scale(1.12)', opacity: 0 },
+            { transform: 'none', opacity: 1 }
+        ], { duration: 360, delay: i * 65, fill: 'backwards', easing: 'cubic-bezier(.3,1.5,.5,1)' });
+        setTimeout(() => AudioManager.play('tick', i), i * 65 + 170);
+    });
+    await sleep(Effects.calm ? 0 : 480);
+    busy = false;
+    updateButtons();
+};
+
+/* ---------- Moving reagents ---------- */
+
+// The snap: a click, a small squash and a ripple through the wall
+const snapInto = (key, well) => {
+    const from = key.parentElement;
+    const previous = keyIn(well);
+    if (previous && previous !== key) {
+        Effects.moveInto(previous, from.matches('.well') ? from : previous.home);
+    }
+    Effects.moveInto(key, well, { duration: 260 });
     setTimeout(() => {
-        introScreen.style.display = 'none';
-        
-        // Show instruction screen
-        const instructionScreen = document.getElementById('instruction-screen');
-        instructionScreen.style.display = 'flex';
-        instructionScreen.style.opacity = '0';
-        
-        // Fade in instruction screen
-        setTimeout(() => {
-            instructionScreen.style.transition = 'opacity 0.5s ease';
-            instructionScreen.style.opacity = '1';
-            
-            // Keep instruction screen visible for 4 seconds before starting quiz
-            setTimeout(() => {
-                // Begin fading out instruction screen
-                instructionScreen.style.opacity = '0';
-                
-                // Once instruction screen fade out completes, begin quiz initialization
-                setTimeout(() => {
-                    instructionScreen.style.display = 'none';
-                    
-                    // Show app container
-                    const appContainer = document.querySelector('.app-container');
-                    appContainer.classList.add('show');
-                    
-                    // Begin quiz initialization with animations
-                    initializeQuiz();
-                }, 500); // Instruction fade-out time
-            }, 4000); // Instruction display time - 4 FULL SECONDS
-        }, 100); // Small delay before instruction fade-in
-    }, 700); // Intro screen fade-out time
-}
+        AudioManager.play('snap', Number(well.dataset.zone));
+        if (navigator.vibrate) navigator.vibrate(14);
+        Effects.animate(well, [{ scale: 1 }, { scale: .94 }, { scale: 1.03 }, { scale: 1 }], { duration: 260 });
+        Effects.wave(...middle(well), .28);
+    }, Effects.calm ? 0 : 130);
+    say('');
+    updateButtons();
+};
 
-/**
- * Initialize the quiz by loading questions and setting up the first question
- */
-async function initializeQuiz() {
-    try {
-        // Check if modules are available
-        if (typeof DragDrop === 'undefined' || typeof QuizEngine === 'undefined') {
-            throw new Error('Required modules are not loaded');
+const sendHome = (key) => {
+    Effects.moveInto(key, key.home);
+    AudioManager.play('lift');
+    updateButtons();
+};
+
+const handleTap = (key) => {
+    const refocus = document.activeElement === key;
+    if (key.parentElement.matches('.well')) {
+        sendHome(key);
+    } else {
+        const open = [...wells].find(well => !keyIn(well));
+        if (!open) {
+            say('Both slots are full. Tap one to empty it first.');
+            return;
         }
-
-        // Load questions from JSON file
-        await QuizEngine.loadQuestions();
-        
-        // Update total questions count in UI
-        document.getElementById('total-questions').textContent = QuizEngine.getTotalQuestions();
-        
-        // Get UI elements for animation
-        const questionText = document.getElementById('question-text');
-        const reactionArea = document.querySelector('.reaction-area');
-        const reagentBank = document.getElementById('reagent-bank');
-        
-        // Ensure all elements start invisible
-        questionText.style.opacity = '0';
-        questionText.style.transform = 'translateY(-20px)';
-        reactionArea.style.opacity = '0';
-        reagentBank.style.opacity = '0';
-        
-        // Load the first question (elements are still invisible)
-        QuizEngine.loadQuestion(0);
-        
-        // SEQUENCE: Animate each element with deliberate pacing
-        
-        // 1. First animate in the question text
-        setTimeout(() => {
-            questionText.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            questionText.style.opacity = '1';
-            questionText.style.transform = 'translateY(0)';
-            
-            // 2. Then animate in the reaction area
-            setTimeout(() => {
-                reactionArea.style.transition = 'opacity 0.6s ease';
-                reactionArea.style.opacity = '1';
-                
-                // 3. Finally animate in the reagent bank
-                setTimeout(() => {
-                    reagentBank.style.transition = 'opacity 0.6s ease';
-                    reagentBank.style.opacity = '1';
-                    
-                    // 4. Initialize drag and drop only after all animations complete
-                    setTimeout(() => {
-                        DragDrop.initialize();
-                    }, 600);
-                }, 600);
-            }, 600);
-        }, 100);
-        
-    } catch (error) {
-        console.error('Failed to initialize quiz:', error);
-        showErrorMessage('Failed to load quiz data. Please refresh the page or try again later.');
+        snapInto(key, open);
     }
-}
+    if (refocus) key.focus({ preventScroll: true });
+};
 
-/**
- * Set up all event listeners for the quiz interface
- */
-function setupEventListeners() {
-    // Submit button
-    const submitButton = document.getElementById('submit-btn');
-    submitButton.addEventListener('click', handleSubmit);
-    
-    // Next question button
-    const nextButton = document.getElementById('next-btn');
-    nextButton.addEventListener('click', handleNextQuestion);
-    
-    // Reset button
-    const resetButton = document.getElementById('reset-btn');
-    resetButton.addEventListener('click', resetQuestion);
-    
-    // Chemistry notes button
-    const chemNotesButton = document.getElementById('chem-notes-btn');
-    chemNotesButton.addEventListener('click', handleChemNotesClick);
-    
-    // Modal close button
-    const closeModalButton = document.querySelector('.close-modal');
-    closeModalButton.addEventListener('click', closeModal);
-    
-    // Close modal when clicking outside
-    const modal = document.getElementById('notes-modal');
-    window.addEventListener('click', (event) => {
-        if (event.target === modal) {
-            closeModal();
-        }
-    });
-    
-    // Keyboard events for accessibility
-    document.addEventListener('keydown', (event) => {
-        // Close modal with Escape key
-        if (event.key === 'Escape') {
-            closeModal();
-        }
-    });
-}
+const handleDrop = (key, well) => well ? snapInto(key, well) : sendHome(key);
 
-/**
- * Handle submission of an answer
- */
-function handleSubmit() {
-    // Get the current drop zones' content
-    const dropZone1Content = DragDrop.getDropZoneContent(1);
-    const dropZone2Content = DragDrop.getDropZoneContent(2);
+/* ---------- The reaction ---------- */
+
+const runFlow = (keyframes, duration) => flow.animate(keyframes, { duration, fill: 'forwards', easing: 'cubic-bezier(.5,0,.3,1)' });
+
+const reactionWorks = async (feedback) => {
+    solved = true;
+    results[QuizEngine.getCurrentQuestionNumber()] = true;
+    const time = Effects.calm ? 0 : 1;
     
-    // Check if both drop zones have reagents
-    if (!dropZone1Content || !dropZone2Content) {
-        showFeedback('Please place both reactants before submitting.', 'error');
+    AudioManager.play('charge');
+    wells.forEach(well => well.classList.add('live'));
+    wells.forEach(well => Effects.animate(keyIn(well), [
+        { transform: 'none' }, { transform: 'translateX(-2px) rotate(-1deg)' }, { transform: 'translateX(2px) rotate(1deg)' }, { transform: 'none' }
+    ], { duration: 90, iterations: 6 }));
+    await sleep(320 * time);
+    runFlow([{ transform: 'translateX(-101%)' }, { transform: 'none' }], 420 * time);
+    await sleep(400 * time);
+    
+    channel.classList.add('hot');
+    $('product').classList.add('live');
+    AudioManager.play('boom');
+    AudioManager.play('correct');
+    if (navigator.vibrate) navigator.vibrate([25, 40, 60]);
+    const [x, y] = middle($('product'));
+    Effects.burst(x, y);
+    Effects.wave(x, y, 1);
+    Effects.wave(x, y, .6, 260);
+    Effects.animate($('product'), [{ scale: 1 }, { scale: 1.22 }, { scale: .95 }, { scale: 1 }], { duration: 560, easing: 'ease-out' });
+    Effects.animate($('console'), [{ translate: '0 0' }, { translate: '0 7px' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: 380 });
+    say(feedback, 'good');
+    updateProgress();
+    await sleep(350 * time);
+};
+
+const reactionFails = async (feedback) => {
+    const time = Effects.calm ? 0 : 1;
+    // The energy starts down the channel, then drains back
+    AudioManager.play('charge');
+    runFlow([
+        { transform: 'translateX(-101%)' }, { transform: 'translateX(-52%)', offset: .45 }, { transform: 'translateX(-101%)' }
+    ], 760 * time);
+    await sleep(380 * time);
+    AudioManager.play('wrong');
+    say(feedback);
+    Effects.animate($('reaction'), [
+        { translate: '0' }, { translate: '-9px' }, { translate: '8px' }, { translate: '-5px' }, { translate: '3px' }, { translate: '0' }
+    ], { duration: 380 });
+    await sleep(420 * time);
+    // The magnets let go and both reagents spring back to the tray
+    [...wells].map(keyIn).forEach((key, i) => Effects.moveInto(key, key.home, { duration: 460, delay: i * 70 }));
+    AudioManager.play('lift');
+    await sleep(520 * time);
+};
+
+const checkAnswer = async () => {
+    busy = true;
+    updateButtons();
+    const answer = [...wells].map(well => keyIn(well).dataset.id);
+    if (QuizEngine.checkAnswer(answer)) await reactionWorks(QuizEngine.getCurrentQuestion().correctFeedback);
+    else await reactionFails(QuizEngine.getCurrentQuestion().incorrectFeedback);
+    busy = false;
+    updateButtons();
+    if (solved) $('main-btn').focus({ preventScroll: true });
+};
+
+const goToNext = () => {
+    if (QuizEngine.nextQuestion()) return showQuestion();
+    return showResults();
+};
+
+/* ---------- Lab notebook ---------- */
+
+const showWrittenNotes = (show) => {
+    $('notes-content').hidden = !show;
+    $('notes-more').setAttribute('aria-expanded', show);
+};
+
+const openNotebook = () => {
+    const question = QuizEngine.getCurrentQuestion();
+    const page = Mechanisms.get(question.id);
+    $('notes-content').innerHTML = question.chemistryNotes;
+    
+    // A question without a drawing yet still has its written notes
+    document.querySelector('.book').hidden = !page;
+    $('notes-replay').hidden = !page;
+    $('notes-more').hidden = !page;
+    showWrittenNotes(!page);
+    
+    if (page) {
+        const html = Mechanisms.formulaHtml;
+        let base = 0;
+        const steps = page.steps.map((step, i) => {
+            const drawing = `<div class="step"><h3>${page.steps.length > 1 ? `${i + 1}. ` : ''}${html(step.title)}</h3>
+                <svg viewBox="0 0 340 200" style="--base:${base}" role="img" aria-label="Drawing of this step">${Mechanisms.draw(step)}</svg></div>`;
+            base += (step.arrows || step.cycle).length;
+            return drawing;
+        });
+        const half = Math.ceil(steps.length / 2);
+        $('note-name').textContent = page.name;
+        $('note-type').innerHTML = html(page.type);
+        $('steps-left').innerHTML = steps.slice(0, half).join('');
+        $('steps-right').innerHTML = steps.slice(half).join('');
+        $('note-gives').innerHTML = html(page.gives);
+        $('note-tip').innerHTML = html(page.tip);
+    }
+    AudioManager.play('lift');
+    $('notes').showModal();
+    $('notes').scrollTop = 0;
+    if (page && matchMedia('(min-width: 761px)').matches) {
+        Effects.animate(document.querySelector('.page.left'), [{ transform: 'rotateY(105deg)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    }
+};
+
+/* ---------- Screens ---------- */
+
+const enter = (element) => {
+    element.hidden = false;
+    Effects.animate(element, [
+        { translate: '0 90px', scale: .9, opacity: 0 }, { translate: '0 0', scale: 1, opacity: 1 }
+    ], { duration: 620, easing: 'cubic-bezier(.25,1.3,.45,1)' });
+};
+
+const startQuiz = async () => {
+    busy = true;
+    try {
+        await QuizEngine.loadQuestions();
+    } catch (error) {
+        document.querySelector('#intro p').textContent = "The questions didn't load. Check your connection and reload the page.";
+        $('start-slider').style.setProperty('--at', 0);
+        $('intro').hidden = false;
         return;
     }
-    
-    // Check the answer using the correct reagentId property
-    const isCorrect = QuizEngine.checkAnswer([dropZone1Content.reagentId, dropZone2Content.reagentId]);
-    
-    if (isCorrect) {
-        showFeedback(QuizEngine.getCurrentQuestion().correctFeedback, 'success');
-        document.getElementById('score').textContent = QuizEngine.getScore();
-        
-        // Play correct sound
-        if (typeof AudioManager !== 'undefined') {
-            AudioManager.play('correct');
-        }
-        
-        // Disable dragging and reset button after correct submission
-        DragDrop.setDraggingEnabled(false);
-        const resetButton = document.getElementById('reset-btn');
-        resetButton.disabled = true;
-        resetButton.classList.add('disabled');
-        
-        // Disable submit button after correct answer
-        const submitButton = document.getElementById('submit-btn');
-        submitButton.disabled = true;
-        submitButton.classList.add('disabled');
-    } else {
-        showFeedback(QuizEngine.getCurrentQuestion().incorrectFeedback, 'error');
-        
-        // Play wrong sound
-        if (typeof AudioManager !== 'undefined') {
-            AudioManager.play('wrong');
-        }
-        // Add skip message
-        document.getElementById('feedback-container').innerHTML += 
-            '<p class="skip-text">You can try again or move to the next question.</p>';
-    }
-    
-    // Change Next button to primary style after submission
-    const nextBtn = document.getElementById('next-btn');
-    nextBtn.classList.remove('btn-secondary');
-    nextBtn.classList.add('btn-primary');
-}
+    results = [];
+    $('intro').hidden = true;
+    $('results').hidden = true;
+    enter($('console'));
+    await showQuestion();
+};
 
-/**
- * Handle moving to the next question
- */
-function handleNextQuestion() {
-    // Move to the next question
-    const nextQuestionLoaded = QuizEngine.nextQuestion();
-    
-    if (nextQuestionLoaded) {
-        // Reset the UI
-        resetQuestionUI();
-        
-        // Update progress
-        updateProgress();
-        
-        // Re-enable dragging and reset button for the new question
-        DragDrop.setDraggingEnabled(true);
-        const resetButton = document.getElementById('reset-btn');
-        resetButton.disabled = false;
-        resetButton.classList.remove('disabled');
-
-        // Re-enable and show submit button for the new question
-        const submitButton = document.getElementById('submit-btn');
-        submitButton.disabled = false;
-        submitButton.classList.remove('disabled');
-
-        // Reset Next button to secondary style
-        const nextBtn = document.getElementById('next-btn');
-        nextBtn.classList.remove('btn-primary');
-        nextBtn.classList.add('btn-secondary');
-
-        // Re-initialize drag and drop for the new question
-        DragDrop.initialize();
-    } else {
-        // Quiz is complete
-        showQuizComplete();
-    }
-}
-
-/**
- * Reset the UI for a new question
- */
-function resetQuestionUI() {
-    // Clear drop zones
-    DragDrop.clearDropZones();
-    
-    // Hide feedback and next button
-    document.getElementById('feedback-container').classList.add('hidden');
-    document.getElementById('next-btn').classList.add('hidden');
-    
-    // CRITICAL: Ensure all elements have proper visibility for next question
-    const questionText = document.getElementById('question-text');
-    const reactionArea = document.querySelector('.reaction-area');
-    const reagentBank = document.getElementById('reagent-bank');
-    
-    // Remove any transitions that might have been added
-    questionText.style.transition = 'none';
-    reactionArea.style.transition = 'none';
-    reagentBank.style.transition = 'none';
-    
-    // Reset transformations and ensure full visibility
-    questionText.style.opacity = '1';
-    questionText.style.transform = 'translateY(0)';
-    reactionArea.style.opacity = '1';
-    reagentBank.style.opacity = '1';
-    
-    // Re-enable any disabled elements
-    reagentBank.querySelectorAll('.reagent-card').forEach(card => {
-        card.style.visibility = 'visible';
-        card.style.opacity = '1';
-    });
-}
-
-/**
- * Update the progress indicators
- */
-function updateProgress() {
-    const currentQuestionNum = QuizEngine.getCurrentQuestionNumber() + 1;
-    const totalQuestions = QuizEngine.getTotalQuestions();
-    
-    document.getElementById('current-question').textContent = currentQuestionNum;
-    
-    // Update progress bar
-    const progressPercentage = (currentQuestionNum / totalQuestions) * 100;
-    document.querySelector('.progress-fill').style.width = `${progressPercentage}%`;
-}
-
-/**
- * Display feedback to the user
- * @param {string} message - The feedback message
- * @param {string} type - The type of feedback (success, error, info)
- */
-function showFeedback(message, type = 'info') {
-    const feedbackContainer = document.getElementById('feedback-container');
-    feedbackContainer.textContent = message;
-    feedbackContainer.className = `feedback ${type}`;
-    feedbackContainer.classList.remove('hidden');
-}
-
-/**
- * Show an error message
- * @param {string} message - The error message to display
- */
-function showErrorMessage(message) {
-    const container = document.querySelector('.question-container');
-    container.innerHTML = `
-        <div class="error-message">
-            <h3>Error</h3>
-            <p>${message}</p>
-            <button class="btn btn-primary" onclick="location.reload()">Reload</button>
-        </div>
-    `;
-}
-
-/**
- * Handle the chemistry notes button click
- */
-function handleChemNotesClick() {
-    // Get notes from the current question
-    const notes = QuizEngine.getCurrentQuestion().chemistryNotes;
-    
-    // Populate the modal
-    document.getElementById('notes-content').innerHTML = notes;
-    
-    // Show the modal
-    document.getElementById('notes-modal').classList.add('show');
-}
-
-/**
- * Reset the current question
- */
-function resetQuestion() {
-    // Clear drop zones
-    DragDrop.clearDropZones();
-    
-    // Hide feedback and next button
-    document.getElementById('feedback-container').classList.add('hidden');
-    document.getElementById('next-btn').classList.add('hidden');
-    
-    // Re-enable dragging
-    DragDrop.setDraggingEnabled(true);
-    
-    // Make sure all reagent cards are visible
-    document.querySelectorAll('.reagent-card').forEach(card => {
-        card.style.visibility = 'visible';
-    });
-}
-
-
-/**
- * Close the modal
- */
-function closeModal() {
-    document.getElementById('notes-modal').classList.remove('show');
-}
-
-/**
- * Show the quiz completion screen
- */
-function showQuizComplete() {
-    const container = document.querySelector('.question-container');
+const showResults = async () => {
     const score = QuizEngine.getScore();
-    const totalQuestions = QuizEngine.getTotalQuestions();
-    const percentage = Math.round((score / totalQuestions) * 100);
+    const total = QuizEngine.getTotalQuestions();
+    const share = score / total;
+    $('console').hidden = true;
+    const dial = $('result-dial');
+    const showScore = (value) => drawDial(dial, { value, total, won: Array(value).fill(true), turn: value / total });
+    showScore(0);
+    dial.setAttribute('aria-label', `Your score: ${score} of ${total}`);
+    $('result-text').textContent =
+        share === 1 ? 'Every reaction worked. Perfect run!' :
+        share >= .8 ? 'Excellent. Only one got away.' :
+        share >= .5 ? 'Good work. Another round will sharpen it.' :
+        'A tough set. The notes help, so try them next round.';
+    enter($('results'));
+    $('result-text').focus({ preventScroll: true });
     
-    let message;
-    let className;
-    let certificateHTML = '';
-    
-    if (percentage === 100) {
-        message = 'Perfect! You have mastered organic chemistry reactions!';
-        className = 'success perfect-score';
-        certificateHTML = `
-            <div class="certificate-container">
-                <img src="assets/images/rosette-discount-check.svg" alt="Achievement certificate" class="certificate-svg">
-                <p class="certificate-text">Achievement Unlocked: Chemistry Master!</p>
-            </div>
-        `;
-    } else if (percentage >= 80) {
-        message = 'Excellent! You have a strong understanding of organic chemistry reactions.';
-        className = 'success';
-    } else if (percentage >= 60) {
-        message = 'Good job! You have a decent grasp of organic chemistry concepts.';
-        className = 'info';
-    } else {
-        message = 'Keep practicing! Organic chemistry takes time to master.';
-        className = 'warning';
+    await sleep(Effects.calm ? 0 : 440);
+    for (let i = 1; i <= score; i++) {
+        await sleep(Effects.calm ? 0 : 260);
+        showScore(i);
+        AudioManager.play('snap', i);
+        Effects.wave(...middle(dial), .3);
     }
-    
-    container.innerHTML = `
-        <div class="quiz-complete ${className}">
-            <h2>Quiz Complete!</h2>
-            ${certificateHTML}
-            <p>Your score: ${score}/${totalQuestions} (${percentage}%)</p>
-            <p>${message}</p>
-            <div class="action-buttons">
-                <button class="btn btn-primary" onclick="location.reload()">Try Again</button>
-            </div>
-        </div>
-    `;
-}
+    if (share === 1) {
+        const [x, y] = middle(dial);
+        AudioManager.play('boom');
+        AudioManager.play('correct');
+        Effects.burst(x, y, 46);
+        [0, 260, 520].forEach(delay => Effects.wave(x, y, 1, delay));
+    }
+};
 
-/**
- * Create dynamic background with chemistry-themed elements
- */
-function createDynamicBackground() {
-    // Check for reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+/* ---------- Slide to start ---------- */
+
+const setupSlider = () => {
+    const slider = $('start-slider');
+    const knob = $('start-btn');
+    let at = 0;
+    let grab = null;
+    let dragged = false;
+    let started = false;
     
-    // Create background for both intro screen and main app
-    const introScreen = document.getElementById('intro-screen');
-    const appContainer = document.querySelector('.app-container');
-    
-    [introScreen, appContainer].forEach(container => {
-        if (!container) return;
-        
-        const background = document.createElement('div');
-        background.className = 'dynamic-background';
-        
-        // Create background elements
-        for (let i = 0; i < 15; i++) {
-            const element = document.createElement('div');
-            element.className = 'bg-element';
-            
-            // Random size between 30px and 100px
-            const size = Math.random() * 70 + 30;
-            element.style.width = `${size}px`;
-            element.style.height = `${size}px`;
-            
-            // Random position
-            element.style.left = `${Math.random() * 100}%`;
-            element.style.top = `${Math.random() * 100}%`;
-            
-            // Random animation delay and duration
-            element.style.animationDelay = `${Math.random() * 20}s`;
-            element.style.animationDuration = `${Math.random() * 10 + 15}s`;
-            
-            // Add random shape class
-            const shapeType = Math.floor(Math.random() * 3);
-            element.classList.add(
-                shapeType === 0 ? 'bg-hexagon' :
-                shapeType === 1 ? 'bg-benzene' : 'bg-molecule'
-            );
-            
-            background.appendChild(element);
+    const set = (value) => {
+        at = Math.max(0, Math.min(1, value));
+        slider.style.setProperty('--at', at);
+    };
+    const glide = async (goal) => {
+        const from = at;
+        const start = performance.now();
+        const length = Effects.calm ? 1 : 260;
+        for (let t = 0; t < 1;) {
+            await sleep(12);
+            t = Math.min(1, (performance.now() - start) / length);
+            set(from + (goal - from) * (1 - (1 - t) ** 3));
         }
-        
-        container.insertBefore(background, container.firstChild);
+    };
+    const start = async () => {
+        if (started) return;
+        started = true;
+        await glide(1);
+        AudioManager.play('snap', 2);
+        AudioManager.play('boom');
+        Effects.wave(...middle(knob), 1);
+        Effects.burst(...middle(knob), 18);
+        Effects.animate($('intro'), [{ scale: 1, opacity: 1 }, { scale: 1.06, opacity: 0 }], { duration: 300, delay: 180, fill: 'forwards' });
+        await sleep(Effects.calm ? 0 : 480);
+        startQuiz().then(() => {
+            if (!$('intro').hidden) {
+                $('intro').getAnimations().forEach(animation => animation.cancel());
+                started = false;
+                set(0);
+            }
+        });
+    };
+    
+    knob.addEventListener('pointerdown', (event) => {
+        grab = event.clientX;
+        dragged = false;
+        knob.setPointerCapture(event.pointerId);
     });
-}
+    knob.addEventListener('pointermove', (event) => {
+        if (grab === null || started) return;
+        if (Math.abs(event.clientX - grab) > 4) dragged = true;
+        set((event.clientX - grab) / (slider.clientWidth - 72));
+    });
+    knob.addEventListener('lostpointercapture', () => {
+        if (grab === null) return;
+        grab = null;
+        if (dragged && !started) at > .6 ? start() : glide(0);
+    });
+    knob.addEventListener('click', () => { if (!dragged) start(); dragged = false; });
+};
+
+/* ---------- Start up ---------- */
+
+AudioManager.initialize();
+ThemeManager.initialize();
+Effects.initialize();
+setupSlider();
+
+DragDrop.initialize({
+    wells,
+    canMove: () => !busy && !solved,
+    onPickUp: () => AudioManager.play('lift'),
+    onCapture: () => AudioManager.play('tick', 4),
+    onDrop: handleDrop,
+    onTap: handleTap
+});
+
+$('main-btn').addEventListener('click', () => solved ? goToNext() : checkAnswer());
+$('skip-btn').addEventListener('click', goToNext);
+$('again-btn').addEventListener('click', startQuiz);
+$('notes-btn').addEventListener('click', openNotebook);
+$('notes-close').addEventListener('click', () => $('notes').close());
+$('notes').addEventListener('click', (event) => { if (event.target === $('notes')) $('notes').close(); });
+$('notes-replay').addEventListener('click', () => {
+    // Restarting the drawings restarts their arrow animations
+    document.querySelectorAll('.step svg').forEach(svg => { svg.replaceWith(svg.cloneNode(true)); });
+    $('notes').scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('notes-more').addEventListener('click', () => {
+    const show = $('notes-content').hidden;
+    showWrittenNotes(show);
+    if (show) $('notes-content').scrollIntoView({ behavior: Effects.calm ? 'auto' : 'smooth', block: 'nearest' });
+});

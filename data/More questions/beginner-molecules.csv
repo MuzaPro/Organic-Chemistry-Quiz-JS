@@ -16,12 +16,12 @@ Ethene,C=C
 Ethanol,CCO
 Sulfuric Acid,OS(=O)(=O)O
 Phosphoric Acid,OP(=O)(O)O
-Potassium Dichromate,[K+].[K+].[O-]Cr(=O)(=O)OCr(=O)(=O)[O-]
+Potassium Dichromate,[K+].[K+].[O-][Cr](=O)(=O)O[Cr](=O)(=O)[O-]
 Aluminum Oxide,O=[Al]O[Al]=O
 Acetaldehyde,CC=O
 Sodium Borohydride,[Na+].[BH4-]
 Hydrogen Peroxide,OO
-Pyridinium Chlorochromate,C1=CC=NC=C1.[Cl-].[Cr+3]
+Pyridinium Chlorochromate,c1cc[nH+]cc1.[O-][Cr](=O)(=O)Cl
 Acetamide,CC(=O)N
 Acetyl Chloride,CC(=O)Cl
 Methylamine,CN

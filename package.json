@@ -1,0 +1,10 @@
+{
+  "name": "organic-chemistry-quiz",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "check": "node scripts/check-questions.js",
+    "test": "node --test test/quiz-engine.test.js"
+  }
+}

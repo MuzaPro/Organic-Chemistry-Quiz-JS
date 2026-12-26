@@ -43,16 +43,11 @@ const ThemeManager = (() => {
         // Update meta theme-color for browser UI
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
         if (metaThemeColor) {
-            metaThemeColor.setAttribute('content', darkMode ? '#1a1a1a' : '#ffffff');
+            metaThemeColor.setAttribute('content', darkMode ? '#25282c' : '#eff2f5');
         }
         
         // Update toggle button appearance
         updateToggleButton();
-
-        // Adjust SVG colors for dark mode
-        document.querySelectorAll('.molecule-image').forEach(img => {
-            img.style.filter = darkMode ? 'brightness(1.2)' : 'none';
-        });
     };
     
     // Set up the theme toggle button

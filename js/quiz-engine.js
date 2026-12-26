@@ -38,7 +38,12 @@ const QuizEngine = (() => {
                 allQuestions = allQuestions.slice(0, QUESTIONS_PER_SESSION);
             }
             
+            // Shuffle each question's cards so the answer isn't given away by position
+            allQuestions.forEach(question => shuffleQuestions(question.reagents));
+            
             questions = allQuestions; // Update the questions array
+            currentQuestionIndex = 0;
+            score = 0;
             
             return true;
         } catch (error) {
@@ -48,7 +53,7 @@ const QuizEngine = (() => {
     };
     
     /**
-     * Shuffle the questions array
+     * Shuffle an array in place (used for questions and for reagent cards)
      */
     const shuffleQuestions = (questionsArray) => {
         // Fisher-Yates shuffle algorithm
@@ -59,71 +64,21 @@ const QuizEngine = (() => {
     };
     
     /**
-     * Load a specific question into the UI
-     * @param {number} index - The index of the question to load
+     * Make a question the current one
+     * @param {number} index - The index of the question
+     * @returns {boolean} Whether that question exists
      */
     const loadQuestion = (index) => {
-        if (index < 0 || index >= questions.length) {
-            console.error('Question index out of bounds:', index);
-            return false;
-        }
-        
+        if (index < 0 || index >= questions.length) return false;
         currentQuestionIndex = index;
-        const question = questions[index];
-        
-        // Set question text
-        document.getElementById('question-text').textContent = question.questionText;
-        
-        // Load product
-        const productDisplay = document.getElementById('product-display');
-        productDisplay.innerHTML = ''; // Clear previous content
-        
-        // Check if we have an image path or text representation
-        if (question.product.imagePath) {
-            const productImage = document.createElement('img');
-            productImage.src = question.product.imagePath;
-            productImage.alt = question.product.name;
-            productImage.className = 'molecule-image';
-            productDisplay.appendChild(productImage);
-        } else {
-            // Use text representation
-            const productText = document.createElement('div');
-            productText.textContent = question.product.textRepresentation;
-            productText.className = 'molecule-text';
-            productDisplay.appendChild(productText);
-        }
-        
-        // Load reagents into the reagent bank
-        const reagentBank = document.getElementById('reagent-bank');
-        reagentBank.innerHTML = ''; // Clear previous reagents
-        
-        question.reagents.forEach(reagent => {
-            const reagentCard = document.createElement('div');
-            reagentCard.className = 'reagent-card';
-            reagentCard.setAttribute('data-id', reagent.id);
-            reagentCard.setAttribute('data-name', reagent.name);
-            reagentCard.setAttribute('draggable', 'true');
-            
-            // Create either an image or text representation
-            if (reagent.imagePath) {
-                const img = document.createElement('img');
-                img.src = reagent.imagePath;
-                img.alt = reagent.name;
-                img.className = 'molecule-image';
-                reagentCard.appendChild(img);
-            } else {
-                // Text representation
-                const text = document.createElement('div');
-                text.textContent = reagent.textRepresentation;
-                text.className = 'molecule-text';
-                reagentCard.appendChild(text);
-            }
-            
-            reagentBank.appendChild(reagentCard);
-        });
-        
         return true;
     };
+    
+    /**
+     * Compare two sets of reagent IDs, ignoring order
+     */
+    const isSameAnswer = (a, b) =>
+        JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
     
     /**
      * Check if the provided answer is correct
@@ -131,15 +86,7 @@ const QuizEngine = (() => {
      * @returns {boolean} Whether the answer is correct
      */
     const checkAnswer = (userAnswer) => {
-        const currentQuestion = questions[currentQuestionIndex];
-        const correctAnswer = currentQuestion.correctReagents;
-        
-        // Sort both arrays to ensure order doesn't matter
-        const sortedUserAnswer = [...userAnswer].sort();
-        const sortedCorrectAnswer = [...correctAnswer].sort();
-        
-        // Compare the sorted arrays
-        const isCorrect = JSON.stringify(sortedUserAnswer) === JSON.stringify(sortedCorrectAnswer);
+        const isCorrect = isSameAnswer(userAnswer, questions[currentQuestionIndex].correctReagents);
         
         // Update score if correct
         if (isCorrect) {
@@ -169,8 +116,8 @@ const QuizEngine = (() => {
     };
     
     /**
-     * Get the current question number (1-indexed)
-     * @returns {number} The current question number
+     * Get the index of the current question (starts at 0)
+     * @returns {number} The index
      */
     const getCurrentQuestionNumber = () => {
         return currentQuestionIndex;
