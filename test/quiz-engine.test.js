@@ -14,19 +14,34 @@ const engineSource = read('js/quiz-engine.js');
 const bank = JSON.parse(read('data/questions.json'));
 
 // Start a fresh engine with the given questions
-const startEngine = async (questions) => {
+const startEngine = async (questions, ...options) => {
     const context = vm.createContext({
         console,
         fetch: async () => ({ ok: true, json: async () => structuredClone({ questions }) })
     });
     vm.runInContext(`${engineSource}\nglobalThis.engine = QuizEngine;`, context);
-    await context.engine.loadQuestions();
+    await context.engine.loadQuestions(...options);
     return context.engine;
 };
 
 test('a session has 5 questions, or all of them if there are fewer', async () => {
     assert.strictEqual((await startEngine(bank.questions)).getTotalQuestions(), 5);
     assert.strictEqual((await startEngine(bank.questions.slice(0, 3))).getTotalQuestions(), 3);
+});
+
+test('a round only has questions of the chosen level', async () => {
+    for (const level of ['starter', 'core', 'advanced']) {
+        assert.strictEqual(bank.questions.filter(question => question.level === level).length, 20, level);
+        const round = (await startEngine(bank.questions, level)).getQuestions();
+        assert.ok(round.length === 5 && round.every(question => question.level === level), level);
+    }
+});
+
+test('unsolved questions come first, then the ones solved longest ago', async () => {
+    const ids = bank.questions.filter(question => question.level === 'core').map(question => question.id);
+    const round = async (solved) => Array.from((await startEngine(bank.questions, 'core', solved)).getQuestions(), question => question.id).sort();
+    assert.deepStrictEqual(await round(ids.slice(5)), ids.slice(0, 5).sort());
+    assert.deepStrictEqual(await round(ids), ids.slice(0, 5).sort());
 });
 
 test('different questions come up', async () => {

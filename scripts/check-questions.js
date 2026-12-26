@@ -6,7 +6,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const TEXT_FIELDS = ['id', 'questionText', 'reactionType', 'correctFeedback', 'incorrectFeedback', 'chemistryNotes'];
+const TEXT_FIELDS = ['id', 'questionText', 'reactionType', 'correctFeedback', 'incorrectFeedback', 'whereItMatters', 'chemistryNotes'];
+const LEVELS = ['starter', 'core', 'advanced'];
 const REAGENTS_PER_ANSWER = 2; // the quiz has two drop zones
 
 // Exact-case check: Windows ignores case in file names, the live site does not
@@ -38,6 +39,7 @@ const checkQuestions = (data) => {
         const report = (message) => errors.push(`${name}: ${message}`);
         
         TEXT_FIELDS.filter(field => !question[field]).forEach(field => report(`missing ${field}`));
+        if (!LEVELS.includes(question.level)) report(`level must be one of: ${LEVELS.join(', ')}`);
         if (seenIds.has(question.id)) report('id is used twice');
         seenIds.add(question.id);
         

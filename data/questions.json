@@ -2,6 +2,7 @@
   "questions": [
     {
       "id": "q1",
+      "level": "starter",
       "questionText": "Drag reactants to complete the following Williamson Ether Synthesis:",
       "product": {
         "name": "Methyl Ethyl Ether",
@@ -55,12 +56,14 @@
       ],
       "correctReagents": ["sodium-methoxide", "bromoethane"],
       "reactionType": "SN2",
-      "correctFeedback": "Correct! You've successfully completed the Williamson Ether Synthesis. Sodium methoxide (a strong nucleophile) attacks bromoethane (an alkyl halide) in an SN2 reaction to form methyl ethyl ether.",
+      "correctFeedback": "Correct! This is the Williamson ether synthesis. Methoxide, a strong nucleophile, attacks bromoethane in an SN2 reaction.",
       "incorrectFeedback": "Incorrect. For Williamson Ether Synthesis, you need a strong nucleophile (an alkoxide) and an alkyl halide. Try again!",
+      "whereItMatters": "Many medicines carry an O-CH3 or O-ethyl group that was put on this way.",
       "chemistryNotes": "<p>The <strong>Williamson Ether Synthesis</strong> is an important method for preparing ethers:</p><ul><li>It involves an SN2 reaction between an alkoxide ion (RO<sup>-</sup>) and an alkyl halide (R'-X)</li><li>The alkoxide acts as a nucleophile and attacks the electrophilic carbon of the alkyl halide</li><li>The halide is displaced as a leaving group</li><li>The general reaction is: R-O<sup>-</sup> + R'-X → R-O-R' + X<sup>-</sup></li></ul><p>This reaction works best when the alkyl halide is primary or methyl, as these are most susceptible to SN2 reactions with minimal competing elimination.</p>"
     },
     {
       "id": "q2",
+      "level": "starter",
       "questionText": "Select the reagents needed for this SN1 reaction to form tert-butyl ethyl ether:",
       "product": {
         "name": "tert-Butyl Ethyl Ether",
@@ -116,10 +119,12 @@
       "reactionType": "SN1",
       "correctFeedback": "Correct! This SN1 reaction uses tert-butyl chloride (which forms a stable carbocation) reacting with ethanol to form tert-butyl ethyl ether.",
       "incorrectFeedback": "Incorrect. This is an SN1 reaction. Think about which reagent would readily form a carbocation and which would act as the nucleophile.",
-      "chemistryNotes": "<p>The <strong>SN1 (Substitution Nucleophilic Unimolecular)</strong> reaction occurs in two steps:</p><ol><li>The leaving group departs, forming a carbocation intermediate</li><li>The nucleophile attacks the carbocation</li></ol><p>Key characteristics:</p><ul><li>Rate depends only on the concentration of the substrate (unimolecular)</li><li>Common with tertiary or secondary substrates that form stable carbocations</li><li>Follows first-order kinetics</li><li>Often occurs in polar protic solvents that can stabilize the carbocation</li></ul><p>In this case, tert-butyl chloride readily forms a stable tertiary carbocation, which is then attacked by ethanol acting as a nucleophile.</p>"
+      "whereItMatters": "The product, ETBE, is blended into petrol to raise its octane number.",
+      "chemistryNotes": "<p>The <strong>SN1 (Substitution Nucleophilic Unimolecular)</strong> reaction occurs in two steps:</p><ol><li>The leaving group departs, forming a carbocation intermediate</li><li>The nucleophile attacks the carbocation</li></ol><p>Key characteristics:</p><ul><li>Rate depends only on the concentration of the substrate (unimolecular)</li><li>Common with tertiary or secondary substrates that form stable carbocations</li><li>Follows first-order kinetics</li><li>Often occurs in polar protic solvents that can stabilize the carbocation</li></ul><p>In this case, tert-butyl chloride readily forms a stable tertiary carbocation, which is then attacked by ethanol acting as a nucleophile. A quick loss of H⁺ then gives the ether.</p>"
     },
     {
       "id": "q3",
+      "level": "starter",
       "questionText": "Select reagents to complete this E2 elimination reaction:",
       "product": {
         "name": "2-Methylprop-1-ene",
@@ -175,11 +180,13 @@
       "reactionType": "E2",
       "correctFeedback": "Correct! The strong base potassium tert-butoxide abstracts a hydrogen (deprotonation) from 2-bromo-2-methylpropane, causing elimination of HBr and forming the alkene 2-methylprop-1-ene.",
       "incorrectFeedback": "Incorrect. For an E2 elimination reaction, you need a strong base and an alkyl halide. The base abstracts a hydrogen while the halide leaves simultaneously.",
+      "whereItMatters": "Isobutene is the starting point for butyl rubber, used in tyre liners.",
       "chemistryNotes": "<p><strong>E2 (Elimination Bimolecular)</strong> reactions occur in a single step:</p><ul><li>A strong base abstracts a proton while the leaving group departs simultaneously</li><li>This creates a new π bond (C=C)</li><li>Rate depends on both substrate and base concentration (bimolecular)</li><li>Often favored with bulky bases like tert-butoxide</li><li>Follows anti-periplanar geometry (H and leaving group must be anti to each other)</li></ul><p>The reaction is concerted, meaning bond breaking and bond formation happen simultaneously. E2 reactions generally require:</p><ol><li>A suitable leaving group (like a halide)</li><li>A strong base</li><li>A β-hydrogen that can be abstracted</li></ol>"
     },
     {
       "id": "q4",
-      "questionText": "Complete this acid-catalyzed esterification reaction by selecting the correct reagents:",
+      "level": "starter",
+      "questionText": "Select the carboxylic acid and the alcohol for this acid-catalyzed esterification:",
       "product": {
         "name": "Ethyl Acetate",
         "formula": "C4H8O2",
@@ -234,10 +241,12 @@
       "reactionType": "Esterification",
       "correctFeedback": "Correct! This is a Fischer esterification reaction where acetic acid reacts with ethanol to form ethyl acetate (an ester) and water. The reaction is typically catalyzed by an acid like H2SO4.",
       "incorrectFeedback": "Incorrect. Esterification requires a carboxylic acid and an alcohol. Try again with the correct combination.",
+      "whereItMatters": "Ethyl acetate is a common nail polish remover. Many fruit smells are esters too.",
       "chemistryNotes": "<p><strong>Fischer Esterification</strong> is the acid-catalyzed reaction of a carboxylic acid with an alcohol to form an ester:</p><ul><li>General reaction: RCOOH + R'OH ⇌ RCOOR' + H2O</li><li>The reaction is reversible and reaches equilibrium</li><li>Typically catalyzed by a strong acid (H2SO4, HCl, p-toluenesulfonic acid)</li><li>Can be driven forward by:</li><ul><li>Using excess of one reagent</li><li>Removing water as it forms</li></ul></ul><p>Mechanism steps:</p><ol><li>Protonation of the carboxylic acid carbonyl</li><li>Nucleophilic attack by the alcohol</li><li>Proton transfer</li><li>Loss of water to form the ester</li><li>Deprotonation to form the final product</li></ol>"
     },
     {
       "id": "q5",
+      "level": "core",
       "questionText": "Select reagents for this Grignard reaction to form 2-phenylethanol:",
       "product": {
         "name": "2-Phenylethanol",
@@ -293,10 +302,12 @@
       "reactionType": "Grignard",
       "correctFeedback": "Correct! The Grignard reagent (phenylmagnesium bromide) acts as a nucleophile and attacks ethylene oxide. After acidic workup, this forms 2-phenylethanol.",
       "incorrectFeedback": "Incorrect. Grignard reactions involve a Grignard reagent (R-MgX) acting as a nucleophile. Consider which reagent would serve this role.",
+      "whereItMatters": "The product is a main part of the smell of roses.",
       "chemistryNotes": "<p><strong>Grignard Reactions</strong> use organomagnesium compounds (Grignard reagents) as strong nucleophiles:</p><ul><li>Grignard reagents have the formula R-MgX (where X is a halide, typically Br or Cl)</li><li>They behave as sources of nucleophilic R- groups (carbanions)</li><li>They react with various electrophiles including:</li><ul><li>Aldehydes and ketones to form alcohols</li><li>Epoxides to form alcohols with chain extension</li><li>CO2 to form carboxylic acids</li></ul><li>Must be performed under anhydrous conditions (Grignard reagents are destroyed by water)</li><li>Typically carried out in ether solvents like diethyl ether or THF</li></ul><p>In this case, the phenylmagnesium bromide opens the ethylene oxide ring, creating a new C-C bond and forming 2-phenylethanol after workup.</p>"
     },
     {
       "id": "q6",
+      "level": "core",
       "questionText": "Select the two carbonyl compounds that combine in this base-catalyzed aldol condensation:",
       "product": {
         "name": "4-Phenyl-3-buten-2-one",
@@ -352,10 +363,12 @@
       "reactionType": "Aldol Condensation",
       "correctFeedback": "Correct! This is an aldol condensation where benzaldehyde reacts with acetone under basic conditions (NaOH) to form 4-phenyl-3-buten-2-one, also known as benzalacetone.",
       "incorrectFeedback": "Incorrect. Look for the two starting materials, not the catalyst: a ketone that can form an enolate, and an aldehyde with no α-hydrogen for the enolate to attack.",
+      "whereItMatters": "Glycolysis runs this in reverse: aldolase splits a sugar with a retro-aldol.",
       "chemistryNotes": "<p>The <strong>Aldol Condensation</strong> is a powerful C-C bond-forming reaction:</p><ul><li>It occurs between two carbonyl compounds, at least one of which has an α-hydrogen</li><li>Base deprotonates the α-carbon to form an enolate</li><li>The enolate acts as a nucleophile and attacks the carbonyl carbon of the other molecule</li><li>Dehydration occurs to form an α,β-unsaturated carbonyl compound</li></ul><p>The reaction can be either:</p><ol><li>A crossed aldol (between two different carbonyl compounds)</li><li>A self-aldol (between identical carbonyl compounds)</li></ol><p>In this example, the base (NaOH) deprotonates acetone to form an enolate, which attacks benzaldehyde. After dehydration, 4-phenyl-3-buten-2-one is formed with a new C=C bond.</p>"
     },
     {
       "id": "q7",
+      "level": "core",
       "questionText": "Select the reagents for this Diels-Alder reaction:",
       "product": {
         "name": "Norbornene",
@@ -409,12 +422,14 @@
       ],
       "correctReagents": ["cyclopentadiene", "ethylene"],
       "reactionType": "Diels-Alder",
-      "correctFeedback": "Correct! The Diels-Alder reaction between cyclopentadiene (diene) and ethylene (dienophile) forms norbornene, a bicyclic compound. This is a [4+2] cycloaddition reaction.",
+      "correctFeedback": "Correct! Cyclopentadiene (the diene) and ethylene (the dienophile) form norbornene in one step, a [4+2] cycloaddition.",
       "incorrectFeedback": "Incorrect. The Diels-Alder reaction requires a diene and a dienophile. Try again with the right combination.",
+      "whereItMatters": "Woodward used a Diels-Alder reaction to start his synthesis of cortisone.",
       "chemistryNotes": "<p>The <strong>Diels-Alder reaction</strong> is a [4+2] cycloaddition between a conjugated diene and an alkene (dienophile):</p><ul><li>Forms two new carbon-carbon σ bonds</li><li>Creates a six-membered ring</li><li>Occurs in a single concerted step</li><li>Does not require catalysts (though Lewis acids can accelerate it)</li></ul><p>Key features of this reaction:</p><ol><li>It is stereospecific - the stereochemistry of the dienophile is preserved in the product</li><li>It is governed by orbital symmetry (HOMO-LUMO interactions)</li><li>Electron-donating groups on the diene and electron-withdrawing groups on the dienophile increase the reaction rate</li></ol><p>In this example, cyclopentadiene acts as the diene (4π electrons) and ethylene as the dienophile (2π electrons), forming the bicyclic norbornene structure.</p>"
     },
     {
       "id": "q8",
+      "level": "core",
       "questionText": "Select the two starting materials that combine in this Friedel-Crafts alkylation:",
       "product": {
         "name": "Ethylbenzene",
@@ -470,10 +485,12 @@
       "reactionType": "Friedel-Crafts Alkylation",
       "correctFeedback": "Correct! The Friedel-Crafts alkylation of benzene with chloroethane, catalyzed by aluminum chloride (a Lewis acid), produces ethylbenzene.",
       "incorrectFeedback": "Incorrect. Look for the two starting materials, not the Lewis acid catalyst: an aromatic ring and an alkyl halide.",
+      "whereItMatters": "Ethylbenzene is made on a huge scale, then turned into styrene and polystyrene.",
       "chemistryNotes": "<p>The <strong>Friedel-Crafts Alkylation</strong> is an electrophilic aromatic substitution reaction:</p><ul><li>Introduces an alkyl group onto an aromatic ring</li><li>Requires a Lewis acid catalyst (typically AlCl3)</li><li>Generates a carbocation, or a carbocation-like complex, that is attacked by the aromatic ring</li></ul><p>Key considerations:</p><ol><li>Carbocation rearrangements can occur, leading to unexpected products</li><li>The reaction works best with electron-rich arenes</li><li>Cannot be performed on aromatic rings with strongly deactivating groups</li><li>May lead to polyalkylation due to the activating effect of the first alkyl group</li></ol><p>In this example, AlCl3 coordinates to the chlorine of chloroethane and makes the ethyl group strongly electrophilic (a free primary carbocation is too unstable to form). The benzene ring then attacks it, and loss of H+ gives ethylbenzene.</p>"
     },
     {
       "id": "q9",
+      "level": "advanced",
       "questionText": "Complete this Wittig reaction by selecting the correct reagents:",
       "product": {
         "name": "Styrene",
@@ -492,7 +509,7 @@
         {
           "id": "methyltriphenylphosphonium-ylide",
           "name": "Methyltriphenylphosphonium Ylide",
-          "formula": "C19H15P",
+          "formula": "C19H17P",
           "imagePath": "assets/molecules/methyltriphenylphosphonium-ylide.svg",
           "textRepresentation": "Ph3P=CH2"
         },
@@ -529,10 +546,12 @@
       "reactionType": "Wittig",
       "correctFeedback": "Correct! The Wittig reaction between benzaldehyde and methyltriphenylphosphonium ylide forms styrene (an alkene) and triphenylphosphine oxide as a byproduct.",
       "incorrectFeedback": "Incorrect. The Wittig reaction converts aldehydes or ketones to alkenes using phosphonium ylides. Try again with the right combination of reagents.",
+      "whereItMatters": "Vitamin A is made in industry with a Wittig reaction.",
       "chemistryNotes": "<p>The <strong>Wittig Reaction</strong> is a valuable method for alkene synthesis:</p><ul><li>Converts aldehydes or ketones to alkenes</li><li>Uses phosphonium ylides (R3P=CR'2) as reagents</li><li>Forms a new C=C bond at the position of the original C=O</li><li>Produces triphenylphosphine oxide as a byproduct</li></ul><p>Mechanism steps:</p><ol><li>The ylide (a nucleophile) attacks the carbonyl carbon</li><li>Formation of an oxaphosphetane intermediate (four-membered ring)</li><li>Decomposition to the alkene and triphenylphosphine oxide</li></ol><p>Advantages of the Wittig reaction:</p><ul><li>Predictable regiochemistry - the new double bond forms at the exact position of the original carbonyl</li><li>Can be used with a wide variety of aldehydes and ketones</li><li>Mild conditions compared to some other alkene-forming reactions</li></ul><p>In this example, the methylene ylide (Ph3P=CH2) reacts with benzaldehyde to form styrene and triphenylphosphine oxide.</p>"
     },
     {
       "id": "q10",
+      "level": "core",
       "questionText": "Select the alkene and the reagent for the first step (hydroboration) of this synthesis:",
       "product": {
         "name": "1-Butanol",
@@ -586,12 +605,14 @@
       ],
       "correctReagents": ["borane-thf", "1-butene"],
       "reactionType": "Hydroboration-Oxidation",
-      "correctFeedback": "Correct! The hydroboration-oxidation of 1-butene using borane-THF followed by hydrogen peroxide/sodium hydroxide produces 1-butanol. This reaction shows anti-Markovnikov regioselectivity.",
+      "correctFeedback": "Correct! Borane adds to 1-butene, then H2O2 and NaOH give 1-butanol. The OH ends up on the end carbon (anti-Markovnikov).",
       "incorrectFeedback": "Incorrect. The first step adds B-H across a double bond, so you need an alkene and a source of borane. The oxidation comes afterwards.",
+      "whereItMatters": "H. C. Brown shared the 1979 Nobel Prize for this chemistry.",
       "chemistryNotes": "<p>The <strong>Hydroboration-Oxidation</strong> is a two-step process for converting alkenes to alcohols:</p><ul><li>Step 1: Hydroboration - addition of B-H across the double bond</li><li>Step 2: Oxidation - the alkylborane is oxidized to an alcohol</li></ul><p>Key features:</p><ol><li>Anti-Markovnikov orientation - hydrogen adds to the more substituted carbon</li><li>Syn addition - B and H add to the same face of the double bond</li><li>The overall transformation is the equivalent of anti-Markovnikov addition of water across a double bond</li><li>High regioselectivity and stereoselectivity</li></ol><p>Mechanism:</p><ul><li>Borane adds to the less hindered end of the double bond (steric control)</li><li>The resulting trialkylborane is oxidized with H2O2/NaOH to give the alcohol with retention of configuration</li></ul><p>In this example, 1-butene undergoes hydroboration with BH3·THF to form a trialkylborane. Subsequent oxidation with H2O2/NaOH gives 1-butanol as the major product.</p>"
     },
     {
       "id": "q11",
+      "level": "advanced",
       "questionText": "Select the ester and the base for this Claisen condensation:",
       "product": {
         "name": "Ethyl acetoacetate",
@@ -647,10 +668,12 @@
       "reactionType": "Claisen Condensation",
       "correctFeedback": "Correct! Two molecules of ethyl acetate condense in the presence of sodium ethoxide to give ethyl acetoacetate (after acidic workup) and ethanol.",
       "incorrectFeedback": "Incorrect. The Claisen condensation needs an ester with α-hydrogens and a base that matches the ester's alkoxide group. Hydroxide would hydrolyze the ester instead.",
+      "whereItMatters": "Cells build fatty acids with Claisen-type reactions of thioesters.",
       "chemistryNotes": "<p>The <strong>Claisen Condensation</strong> is a carbon-carbon bond-forming reaction between two esters or an ester and a carbonyl compound:</p><ul><li>Requires at least one full equivalent of a strong base, typically the alkoxide that matches the ester (this avoids hydrolysis and ester exchange)</li><li>At least one ester must have α-hydrogens</li><li>Forms a β-keto ester product</li><li>Results in acyl transfer from one molecule to another</li></ul><p>Mechanism steps:</p><ol><li>Base removes an α-proton from the ester, forming an enolate</li><li>The enolate attacks the carbonyl carbon of a second ester molecule</li><li>Tetrahedral intermediate collapses, ejecting an alkoxide</li><li>Acid workup protonates the product</li></ol><p>Applications:</p><ul><li>Provides access to β-dicarbonyl compounds</li><li>These products are versatile synthetic intermediates due to their acidic α-hydrogens</li><li>Can be followed by decarboxylation to yield ketones</li></ul><p>In this example, two molecules of ethyl acetate undergo condensation with sodium ethoxide as the base, forming ethyl acetoacetate (a β-keto ester) and ethanol as a byproduct.</p>"
     },
     {
       "id": "q12",
+      "level": "advanced",
       "questionText": "Select the two coupling partners for this Heck reaction:",
       "product": {
         "name": "trans-Stilbene",
@@ -706,10 +729,12 @@
       "reactionType": "Heck Reaction",
       "correctFeedback": "Correct! Iodobenzene couples with styrene, with palladium acetate as the catalyst and triethylamine as the base, to give trans-stilbene.",
       "incorrectFeedback": "Incorrect. Look for the two coupling partners, not the catalyst, ligand or base: an aryl halide and an alkene.",
+      "whereItMatters": "Heck coupling has been used to make naproxen, a common painkiller.",
       "chemistryNotes": "<p>The <strong>Heck Reaction</strong> is a palladium-catalyzed cross-coupling reaction:</p><ul><li>Couples aryl or vinyl halides with alkenes</li><li>Forms a new C-C bond</li><li>Requires a palladium catalyst</li><li>Replaces a hydrogen on the alkene with the aryl or vinyl group</li><li>Requires a base to neutralize the HX byproduct</li></ul><p>Catalytic cycle:</p><ol><li>Oxidative addition of the aryl/vinyl halide to Pd(0)</li><li>Alkene coordination and insertion</li><li>β-hydride elimination to form the product</li><li>Reductive elimination of HX and regeneration of the Pd(0) catalyst</li></ol><p>Key features:</p><ul><li>Tolerates many functional groups</li><li>Generally gives trans products</li><li>Often uses phosphine ligands to stabilize Pd intermediates</li><li>Can be performed under relatively mild conditions</li></ul><p>In this example, iodobenzene couples with styrene in the presence of Pd(OAc)2 and triethylamine to yield trans-stilbene. The reaction typically proceeds with high stereoselectivity, favoring the trans isomer.</p>"
     },
     {
       "id": "q13",
+      "level": "advanced",
       "questionText": "Select the Michael donor and the Michael acceptor for this conjugate addition:",
       "product": {
         "name": "Triethyl Propane-1,1,3-tricarboxylate",
@@ -763,12 +788,14 @@
       ],
       "correctReagents": ["diethyl-malonate", "ethyl-acrylate"],
       "reactionType": "Michael Addition",
-      "correctFeedback": "Correct! With a catalytic amount of sodium ethoxide, diethyl malonate (the Michael donor) forms an enolate that adds to the β-carbon of ethyl acrylate (the Michael acceptor), giving triethyl propane-1,1,3-tricarboxylate.",
+      "correctFeedback": "Correct! Sodium ethoxide turns diethyl malonate (the donor) into an enolate, which adds to the β-carbon of ethyl acrylate (the acceptor).",
       "incorrectFeedback": "Incorrect. Look for the donor and the acceptor, not the base: a compound with an acidic CH2 between two carbonyl groups, and an α,β-unsaturated ester.",
+      "whereItMatters": "Glutathione disarms many toxins in the liver through Michael additions.",
       "chemistryNotes": "<p>The <strong>Michael Addition</strong> is a conjugate addition reaction:</p><ul><li>Involves the addition of a nucleophile to the β position of an α,β-unsaturated carbonyl compound</li><li>The nucleophile (Michael donor) is typically an enolate or other stabilized carbanion</li><li>The electrophile (Michael acceptor) is an α,β-unsaturated carbonyl or related system</li><li>Results in 1,4-addition rather than 1,2-addition</li></ul><p>Mechanism:</p><ol><li>Base deprotonates the Michael donor to form an enolate</li><li>The enolate attacks the β-carbon of the Michael acceptor</li><li>Protonation of the resulting enolate generates the final product</li></ol><p>Key features:</p><ul><li>Forms new carbon-carbon bonds</li><li>Creates 1,5-dicarbonyl compounds which are versatile synthetic intermediates</li><li>Can be performed under mild conditions</li><li>Works with a variety of nucleophiles including enolates, amines, thiols, and others</li></ul><p>In this example, sodium ethoxide deprotonates diethyl malonate (pKa about 13) to form a stabilized enolate, which attacks the β-carbon of ethyl acrylate. Protonation of the resulting enolate gives triethyl propane-1,1,3-tricarboxylate. Ethoxide is used because it matches the ethyl esters, so ester exchange changes nothing.</p>"
     },
     {
       "id": "q14",
+      "level": "core",
       "questionText": "Select reagents for this alcohol oxidation reaction:",
       "product": {
         "name": "Cyclohexanone",
@@ -824,10 +851,12 @@
       "reactionType": "Alcohol Oxidation",
       "correctFeedback": "Correct! Pyridinium chlorochromate (PCC) oxidizes cyclohexanol (a secondary alcohol) to cyclohexanone (a ketone). PCC is a mild and selective oxidizing agent.",
       "incorrectFeedback": "Incorrect. Oxidation of secondary alcohols to ketones requires an appropriate oxidizing agent. Try again with the correct combination.",
-      "chemistryNotes": "<p>The <strong>Oxidation of Secondary Alcohols</strong> converts them to ketones:</p><ul><li>Various oxidizing agents can be used with different selectivity and reactivity profiles</li><li>PCC (Pyridinium Chlorochromate) is a mild oxidant that selectively oxidizes alcohols</li><li>Primary alcohols → aldehydes</li><li>Secondary alcohols → ketones</li><li>PCC typically doesn't oxidize aldehydes further to carboxylic acids</li></ul><p>Key features of PCC oxidation:</p><ol><li>Mild reaction conditions (typically in dichloromethane at room temperature)</li><li>Good selectivity for alcohol oxidation</li><li>Minimal overoxidation or side reactions</li><li>Particularly useful for molecules with sensitive functional groups</li></ol><p>Mechanism:</p><ul><li>The alcohol reacts with the Cr(VI) species</li><li>Chromate ester intermediate forms</li><li>Hydride transfer from the α-carbon to chromium</li><li>Reduction of Cr(VI) to Cr(IV)</li><li>Formation of the carbonyl compound</li></ul><p>In this example, cyclohexanol is oxidized to cyclohexanone using PCC, with the oxidation state of chromium being reduced in the process.</p>"
+      "whereItMatters": "The body oxidizes secondary alcohols too: testosterone becomes androstenedione.",
+      "chemistryNotes": "<p>The <strong>Oxidation of Secondary Alcohols</strong> converts them to ketones:</p><ul><li>Various oxidizing agents can be used with different selectivity and reactivity profiles</li><li>PCC (Pyridinium Chlorochromate) is a mild oxidant that selectively oxidizes alcohols</li><li>Primary alcohols → aldehydes</li><li>Secondary alcohols → ketones</li><li>PCC typically doesn't oxidize aldehydes further to carboxylic acids</li></ul><p>Key features of PCC oxidation:</p><ol><li>Mild reaction conditions (typically in dichloromethane at room temperature)</li><li>Good selectivity for alcohol oxidation</li><li>Minimal overoxidation or side reactions</li><li>Particularly useful for molecules with sensitive functional groups</li></ol><p>Mechanism:</p><ul><li>The alcohol reacts with the Cr(VI) species</li><li>Chromate ester intermediate forms</li><li>A base removes the α-hydrogen, its electrons form the C=O, and the Cr-O bond breaks</li><li>Reduction of Cr(VI) to Cr(IV)</li><li>Formation of the carbonyl compound</li></ul><p>In this example, cyclohexanol is oxidized to cyclohexanone using PCC, with the oxidation state of chromium being reduced in the process.</p>"
     },
     {
       "id": "q15",
+      "level": "core",
       "questionText": "Select reagents for this ketone reduction reaction:",
       "product": {
         "name": "4-tert-Butylcyclohexanol",
@@ -883,14 +912,16 @@
       "reactionType": "Ketone Reduction",
       "correctFeedback": "Correct! Sodium borohydride (NaBH4) reduces 4-tert-butylcyclohexanone to 4-tert-butylcyclohexanol. This reaction primarily gives the more stable equatorial alcohol.",
       "incorrectFeedback": "Incorrect. Reduction of ketones to alcohols requires a suitable reducing agent. Try again with the correct combination.",
+      "whereItMatters": "NADH does this job in cells: it hands over hydride, like a gentle borohydride.",
       "chemistryNotes": "<p>The <strong>Reduction of Ketones</strong> converts them to secondary alcohols:</p><ul><li>Sodium borohydride (NaBH4) is a common, mild reducing agent</li><li>It selectively reduces aldehydes and ketones to alcohols</li><li>Does not usually reduce esters, carboxylic acids, or amides</li><li>Works under mild conditions (typically in methanol or ethanol at room temperature)</li></ul><p>Stereochemical considerations:</p><ol><li>Small hydride reagents usually attack unhindered cyclohexanones along the axial direction, which leaves the OH group equatorial</li><li>For 4-tert-butylcyclohexanone, the tert-butyl group is too far away to block either face; it stays equatorial and locks the ring in one chair</li><li>The main product is therefore the trans isomer, with both groups equatorial</li><li>The product distribution is influenced by steric and stereoelectronic effects</li></ol><p>Mechanism:</p><ul><li>Hydride transfer from borohydride to the carbonyl carbon</li><li>Formation of an alkoxide intermediate</li><li>Protonation during workup to give the alcohol product</li></ul><p>In this reaction, sodium borohydride reduces 4-tert-butylcyclohexanone to give 4-tert-butylcyclohexanol, predominantly as the equatorial alcohol isomer because small hydrides prefer axial attack.</p>"
     },
     {
       "id": "q16",
+      "level": "starter",
       "questionText": "Select reagents for this acid-base neutralization reaction:",
       "product": {
         "name": "Sodium Acetate",
-        "formula": "C2H3NaO2",
+        "formula": "CH3COONa",
         "imagePath": "assets/molecules/sodium-acetate.svg",
         "textRepresentation": "CH3-COO-Na+"
       },
@@ -942,10 +973,12 @@
       "reactionType": "Acid-Base Neutralization",
       "correctFeedback": "Correct! This is a simple acid-base neutralization reaction where acetic acid (a weak acid) reacts with sodium hydroxide (a strong base) to form sodium acetate and water.",
       "incorrectFeedback": "Incorrect. Look at the product: you need the acid that gives acetate, and a base that brings in sodium.",
+      "whereItMatters": "Whether a drug is charged depends on this kind of proton transfer, and that affects how it is absorbed.",
       "chemistryNotes": "<p>The <strong>Acid-Base Neutralization</strong> is one of the most fundamental reactions in chemistry:</p><ul><li>An acid donates a proton (H+) to a base</li><li>This forms a salt and, typically, water</li><li>The general reaction is: HA + BOH → BA + H2O</li></ul><p>In this specific case:</p><ol><li>Acetic acid (CH3COOH) is a weak acid with a pKa of about 4.76</li><li>Sodium hydroxide (NaOH) is a strong base that fully dissociates in water</li><li>When mixed, the hydroxide ion (OH-) accepts a proton from acetic acid</li><li>This forms sodium acetate (CH3COONa) and water (H2O)</li></ol><p>This reaction is commonly used in acid-base titrations and is an essential concept in understanding buffer solutions.</p>"
     },
     {
       "id": "q17",
+      "level": "starter",
       "questionText": "Select reagents for this simple SN2 reaction:",
       "product": {
         "name": "1-Butanol",
@@ -1001,10 +1034,12 @@
       "reactionType": "SN2 Substitution",
       "correctFeedback": "Correct! This SN2 reaction shows the nucleophilic substitution of the bromine in 1-bromobutane with a hydroxyl group from sodium hydroxide, forming 1-butanol.",
       "incorrectFeedback": "Incorrect. An SN2 reaction needs a good nucleophile and a substrate with a good leaving group. Try again!",
+      "whereItMatters": "Cells attach methyl groups to DNA with an SN2 reaction, using SAM.",
       "chemistryNotes": "<p>The <strong>SN2 (Substitution Nucleophilic Bimolecular)</strong> reaction is a fundamental type of nucleophilic substitution:</p><ul><li>A nucleophile attacks a carbon bearing a leaving group</li><li>The reaction occurs in a single step (concerted mechanism)</li><li>Inversion of stereochemistry occurs at the reaction center (if chiral)</li></ul><p>Key features of SN2 reactions:</p><ol><li>Rate depends on both nucleophile and substrate concentrations (bimolecular)</li><li>Works best with primary and methyl substrates (less steric hindrance)</li><li>Polar aprotic solvents typically accelerate the reaction</li><li>Good leaving groups (like bromide) facilitate the reaction</li></ol><p>In this example, hydroxide (OH-) acts as the nucleophile, attacking the carbon attached to bromine in 1-bromobutane. The bromine leaves as bromide (Br-), forming 1-butanol as the product.</p>"
     },
     {
       "id": "q18",
+      "level": "starter",
       "questionText": "Select reagents for this alcohol dehydration reaction:",
       "product": {
         "name": "Ethene",
@@ -1058,12 +1093,14 @@
       ],
       "correctReagents": ["ethanol", "sulfuric-acid"],
       "reactionType": "Dehydration",
-      "correctFeedback": "Correct! Concentrated sulfuric acid dehydrates ethanol to form ethene (ethylene) by removing a water molecule. This is a basic elimination reaction.",
+      "correctFeedback": "Correct! Concentrated sulfuric acid dehydrates ethanol to form ethene (ethylene) by removing a water molecule. This is a simple, acid-catalyzed elimination.",
       "incorrectFeedback": "Incorrect. Alcohol dehydration requires an alcohol and a strong acid catalyst. Try again with the correct combination.",
+      "whereItMatters": "Glycolysis includes a dehydration too, run by the enzyme enolase.",
       "chemistryNotes": "<p>The <strong>Dehydration of Alcohols</strong> is an elimination reaction that forms alkenes:</p><ul><li>Involves the removal of a water molecule (H2O) from an alcohol</li><li>Typically requires a strong acid catalyst and heat</li><li>Follows an E1 mechanism with secondary and tertiary alcohols</li><li>May follow an E2 pathway with primary alcohols</li></ul><p>General conditions:</p><ol><li>Strong acid (H2SO4 or H3PO4) protonates the OH group</li><li>This converts the poor OH leaving group into a good H2O leaving group</li><li>Heat provides the energy needed for the elimination</li><li>Follows Zaitsev's rule (the more substituted alkene predominates)</li></ol><p>In this example, ethanol (a primary alcohol) is dehydrated to ethene using concentrated sulfuric acid at elevated temperatures. This is one of the simplest dehydration reactions and represents a fundamental method for alkene synthesis.</p>"
     },
     {
       "id": "q19",
+      "level": "core",
       "questionText": "Select reagents for this primary alcohol oxidation, run in acid while the product is distilled off:",
       "product": {
         "name": "Acetaldehyde",
@@ -1119,10 +1156,12 @@
       "reactionType": "Oxidation",
       "correctFeedback": "Correct! Potassium dichromate (K2Cr2O7) in acidic conditions oxidizes ethanol (a primary alcohol) to acetaldehyde. This is a controlled oxidation that stops at the aldehyde stage.",
       "incorrectFeedback": "Incorrect. To oxidize a primary alcohol to an aldehyde, you need an appropriate oxidizing agent and controlled conditions. Try again!",
+      "whereItMatters": "Your liver makes the same acetaldehyde from alcohol. It causes flushing and nausea.",
       "chemistryNotes": "<p>The <strong>Oxidation of Primary Alcohols</strong> can produce either aldehydes or carboxylic acids, depending on the reagents and conditions:</p><ul><li>Primary alcohols can be oxidized to aldehydes under controlled conditions</li><li>Further oxidation can convert aldehydes to carboxylic acids</li><li>The choice of oxidizing agent and reaction conditions determines the final product</li></ul><p>For aldehyde formation:</p><ol><li>K2Cr2O7 in acidic conditions (H2SO4) can oxidize primary alcohols to aldehydes</li><li>The reaction must be controlled (typically by distilling off the aldehyde as it forms)</li><li>The orange Cr(VI) is reduced to green Cr(III) during the reaction</li><li>Other reagents like PCC provide more selective oxidation to aldehydes</li></ol><p>In this example, ethanol is oxidized to acetaldehyde using potassium dichromate in acidic conditions. Keeping the reaction conditions controlled prevents further oxidation to acetic acid.</p>"
     },
     {
       "id": "q20",
+      "level": "starter",
       "questionText": "Select reagents for this amide formation reaction:",
       "product": {
         "name": "Acetamide",
@@ -1178,7 +1217,2448 @@
       "reactionType": "Amide Formation",
       "correctFeedback": "Correct! Ammonia attacks acetyl chloride, and chloride leaves, to give acetamide. A second equivalent of ammonia neutralizes the HCl formed.",
       "incorrectFeedback": "Incorrect. Look for a reactive acid derivative with a good leaving group, and a nitrogen nucleophile that adds no extra carbon.",
+      "whereItMatters": "Peptide bonds are amides. So is the local anesthetic lidocaine.",
       "chemistryNotes": "<p>The <strong>Formation of Amides</strong> is a key reaction in organic and biological chemistry. Acid chlorides react with ammonia and amines quickly, without heating.</p><p>Mechanism (nucleophilic acyl substitution):</p><ol><li>The nitrogen lone pair attacks the carbonyl carbon</li><li>The C=O reforms and chloride leaves</li><li>A second ammonia molecule removes a proton from nitrogen</li></ol><p>Good to know:</p><ul><li>Two equivalents of ammonia are needed: one becomes the amide, the other neutralizes the HCl as NH4Cl</li><li>Acid anhydrides react in the same way, a little more slowly</li><li>Carboxylic acids first form a salt with ammonia, so they need strong heating or a coupling reagent such as DCC</li><li>Methylamine would give N-methylacetamide instead</li></ul><p>Amide bonds hold proteins together (peptide bonds) and appear in many medicines.</p>"
+    },
+    {
+      "id": "q21",
+      "level": "starter",
+      "questionText": "Select the reagents for this addition to an alkene:",
+      "product": {
+        "name": "2-Bromopropane",
+        "formula": "C3H7Br",
+        "imagePath": "assets/molecules/2-bromopropane.svg",
+        "textRepresentation": "C3H7Br"
+      },
+      "reagents": [
+        {
+          "id": "propene",
+          "name": "Propene",
+          "formula": "C3H6",
+          "imagePath": "assets/molecules/propene.svg",
+          "textRepresentation": "C3H6"
+        },
+        {
+          "id": "hydrogen-bromide",
+          "name": "Hydrogen Bromide",
+          "formula": "HBr",
+          "imagePath": "assets/molecules/hydrogen-bromide.svg",
+          "textRepresentation": "HBr"
+        },
+        {
+          "id": "sodium-bromide",
+          "name": "Sodium Bromide",
+          "formula": "NaBr",
+          "imagePath": "assets/molecules/sodium-bromide.svg",
+          "textRepresentation": "NaBr"
+        },
+        {
+          "id": "bromine",
+          "name": "Bromine",
+          "formula": "Br2",
+          "imagePath": "assets/molecules/bromine.svg",
+          "textRepresentation": "Br2"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "formula": "H2O",
+          "imagePath": "assets/molecules/water.svg",
+          "textRepresentation": "H2O"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        }
+      ],
+      "correctReagents": ["propene", "hydrogen-bromide"],
+      "reactionType": "Electrophilic Addition",
+      "correctFeedback": "Correct! H+ adds to the end carbon of propene, giving the more stable secondary cation. Bromide then attacks it.",
+      "incorrectFeedback": "Incorrect. The product has gained one H and one Br. Which reagent brings both, and which molecule has a C=C to add to?",
+      "whereItMatters": "Cells use the same rule: terpenes and steroids are built through the most stable cations.",
+      "chemistryNotes": "<p><strong>Electrophilic addition</strong> turns a C=C into two single bonds. The alkene is the nucleophile.</p><ul><li>The pi electrons pick up H+</li><li>The cation forms on the more substituted carbon</li><li>Bromide attacks the cation from either side</li></ul><p><strong>Watch out:</strong> with peroxides HBr adds the other way round, through radicals.</p>"
+    },
+    {
+      "id": "q22",
+      "level": "starter",
+      "questionText": "Select the reagents for this halogen addition:",
+      "product": {
+        "name": "trans-1,2-Dibromo-cyclohexane",
+        "formula": "C6H10Br2",
+        "imagePath": "assets/molecules/trans-1-2-dibromocyclohexane.svg",
+        "textRepresentation": "C6H10Br2"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexene",
+          "name": "Cyclohexene",
+          "formula": "C6H10",
+          "imagePath": "assets/molecules/cyclohexene.svg",
+          "textRepresentation": "C6H10"
+        },
+        {
+          "id": "bromine",
+          "name": "Bromine",
+          "formula": "Br2",
+          "imagePath": "assets/molecules/bromine.svg",
+          "textRepresentation": "Br2"
+        },
+        {
+          "id": "cyclohexane",
+          "name": "Cyclohexane",
+          "formula": "C6H12",
+          "imagePath": "assets/molecules/cyclohexane.svg",
+          "textRepresentation": "C6H12"
+        },
+        {
+          "id": "hydrogen-bromide",
+          "name": "Hydrogen Bromide",
+          "formula": "HBr",
+          "imagePath": "assets/molecules/hydrogen-bromide.svg",
+          "textRepresentation": "HBr"
+        },
+        {
+          "id": "sodium-bromide",
+          "name": "Sodium Bromide",
+          "formula": "NaBr",
+          "imagePath": "assets/molecules/sodium-bromide.svg",
+          "textRepresentation": "NaBr"
+        },
+        {
+          "id": "benzene",
+          "name": "Benzene",
+          "formula": "C6H6",
+          "imagePath": "assets/molecules/benzene.svg",
+          "textRepresentation": "C6H6"
+        }
+      ],
+      "correctReagents": ["cyclohexene", "bromine"],
+      "reactionType": "Halogen Addition",
+      "correctFeedback": "Correct! Bromine adds across the C=C through a bromonium ion, so the two bromines end up on opposite faces.",
+      "incorrectFeedback": "Incorrect. Two bromines were added to neighbouring carbons. You need a C=C and a source of electrophilic bromine.",
+      "whereItMatters": "Bromine water losing its colour is the classic test for a C=C bond.",
+      "chemistryNotes": "<p><strong>Halogen addition</strong> puts two halogens on neighbouring carbons.</p><ul><li>The alkene attacks Br2 and pushes out bromide</li><li>A three-membered bromonium ion forms</li><li>Bromide opens it from the back, giving the trans product</li></ul><p><strong>Watch out:</strong> benzene does not react this way. It would lose its aromatic stability.</p>"
+    },
+    {
+      "id": "q23",
+      "level": "starter",
+      "questionText": "Select the reagents for this reduction, run over a palladium catalyst:",
+      "product": {
+        "name": "Cyclohexane",
+        "formula": "C6H12",
+        "imagePath": "assets/molecules/cyclohexane.svg",
+        "textRepresentation": "C6H12"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexene",
+          "name": "Cyclohexene",
+          "formula": "C6H10",
+          "imagePath": "assets/molecules/cyclohexene.svg",
+          "textRepresentation": "C6H10"
+        },
+        {
+          "id": "hydrogen",
+          "name": "Hydrogen",
+          "formula": "H2",
+          "imagePath": "assets/molecules/hydrogen.svg",
+          "textRepresentation": "H2"
+        },
+        {
+          "id": "sodium-borohydride",
+          "name": "Sodium Borohydride",
+          "formula": "NaBH4",
+          "imagePath": "assets/molecules/sodium-borohydride.svg",
+          "textRepresentation": "NaBH4"
+        },
+        {
+          "id": "bromine",
+          "name": "Bromine",
+          "formula": "Br2",
+          "imagePath": "assets/molecules/bromine.svg",
+          "textRepresentation": "Br2"
+        },
+        {
+          "id": "cyclohexanol",
+          "name": "Cyclohexanol",
+          "formula": "C6H12O",
+          "imagePath": "assets/molecules/cyclohexanol.svg",
+          "textRepresentation": "Cyclohexanol"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "formula": "H2O",
+          "imagePath": "assets/molecules/water.svg",
+          "textRepresentation": "H2O"
+        }
+      ],
+      "correctReagents": ["cyclohexene", "hydrogen"],
+      "reactionType": "Catalytic Hydrogenation",
+      "correctFeedback": "Correct! Hydrogen splits on the palladium surface and both H atoms add to the same face of cyclohexene.",
+      "incorrectFeedback": "Incorrect. The C=C has gained two hydrogens. Hydride reagents do not reduce a plain C=C.",
+      "whereItMatters": "Hardening vegetable oils works this way. Doing it only partly creates trans fats.",
+      "chemistryNotes": "<p><strong>Catalytic hydrogenation</strong> adds H2 across a C=C on a metal surface.</p><ul><li>H2 and the alkene both bind to the metal</li><li>The H atoms are delivered one after the other to the same face (syn)</li><li>The metal is only a catalyst: Pd, Pt or Ni</li></ul><p><strong>Watch out:</strong> a simple curly-arrow mechanism does not describe this one well.</p>"
+    },
+    {
+      "id": "q24",
+      "level": "starter",
+      "questionText": "Select the reagents that make this chain one carbon longer:",
+      "product": {
+        "name": "Pentanenitrile",
+        "formula": "C5H9N",
+        "imagePath": "assets/molecules/pentanenitrile.svg",
+        "textRepresentation": "C5H9N"
+      },
+      "reagents": [
+        {
+          "id": "1-bromobutane",
+          "name": "1-Bromobutane",
+          "formula": "C4H9Br",
+          "imagePath": "assets/molecules/1-bromobutane.svg",
+          "textRepresentation": "CH3-CH2-CH2-CH2-Br"
+        },
+        {
+          "id": "sodium-cyanide",
+          "name": "Sodium Cyanide",
+          "formula": "NaCN",
+          "imagePath": "assets/molecules/sodium-cyanide.svg",
+          "textRepresentation": "Na+-CN"
+        },
+        {
+          "id": "1-bromopropane",
+          "name": "1-Bromopropane",
+          "formula": "C3H7Br",
+          "imagePath": "assets/molecules/1-bromopropane.svg",
+          "textRepresentation": "C3H7Br"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "1-butanol",
+          "name": "1-Butanol",
+          "formula": "C4H10O",
+          "imagePath": "assets/molecules/1-butanol.svg",
+          "textRepresentation": "CH3-CH2-CH2-CH2-OH"
+        }
+      ],
+      "correctReagents": ["1-bromobutane", "sodium-cyanide"],
+      "reactionType": "SN2 Substitution",
+      "correctFeedback": "Correct! Cyanide attacks through carbon and pushes out bromide, adding one carbon to the chain.",
+      "incorrectFeedback": "Incorrect. Count the carbons: the product has five. One comes from the nucleophile.",
+      "whereItMatters": "Nitriles turn into acids or amines, so this is a handy way to grow a carbon chain.",
+      "chemistryNotes": "<p><strong>Cyanide</strong> is a good nucleophile that makes a new C-C bond.</p><ul><li>One-step SN2 with back-side attack</li><li>Works best on methyl and primary halides</li><li>The nitrile can become a carboxylic acid (hydrolysis) or an amine (reduction)</li></ul><p><strong>Watch out:</strong> never acidify a cyanide solution. It releases toxic HCN gas.</p>"
+    },
+    {
+      "id": "q25",
+      "level": "starter",
+      "questionText": "Select the reagents for this ester hydrolysis (saponification):",
+      "product": {
+        "name": "Sodium Acetate",
+        "formula": "CH3COONa",
+        "imagePath": "assets/molecules/sodium-acetate.svg",
+        "textRepresentation": "CH3-COO-Na+"
+      },
+      "reagents": [
+        {
+          "id": "ethyl-acetate",
+          "name": "Ethyl Acetate",
+          "formula": "C4H8O2",
+          "imagePath": "assets/molecules/ethyl-acetate.svg",
+          "textRepresentation": "CH3-COO-CH2CH3"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "potassium-hydroxide",
+          "name": "Potassium Hydroxide",
+          "formula": "KOH",
+          "imagePath": "assets/molecules/potassium-hydroxide.svg",
+          "textRepresentation": "K+-OH"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        },
+        {
+          "id": "sodium-chloride",
+          "name": "Sodium Chloride",
+          "formula": "NaCl",
+          "imagePath": "assets/molecules/sodium-chloride.svg",
+          "textRepresentation": "NaCl"
+        }
+      ],
+      "correctReagents": ["ethyl-acetate", "sodium-hydroxide"],
+      "reactionType": "Ester Hydrolysis",
+      "correctFeedback": "Correct! Hydroxide attacks the ester, ethoxide leaves, and a final proton transfer makes sodium acetate and ethanol.",
+      "incorrectFeedback": "Incorrect. The product is a sodium salt of an acid. Which base brings sodium, and which molecule hides the acetate?",
+      "whereItMatters": "This is how soap is made from fat. Lipases split fats in your gut in a similar way.",
+      "chemistryNotes": "<p><strong>Saponification</strong> splits an ester with base.</p><ul><li>Hydroxide adds to the C=O</li><li>The C=O reforms and ethoxide leaves</li><li>Ethoxide takes the acid proton, which makes the reaction irreversible</li></ul><p><strong>Watch out:</strong> it uses up a full equivalent of base. Hydroxide is not a catalyst here.</p>"
+    },
+    {
+      "id": "q26",
+      "level": "starter",
+      "questionText": "Select the acid and the base that give this salt:",
+      "product": {
+        "name": "Sodium Phenoxide",
+        "formula": "C6H5NaO",
+        "imagePath": "assets/molecules/sodium-phenoxide.svg",
+        "textRepresentation": "C6H5NaO"
+      },
+      "reagents": [
+        {
+          "id": "phenol",
+          "name": "Phenol",
+          "formula": "C6H6O",
+          "imagePath": "assets/molecules/phenol.svg",
+          "textRepresentation": "C6H6O"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "cyclohexanol",
+          "name": "Cyclohexanol",
+          "formula": "C6H12O",
+          "imagePath": "assets/molecules/cyclohexanol.svg",
+          "textRepresentation": "Cyclohexanol"
+        },
+        {
+          "id": "sodium-bicarbonate",
+          "name": "Sodium Bicarbonate",
+          "formula": "NaHCO3",
+          "imagePath": "assets/molecules/sodium-bicarbonate.svg",
+          "textRepresentation": "NaHCO3"
+        },
+        {
+          "id": "sodium-chloride",
+          "name": "Sodium Chloride",
+          "formula": "NaCl",
+          "imagePath": "assets/molecules/sodium-chloride.svg",
+          "textRepresentation": "NaCl"
+        },
+        {
+          "id": "benzene",
+          "name": "Benzene",
+          "formula": "C6H6",
+          "imagePath": "assets/molecules/benzene.svg",
+          "textRepresentation": "C6H6"
+        }
+      ],
+      "correctReagents": ["phenol", "sodium-hydroxide"],
+      "reactionType": "Acid-Base Reaction",
+      "correctFeedback": "Correct! Phenol (pKa 10) is acidic enough for hydroxide, because the ring spreads out the negative charge.",
+      "incorrectFeedback": "Incorrect. Look for an OH on an aromatic ring, and a base strong enough to remove its proton.",
+      "whereItMatters": "Propofol and paracetamol are phenols: weak acids that are mostly uncharged in blood.",
+      "chemistryNotes": "<p><strong>Phenols</strong> are far more acidic than ordinary alcohols.</p><ul><li>Phenol: pKa about 10. Cyclohexanol: pKa about 16</li><li>The phenoxide charge is shared with the ortho and para carbons</li><li>NaOH is strong enough. NaHCO3 is too weak</li></ul><p><strong>Watch out:</strong> that last point is a classic lab test: carboxylic acids fizz with NaHCO3, phenol does not.</p>"
+    },
+    {
+      "id": "q27",
+      "level": "starter",
+      "questionText": "Select the reagents that turn this amine into a water-soluble salt:",
+      "product": {
+        "name": "Methylammonium Chloride",
+        "formula": "CH6ClN",
+        "imagePath": "assets/molecules/methylammonium-chloride.svg",
+        "textRepresentation": "CH6ClN"
+      },
+      "reagents": [
+        {
+          "id": "methylamine",
+          "name": "Methylamine",
+          "formula": "CH3NH2",
+          "imagePath": "assets/molecules/methylamine.svg",
+          "textRepresentation": "CH3-NH2"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "sodium-chloride",
+          "name": "Sodium Chloride",
+          "formula": "NaCl",
+          "imagePath": "assets/molecules/sodium-chloride.svg",
+          "textRepresentation": "NaCl"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        }
+      ],
+      "correctReagents": ["methylamine", "hydrochloric-acid"],
+      "reactionType": "Acid-Base Reaction",
+      "correctFeedback": "Correct! The nitrogen lone pair takes H+ from HCl to give methylammonium chloride.",
+      "incorrectFeedback": "Incorrect. The nitrogen is positively charged and has one extra H. Which reagent gives a proton and chloride?",
+      "whereItMatters": "Many drugs are sold as hydrochloride salts because the salt dissolves better.",
+      "chemistryNotes": "<p><strong>Amines are bases</strong> because nitrogen shares its lone pair with H+.</p><ul><li>The conjugate acid of methylamine has a pKa of about 10.6</li><li>The salt is ionic, so it dissolves in water</li><li>Adding NaOH brings the free amine back</li></ul><p><strong>Watch out:</strong> in amides the lone pair is tied up with the C=O, so amides are not basic.</p>"
+    },
+    {
+      "id": "q28",
+      "level": "starter",
+      "questionText": "Select the reagents for making this well-known painkiller:",
+      "product": {
+        "name": "Aspirin",
+        "formula": "C9H8O4",
+        "imagePath": "assets/molecules/aspirin.svg",
+        "textRepresentation": "C9H8O4"
+      },
+      "reagents": [
+        {
+          "id": "salicylic-acid",
+          "name": "Salicylic Acid",
+          "formula": "C7H6O3",
+          "imagePath": "assets/molecules/salicylic-acid.svg",
+          "textRepresentation": "C7H6O3"
+        },
+        {
+          "id": "acetic-anhydride",
+          "name": "Acetic Anhydride",
+          "formula": "C4H6O3",
+          "imagePath": "assets/molecules/acetic-anhydride.svg",
+          "textRepresentation": "C4H6O3"
+        },
+        {
+          "id": "benzoic-acid",
+          "name": "Benzoic Acid",
+          "formula": "C7H6O2",
+          "imagePath": "assets/molecules/benzoic-acid.svg",
+          "textRepresentation": "C7H6O2"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        }
+      ],
+      "correctReagents": ["salicylic-acid", "acetic-anhydride"],
+      "reactionType": "Acetylation",
+      "correctFeedback": "Correct! The phenol OH of salicylic acid attacks acetic anhydride, and acetate leaves.",
+      "incorrectFeedback": "Incorrect. The product has an acetyl group on the phenol oxygen. Which molecule has that phenol, and which one brings the acetyl?",
+      "whereItMatters": "In the body, aspirin passes its acetyl group on to the COX enzyme and blocks it.",
+      "chemistryNotes": "<p><strong>Aspirin</strong> is made by acetylating the phenol OH of salicylic acid.</p><ul><li>Acetic anhydride is the activated acetyl source</li><li>A little acid catalyst speeds it up</li><li>Acetic acid is the by-product</li></ul><p><strong>Watch out:</strong> the ring has two oxygen groups. It is the phenol OH that reacts here, not the acid OH.</p>"
+    },
+    {
+      "id": "q29",
+      "level": "starter",
+      "questionText": "Select the reagents for this substitution, started by light:",
+      "product": {
+        "name": "Chloromethane",
+        "formula": "CH3Cl",
+        "imagePath": "assets/molecules/chloromethane.svg",
+        "textRepresentation": "CH3Cl"
+      },
+      "reagents": [
+        {
+          "id": "methane",
+          "name": "Methane",
+          "formula": "CH4",
+          "imagePath": "assets/molecules/methane.svg",
+          "textRepresentation": "CH4"
+        },
+        {
+          "id": "chlorine",
+          "name": "Chlorine",
+          "formula": "Cl2",
+          "imagePath": "assets/molecules/chlorine.svg",
+          "textRepresentation": "Cl2"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        },
+        {
+          "id": "sodium-chloride",
+          "name": "Sodium Chloride",
+          "formula": "NaCl",
+          "imagePath": "assets/molecules/sodium-chloride.svg",
+          "textRepresentation": "NaCl"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "formula": "H2O",
+          "imagePath": "assets/molecules/water.svg",
+          "textRepresentation": "H2O"
+        },
+        {
+          "id": "ethylene",
+          "name": "Ethylene",
+          "formula": "C2H4",
+          "imagePath": "assets/molecules/ethylene.svg",
+          "textRepresentation": "CH2=CH2"
+        }
+      ],
+      "correctReagents": ["methane", "chlorine"],
+      "reactionType": "Radical Substitution",
+      "correctFeedback": "Correct! Light splits Cl2 into radicals, and a chain reaction swaps one H of methane for Cl.",
+      "incorrectFeedback": "Incorrect. Alkanes only react with something very reactive. What does light split into radicals?",
+      "whereItMatters": "Radical chains like this one also damage cell membranes. Vitamin E stops them.",
+      "chemistryNotes": "<p><strong>Radical halogenation</strong> is a chain reaction.</p><ul><li>Initiation: light splits Cl2 into two Cl radicals</li><li>Propagation: Cl takes H, then CH3 takes Cl from another Cl2</li><li>Termination: two radicals meet</li></ul><p><strong>Watch out:</strong> it is hard to stop at one Cl. A large excess of methane helps. Half-headed arrows show single electrons.</p>"
+    },
+    {
+      "id": "q30",
+      "level": "starter",
+      "questionText": "Select the reagents that form a new C-C bond to this alkyne:",
+      "product": {
+        "name": "1-Butyne",
+        "formula": "C4H6",
+        "imagePath": "assets/molecules/1-butyne.svg",
+        "textRepresentation": "C4H6"
+      },
+      "reagents": [
+        {
+          "id": "sodium-acetylide",
+          "name": "Sodium Acetylide",
+          "formula": "C19H17P",
+          "imagePath": "assets/molecules/sodium-acetylide.svg",
+          "textRepresentation": "NaC2H"
+        },
+        {
+          "id": "bromoethane",
+          "name": "Bromoethane",
+          "formula": "C2H5Br",
+          "imagePath": "assets/molecules/bromoethane.svg",
+          "textRepresentation": "Br-CH2CH3"
+        },
+        {
+          "id": "bromobenzene",
+          "name": "Bromobenzene",
+          "formula": "C6H5Br",
+          "imagePath": "assets/molecules/bromobenzene.svg",
+          "textRepresentation": "C6H5Br"
+        },
+        {
+          "id": "sodium-ethoxide",
+          "name": "Sodium Ethoxide",
+          "formula": "C2H5ONa",
+          "imagePath": "assets/molecules/sodium-ethoxide.svg",
+          "textRepresentation": "CH3CH2O-Na+"
+        },
+        {
+          "id": "ethylene",
+          "name": "Ethylene",
+          "formula": "C2H4",
+          "imagePath": "assets/molecules/ethylene.svg",
+          "textRepresentation": "CH2=CH2"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "formula": "H2O",
+          "imagePath": "assets/molecules/water.svg",
+          "textRepresentation": "H2O"
+        }
+      ],
+      "correctReagents": ["sodium-acetylide", "bromoethane"],
+      "reactionType": "SN2 Substitution",
+      "correctFeedback": "Correct! The acetylide carbon attacks bromoethane from the back and bromide leaves.",
+      "incorrectFeedback": "Incorrect. You need a carbon nucleophile that already has the triple bond, and a primary halide.",
+      "whereItMatters": "Drugs such as ethinylestradiol, in many birth control pills, contain an alkyne.",
+      "chemistryNotes": "<p><strong>Acetylide ions</strong> are strong carbon nucleophiles.</p><ul><li>Terminal alkynes have a pKa of about 25, so NaNH2 can remove the proton</li><li>SN2 works with methyl and primary halides</li><li>It makes a longer chain in one step</li></ul><p><strong>Watch out:</strong> halides on an aromatic ring, such as bromobenzene, do not do SN2.</p>"
+    },
+    {
+      "id": "q31",
+      "level": "starter",
+      "questionText": "Select the reagents for this substitution of an alcohol:",
+      "product": {
+        "name": "tert-Butyl Chloride",
+        "formula": "C4H9Cl",
+        "imagePath": "assets/molecules/tert-butyl-chloride.svg",
+        "textRepresentation": "(CH3)3C-Cl"
+      },
+      "reagents": [
+        {
+          "id": "tert-butanol",
+          "name": "tert-Butanol",
+          "formula": "C4H10O",
+          "imagePath": "assets/molecules/tert-butanol.svg",
+          "textRepresentation": "C4H10O"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        },
+        {
+          "id": "sodium-chloride",
+          "name": "Sodium Chloride",
+          "formula": "NaCl",
+          "imagePath": "assets/molecules/sodium-chloride.svg",
+          "textRepresentation": "NaCl"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "1-butanol",
+          "name": "1-Butanol",
+          "formula": "C4H10O",
+          "imagePath": "assets/molecules/1-butanol.svg",
+          "textRepresentation": "CH3-CH2-CH2-CH2-OH"
+        }
+      ],
+      "correctReagents": ["tert-butanol", "hydrochloric-acid"],
+      "reactionType": "SN1 Substitution",
+      "correctFeedback": "Correct! Acid turns OH into water, a good leaving group. The tertiary cation then picks up chloride.",
+      "incorrectFeedback": "Incorrect. OH is a poor leaving group. What can turn it into water and also bring chloride?",
+      "whereItMatters": "The Lucas test tells alcohols apart by how fast they do this.",
+      "chemistryNotes": "<p><strong>Alcohols and strong acids</strong> give halides.</p><ul><li>HCl protonates the OH</li><li>Water leaves, giving a tertiary cation</li><li>Chloride attacks the cation</li></ul><p><strong>Watch out:</strong> NaCl alone does nothing. Without acid, hydroxide would have to leave.</p>"
+    },
+    {
+      "id": "q32",
+      "level": "starter",
+      "questionText": "Select the reagents for this hydration, with sulfuric acid as catalyst:",
+      "product": {
+        "name": "tert-Butanol",
+        "formula": "C4H10O",
+        "imagePath": "assets/molecules/tert-butanol.svg",
+        "textRepresentation": "C4H10O"
+      },
+      "reagents": [
+        {
+          "id": "2-methylprop-1-ene",
+          "name": "2-Methylprop-1-ene",
+          "formula": "C4H8",
+          "imagePath": "assets/molecules/2-methylprop-1-ene.svg",
+          "textRepresentation": "H2C=C(CH3)2"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "formula": "H2O",
+          "imagePath": "assets/molecules/water.svg",
+          "textRepresentation": "H2O"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "hydrogen-peroxide",
+          "name": "Hydrogen Peroxide",
+          "formula": "H2O2",
+          "imagePath": "assets/molecules/hydrogen-peroxide.svg",
+          "textRepresentation": "H2O2"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        }
+      ],
+      "correctReagents": ["2-methylprop-1-ene", "water"],
+      "reactionType": "Alkene Hydration",
+      "correctFeedback": "Correct! H+ adds to the CH2 end to give a tertiary cation, and water attacks it.",
+      "incorrectFeedback": "Incorrect. The product is an alkene plus H and OH. Which molecule brings those?",
+      "whereItMatters": "In the citric acid cycle, fumarase adds water to a C=C in the same overall way.",
+      "chemistryNotes": "<p><strong>Acid-catalyzed hydration</strong> adds H and OH across a C=C.</p><ul><li>H+ adds first and gives the most stable cation</li><li>Water attacks the cation</li><li>Losing H+ gives the alcohol and returns the catalyst</li></ul><p><strong>Watch out:</strong> this is dehydration in reverse. Plenty of water pushes it to the alcohol, heat pushes it back.</p>"
+    },
+    {
+      "id": "q33",
+      "level": "core",
+      "questionText": "Select the reagents for this imine formation:",
+      "product": {
+        "name": "N-Benzylidene-methylamine",
+        "formula": "C19H17P",
+        "imagePath": "assets/molecules/n-benzylidenemethylamine.svg",
+        "textRepresentation": "C8H9N"
+      },
+      "reagents": [
+        {
+          "id": "benzaldehyde",
+          "name": "Benzaldehyde",
+          "formula": "C7H6O",
+          "imagePath": "assets/molecules/benzaldehyde.svg",
+          "textRepresentation": "C6H5-CHO"
+        },
+        {
+          "id": "methylamine",
+          "name": "Methylamine",
+          "formula": "CH3NH2",
+          "imagePath": "assets/molecules/methylamine.svg",
+          "textRepresentation": "CH3-NH2"
+        },
+        {
+          "id": "triethylamine",
+          "name": "Triethylamine",
+          "formula": "N(CH2CH3)3",
+          "imagePath": "assets/molecules/triethylamine.svg",
+          "textRepresentation": "Et3N"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "benzoic-acid",
+          "name": "Benzoic Acid",
+          "formula": "C7H6O2",
+          "imagePath": "assets/molecules/benzoic-acid.svg",
+          "textRepresentation": "C7H6O2"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        }
+      ],
+      "correctReagents": ["benzaldehyde", "methylamine"],
+      "reactionType": "Imine Formation",
+      "correctFeedback": "Correct! The primary amine adds to the aldehyde, then water leaves to give a C=N bond.",
+      "incorrectFeedback": "Incorrect. The product has C=N-CH3. You need an aldehyde and an amine with two hydrogens on nitrogen.",
+      "whereItMatters": "Vitamin B6 works through imines, and so does the retinal in your eyes.",
+      "chemistryNotes": "<p><strong>Imines (Schiff bases)</strong> form from aldehydes or ketones and primary amines.</p><ul><li>The amine attacks the C=O</li><li>A proton moves, so OH can leave as water</li><li>Losing H+ from nitrogen gives the neutral imine</li></ul><p><strong>Watch out:</strong> it works best around pH 5. Too much acid ties up the amine, too little leaves OH stuck.</p>"
+    },
+    {
+      "id": "q34",
+      "level": "core",
+      "questionText": "Select the reagents for this acid-catalyzed protection of a ketone:",
+      "product": {
+        "name": "2,2-Dimethyl-1,3-dioxolane",
+        "formula": "C5H10O2",
+        "imagePath": "assets/molecules/2-2-dimethyl-1-3-dioxolane.svg",
+        "textRepresentation": "C5H10O2"
+      },
+      "reagents": [
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        },
+        {
+          "id": "ethylene-glycol",
+          "name": "Ethylene Glycol",
+          "formula": "C2H6O2",
+          "imagePath": "assets/molecules/ethylene-glycol.svg",
+          "textRepresentation": "C2H6O2"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "acetic-acid",
+          "name": "Acetic Acid",
+          "formula": "CH3COOH",
+          "imagePath": "assets/molecules/acetic-acid.svg",
+          "textRepresentation": "CH3-COOH"
+        },
+        {
+          "id": "acetaldehyde",
+          "name": "Acetaldehyde",
+          "formula": "C2H4O",
+          "imagePath": "assets/molecules/acetaldehyde.svg",
+          "textRepresentation": "CH3-CHO"
+        }
+      ],
+      "correctReagents": ["acetone", "ethylene-glycol"],
+      "reactionType": "Acetal Formation",
+      "correctFeedback": "Correct! Both OH groups of ethylene glycol add to the same carbon, and water leaves.",
+      "incorrectFeedback": "Incorrect. The ring has two oxygens on one carbon. One molecule brings both oxygens.",
+      "whereItMatters": "Acetals protect a ketone while you change the rest of a molecule.",
+      "chemistryNotes": "<p><strong>Cyclic acetals</strong> protect aldehydes and ketones.</p><ul><li>The first OH adds and water leaves</li><li>The second OH closes the ring</li><li>Stable to bases, hydrides and Grignard reagents</li><li>Water and acid take it off again</li></ul><p><strong>Watch out:</strong> every step is reversible, so water has to be removed to reach the acetal.</p>"
+    },
+    {
+      "id": "q35",
+      "level": "core",
+      "questionText": "Select the reagents that turn this sugar into a glycoside, with acid as catalyst:",
+      "product": {
+        "name": "Methyl α-D-gluco-pyranoside",
+        "formula": "C7H14O6",
+        "imagePath": "assets/molecules/methyl-d-glucopyranoside.svg",
+        "textRepresentation": "C7H14O6"
+      },
+      "reagents": [
+        {
+          "id": "d-glucose",
+          "name": "D-Glucose",
+          "formula": "C6H12O6",
+          "imagePath": "assets/molecules/d-glucose.svg",
+          "textRepresentation": "C6H12O6"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "sodium-borohydride",
+          "name": "Sodium Borohydride",
+          "formula": "NaBH4",
+          "imagePath": "assets/molecules/sodium-borohydride.svg",
+          "textRepresentation": "NaBH4"
+        },
+        {
+          "id": "acetic-acid",
+          "name": "Acetic Acid",
+          "formula": "CH3COOH",
+          "imagePath": "assets/molecules/acetic-acid.svg",
+          "textRepresentation": "CH3-COOH"
+        },
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        }
+      ],
+      "correctReagents": ["d-glucose", "methanol"],
+      "reactionType": "Glycoside Formation",
+      "correctFeedback": "Correct! Acid removes the OH at carbon 1, and methanol attacks the cation that the ring oxygen stabilizes.",
+      "incorrectFeedback": "Incorrect. Only one carbon of the sugar changed: it now carries OCH3.",
+      "whereItMatters": "Starch, cellulose and lactose are sugars joined by this same bond.",
+      "chemistryNotes": "<p><strong>Glycosides</strong> are acetals of sugars.</p><ul><li>Only the OH at C1 (the anomeric carbon) reacts easily</li><li>The ring oxygen stabilizes the cation</li><li>Methanol can attack both faces, but the alpha form is the main product at equilibrium</li></ul><p><strong>Watch out:</strong> a glycoside no longer opens to the aldehyde, so it is a non-reducing sugar.</p>"
+    },
+    {
+      "id": "q36",
+      "level": "core",
+      "questionText": "Select the reagents that join two molecules through sulfur:",
+      "product": {
+        "name": "Diethyl Disulfide",
+        "formula": "C4H10S2",
+        "imagePath": "assets/molecules/diethyl-disulfide.svg",
+        "textRepresentation": "C4H10S2"
+      },
+      "reagents": [
+        {
+          "id": "ethanethiol",
+          "name": "Ethanethiol",
+          "formula": "C2H6S",
+          "imagePath": "assets/molecules/ethanethiol.svg",
+          "textRepresentation": "C2H6S"
+        },
+        {
+          "id": "iodine",
+          "name": "Iodine",
+          "formula": "I2",
+          "imagePath": "assets/molecules/iodine.svg",
+          "textRepresentation": "I2"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "sodium-iodide",
+          "name": "Sodium Iodide",
+          "formula": "NaI",
+          "imagePath": "assets/molecules/sodium-iodide.svg",
+          "textRepresentation": "NaI"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        },
+        {
+          "id": "triethylamine",
+          "name": "Triethylamine",
+          "formula": "N(CH2CH3)3",
+          "imagePath": "assets/molecules/triethylamine.svg",
+          "textRepresentation": "Et3N"
+        }
+      ],
+      "correctReagents": ["ethanethiol", "iodine"],
+      "reactionType": "Thiol Oxidation",
+      "correctFeedback": "Correct! Iodine oxidizes two thiols to a disulfide, and HI is released.",
+      "incorrectFeedback": "Incorrect. S-H became S-S. That is an oxidation, so you need a mild oxidant.",
+      "whereItMatters": "Disulfide bonds between cysteines hold insulin and antibodies in shape.",
+      "chemistryNotes": "<p><strong>Thiols</strong> are easily oxidized to disulfides.</p><ul><li>Sulfur attacks I2 and gives a sulfenyl iodide (R-S-I)</li><li>A second thiol attacks that sulfur</li><li>Reducing agents such as DTT split the S-S bond again</li></ul><p><strong>Watch out:</strong> two molecules of the thiol are needed for each I2.</p>"
+    },
+    {
+      "id": "q37",
+      "level": "core",
+      "questionText": "Select the reagents for this epoxidation:",
+      "product": {
+        "name": "Cyclohexene Oxide",
+        "formula": "C6H10O",
+        "imagePath": "assets/molecules/cyclohexene-oxide.svg",
+        "textRepresentation": "C6H10O"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexene",
+          "name": "Cyclohexene",
+          "formula": "C6H10",
+          "imagePath": "assets/molecules/cyclohexene.svg",
+          "textRepresentation": "C6H10"
+        },
+        {
+          "id": "mcpba",
+          "name": "mCPBA",
+          "formula": "C7H5ClO3",
+          "imagePath": "assets/molecules/mcpba.svg",
+          "textRepresentation": "C7H5ClO3"
+        },
+        {
+          "id": "cyclohexanol",
+          "name": "Cyclohexanol",
+          "formula": "C6H12O",
+          "imagePath": "assets/molecules/cyclohexanol.svg",
+          "textRepresentation": "Cyclohexanol"
+        },
+        {
+          "id": "benzoic-acid",
+          "name": "Benzoic Acid",
+          "formula": "C7H6O2",
+          "imagePath": "assets/molecules/benzoic-acid.svg",
+          "textRepresentation": "C7H6O2"
+        },
+        {
+          "id": "bromine",
+          "name": "Bromine",
+          "formula": "Br2",
+          "imagePath": "assets/molecules/bromine.svg",
+          "textRepresentation": "Br2"
+        },
+        {
+          "id": "potassium-permanganate",
+          "name": "Potassium Permanganate",
+          "formula": "KMnO4",
+          "imagePath": "assets/molecules/potassium-permanganate.svg",
+          "textRepresentation": "KMnO4"
+        }
+      ],
+      "correctReagents": ["cyclohexene", "mcpba"],
+      "reactionType": "Epoxidation",
+      "correctFeedback": "Correct! mCPBA hands one oxygen to the C=C in a single step, giving the epoxide.",
+      "incorrectFeedback": "Incorrect. One oxygen was added to the C=C, with nothing else. Look for the O-O bond of a peracid.",
+      "whereItMatters": "Liver enzymes make epoxides too. The one from benzopyrene in smoke damages DNA.",
+      "chemistryNotes": "<p><strong>Peracids</strong> turn alkenes into epoxides in one step.</p><ul><li>The weak O-O bond breaks</li><li>Oxygen adds to one face, so the alkene geometry is kept</li><li>Electron-rich alkenes react fastest</li></ul><p><strong>Watch out:</strong> permanganate is an oxidant too, but it gives a diol or cuts the bond.</p>"
+    },
+    {
+      "id": "q38",
+      "level": "core",
+      "questionText": "Select the reagents for this aromatic nitration, with sulfuric acid as catalyst:",
+      "product": {
+        "name": "Nitrobenzene",
+        "formula": "C6H5NO2",
+        "imagePath": "assets/molecules/nitrobenzene.svg",
+        "textRepresentation": "C6H5NO2"
+      },
+      "reagents": [
+        {
+          "id": "benzene",
+          "name": "Benzene",
+          "formula": "C6H6",
+          "imagePath": "assets/molecules/benzene.svg",
+          "textRepresentation": "C6H6"
+        },
+        {
+          "id": "nitric-acid",
+          "name": "Nitric Acid",
+          "formula": "HNO3",
+          "imagePath": "assets/molecules/nitric-acid.svg",
+          "textRepresentation": "HNO3"
+        },
+        {
+          "id": "cyclohexane",
+          "name": "Cyclohexane",
+          "formula": "C6H12",
+          "imagePath": "assets/molecules/cyclohexane.svg",
+          "textRepresentation": "C6H12"
+        },
+        {
+          "id": "sodium-cyanide",
+          "name": "Sodium Cyanide",
+          "formula": "NaCN",
+          "imagePath": "assets/molecules/sodium-cyanide.svg",
+          "textRepresentation": "Na+-CN"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        }
+      ],
+      "correctReagents": ["benzene", "nitric-acid"],
+      "reactionType": "Aromatic Substitution",
+      "correctFeedback": "Correct! Sulfuric acid turns nitric acid into NO2+, which the ring attacks.",
+      "incorrectFeedback": "Incorrect. An H on the ring was replaced by NO2. Which card holds an NO2 group?",
+      "whereItMatters": "Nitrobenzene leads to aniline, and from there to dyes and medicines.",
+      "chemistryNotes": "<p><strong>Nitration</strong> is an electrophilic aromatic substitution.</p><ul><li>H2SO4 protonates HNO3, and water leaves to give NO2+</li><li>The ring attacks NO2+ (the slow step)</li><li>Losing H+ brings the aromatic ring back</li></ul><p><strong>Watch out:</strong> the nitro group slows the ring down and sends the next group to the meta position.</p>"
+    },
+    {
+      "id": "q39",
+      "level": "core",
+      "questionText": "Select the reagents for this Friedel-Crafts acylation, with aluminum chloride:",
+      "product": {
+        "name": "Acetophenone",
+        "formula": "C8H8O",
+        "imagePath": "assets/molecules/acetophenone.svg",
+        "textRepresentation": "C8H8O"
+      },
+      "reagents": [
+        {
+          "id": "benzene",
+          "name": "Benzene",
+          "formula": "C6H6",
+          "imagePath": "assets/molecules/benzene.svg",
+          "textRepresentation": "C6H6"
+        },
+        {
+          "id": "acetyl-chloride",
+          "name": "Acetyl Chloride",
+          "formula": "C2H3OCl",
+          "imagePath": "assets/molecules/acetyl-chloride.svg",
+          "textRepresentation": "CH3COCl"
+        },
+        {
+          "id": "chloroethane",
+          "name": "Chloroethane",
+          "formula": "C2H5Cl",
+          "imagePath": "assets/molecules/chloroethane.svg",
+          "textRepresentation": "CH3CH2-Cl"
+        },
+        {
+          "id": "acetaldehyde",
+          "name": "Acetaldehyde",
+          "formula": "C2H4O",
+          "imagePath": "assets/molecules/acetaldehyde.svg",
+          "textRepresentation": "CH3-CHO"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "cyclohexane",
+          "name": "Cyclohexane",
+          "formula": "C6H12",
+          "imagePath": "assets/molecules/cyclohexane.svg",
+          "textRepresentation": "C6H12"
+        }
+      ],
+      "correctReagents": ["benzene", "acetyl-chloride"],
+      "reactionType": "Friedel-Crafts Acylation",
+      "correctFeedback": "Correct! AlCl3 pulls chloride off acetyl chloride to give an acylium ion, which the ring attacks.",
+      "incorrectFeedback": "Incorrect. The ring gained a C=O with a CH3. Which card becomes CH3-C=O+ when it loses its leaving group?",
+      "whereItMatters": "An early step in making ibuprofen is a Friedel-Crafts acylation.",
+      "chemistryNotes": "<p><strong>Friedel-Crafts acylation</strong> puts a ketone on an aromatic ring.</p><ul><li>AlCl3 helps chloride leave</li><li>The acylium ion does not rearrange</li><li>The product is less reactive than benzene, so it stops after one</li></ul><p><strong>Watch out:</strong> it needs a full equivalent of AlCl3, because the ketone product holds on to it.</p>"
+    },
+    {
+      "id": "q40",
+      "level": "core",
+      "questionText": "Select the reagents for this Grignard reaction (acid is added at the end):",
+      "product": {
+        "name": "tert-Butanol",
+        "formula": "C4H10O",
+        "imagePath": "assets/molecules/tert-butanol.svg",
+        "textRepresentation": "C4H10O"
+      },
+      "reagents": [
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        },
+        {
+          "id": "methylmagnesium-bromide",
+          "name": "Methyl-magnesium Bromide",
+          "formula": "CH3MgBr",
+          "imagePath": "assets/molecules/methylmagnesium-bromide.svg",
+          "textRepresentation": "CH3MgBr"
+        },
+        {
+          "id": "acetaldehyde",
+          "name": "Acetaldehyde",
+          "formula": "C2H4O",
+          "imagePath": "assets/molecules/acetaldehyde.svg",
+          "textRepresentation": "CH3-CHO"
+        },
+        {
+          "id": "phenylmagnesium-bromide",
+          "name": "Phenylmagnesium Bromide",
+          "formula": "C6H5MgBr",
+          "imagePath": "assets/molecules/phenylmagnesium-bromide.svg",
+          "textRepresentation": "C6H5-MgBr"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "formula": "H2O",
+          "imagePath": "assets/molecules/water.svg",
+          "textRepresentation": "H2O"
+        }
+      ],
+      "correctReagents": ["acetone", "methylmagnesium-bromide"],
+      "reactionType": "Grignard Addition",
+      "correctFeedback": "Correct! The methyl group adds to acetone, giving a tertiary alcohol after acid work-up.",
+      "incorrectFeedback": "Incorrect. The alcohol carbon has three methyl groups. Two come from the ketone, one from the nucleophile.",
+      "whereItMatters": "Grignard additions like this are used to make tamoxifen, a breast cancer drug.",
+      "chemistryNotes": "<p><strong>Grignard reagents</strong> add a carbon group to a C=O.</p><ul><li>Formaldehyde gives primary alcohols</li><li>Other aldehydes give secondary alcohols</li><li>Ketones give tertiary alcohols</li></ul><p><strong>Watch out:</strong> water and alcohols destroy the Grignard reagent, so everything must be dry until the work-up.</p>"
+    },
+    {
+      "id": "q41",
+      "level": "core",
+      "questionText": "Select the reagents for making this fever and pain medicine:",
+      "product": {
+        "name": "Paracetamol",
+        "formula": "C8H9NO2",
+        "imagePath": "assets/molecules/paracetamol.svg",
+        "textRepresentation": "C8H9NO2"
+      },
+      "reagents": [
+        {
+          "id": "4-aminophenol",
+          "name": "4-Aminophenol",
+          "formula": "C6H7NO",
+          "imagePath": "assets/molecules/4-aminophenol.svg",
+          "textRepresentation": "C6H7NO"
+        },
+        {
+          "id": "acetic-anhydride",
+          "name": "Acetic Anhydride",
+          "formula": "C4H6O3",
+          "imagePath": "assets/molecules/acetic-anhydride.svg",
+          "textRepresentation": "C4H6O3"
+        },
+        {
+          "id": "aniline",
+          "name": "Aniline",
+          "formula": "C6H7N",
+          "imagePath": "assets/molecules/aniline.svg",
+          "textRepresentation": "C6H7N"
+        },
+        {
+          "id": "phenol",
+          "name": "Phenol",
+          "formula": "C6H6O",
+          "imagePath": "assets/molecules/phenol.svg",
+          "textRepresentation": "C6H6O"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "methylamine",
+          "name": "Methylamine",
+          "formula": "CH3NH2",
+          "imagePath": "assets/molecules/methylamine.svg",
+          "textRepresentation": "CH3-NH2"
+        }
+      ],
+      "correctReagents": ["4-aminophenol", "acetic-anhydride"],
+      "reactionType": "N-Acetylation",
+      "correctFeedback": "Correct! The NH2 group is a better nucleophile than the OH, so it attacks acetic anhydride and forms the amide.",
+      "incorrectFeedback": "Incorrect. The product is an amide on a ring that also has an OH. Which card has both nitrogen and OH on the ring?",
+      "whereItMatters": "This is the last step in making paracetamol, also called acetaminophen.",
+      "chemistryNotes": "<p><strong>Paracetamol</strong> is made by acetylating 4-aminophenol.</p><ul><li>Nitrogen is more nucleophilic than oxygen</li><li>The anhydride passes on one acetyl group, and acetate leaves</li><li>The result is an amide, which is stable in water</li></ul><p><strong>Watch out:</strong> with too much anhydride the OH can react as well.</p>"
+    },
+    {
+      "id": "q42",
+      "level": "core",
+      "questionText": "Select the reagents for this cyanohydrin:",
+      "product": {
+        "name": "Mandelonitrile",
+        "formula": "C8H7NO",
+        "imagePath": "assets/molecules/mandelonitrile.svg",
+        "textRepresentation": "C8H7NO"
+      },
+      "reagents": [
+        {
+          "id": "benzaldehyde",
+          "name": "Benzaldehyde",
+          "formula": "C7H6O",
+          "imagePath": "assets/molecules/benzaldehyde.svg",
+          "textRepresentation": "C6H5-CHO"
+        },
+        {
+          "id": "hydrogen-cyanide",
+          "name": "Hydrogen Cyanide",
+          "formula": "HCN",
+          "imagePath": "assets/molecules/hydrogen-cyanide.svg",
+          "textRepresentation": "HCN"
+        },
+        {
+          "id": "benzoic-acid",
+          "name": "Benzoic Acid",
+          "formula": "C7H6O2",
+          "imagePath": "assets/molecules/benzoic-acid.svg",
+          "textRepresentation": "C7H6O2"
+        },
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        }
+      ],
+      "correctReagents": ["benzaldehyde", "hydrogen-cyanide"],
+      "reactionType": "Nucleophilic Addition",
+      "correctFeedback": "Correct! Cyanide adds to the C=O of benzaldehyde, and the oxygen picks up H+.",
+      "incorrectFeedback": "Incorrect. One carbon carries both OH and CN. Start from an aldehyde.",
+      "whereItMatters": "Bitter almonds store a sugar-bound form of this and release cyanide when crushed.",
+      "chemistryNotes": "<p><strong>Cyanohydrins</strong> form when HCN adds to an aldehyde or ketone.</p><ul><li>Cyanide attacks the C=O carbon</li><li>The alkoxide takes H+ from HCN, which frees more cyanide</li><li>A little base gets it going</li></ul><p><strong>Watch out:</strong> the reaction is reversible. Cyanohydrins can release toxic HCN again.</p>"
+    },
+    {
+      "id": "q43",
+      "level": "core",
+      "questionText": "Select the reagents for this ester reduction (water is added at the end):",
+      "product": {
+        "name": "Benzyl Alcohol",
+        "formula": "C7H8O",
+        "imagePath": "assets/molecules/benzyl-alcohol.svg",
+        "textRepresentation": "C7H8O"
+      },
+      "reagents": [
+        {
+          "id": "methyl-benzoate",
+          "name": "Methyl Benzoate",
+          "formula": "C8H8O2",
+          "imagePath": "assets/molecules/methyl-benzoate.svg",
+          "textRepresentation": "C8H8O2"
+        },
+        {
+          "id": "lithium-aluminum-hydride",
+          "name": "Lithium Aluminum Hydride",
+          "formula": "LiAlH4",
+          "imagePath": "assets/molecules/lithium-aluminum-hydride.svg",
+          "textRepresentation": "LiAlH4"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "formula": "H2O",
+          "imagePath": "assets/molecules/water.svg",
+          "textRepresentation": "H2O"
+        },
+        {
+          "id": "pyridinium-chlorochromate",
+          "name": "Pyridinium Chlorochromate",
+          "formula": "C5H5NHClCrO3",
+          "imagePath": "assets/molecules/pyridinium-chlorochromate.svg",
+          "textRepresentation": "PCC"
+        }
+      ],
+      "correctReagents": ["methyl-benzoate", "lithium-aluminum-hydride"],
+      "reactionType": "Ester Reduction",
+      "correctFeedback": "Correct! LiAlH4 adds hydride twice: the ester becomes an aldehyde, then the alcohol.",
+      "incorrectFeedback": "Incorrect. The C=O has become CH2-OH. That takes a strong hydride donor.",
+      "whereItMatters": "Statins block an enzyme that also takes an acid derivative down to an alcohol.",
+      "chemistryNotes": "<p><strong>Lithium aluminum hydride</strong> reduces esters to primary alcohols.</p><ul><li>The first hydride adds and methoxide leaves, giving an aldehyde</li><li>The aldehyde reacts faster than the ester, so a second hydride adds</li><li>Water at the end gives the alcohol</li></ul><p><strong>Watch out:</strong> LiAlH4 reacts violently with water. Sodium borohydride is usually too mild for esters.</p>"
+    },
+    {
+      "id": "q44",
+      "level": "core",
+      "questionText": "Select the reagents that activate this carboxylic acid:",
+      "product": {
+        "name": "Benzoyl Chloride",
+        "formula": "C7H5ClO",
+        "imagePath": "assets/molecules/benzoyl-chloride.svg",
+        "textRepresentation": "C7H5ClO"
+      },
+      "reagents": [
+        {
+          "id": "benzoic-acid",
+          "name": "Benzoic Acid",
+          "formula": "C7H6O2",
+          "imagePath": "assets/molecules/benzoic-acid.svg",
+          "textRepresentation": "C7H6O2"
+        },
+        {
+          "id": "thionyl-chloride",
+          "name": "Thionyl Chloride",
+          "formula": "SOCl2",
+          "imagePath": "assets/molecules/thionyl-chloride.svg",
+          "textRepresentation": "SOCl2"
+        },
+        {
+          "id": "sodium-chloride",
+          "name": "Sodium Chloride",
+          "formula": "NaCl",
+          "imagePath": "assets/molecules/sodium-chloride.svg",
+          "textRepresentation": "NaCl"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        },
+        {
+          "id": "chlorine",
+          "name": "Chlorine",
+          "formula": "Cl2",
+          "imagePath": "assets/molecules/chlorine.svg",
+          "textRepresentation": "Cl2"
+        }
+      ],
+      "correctReagents": ["benzoic-acid", "thionyl-chloride"],
+      "reactionType": "Acid Chloride Formation",
+      "correctFeedback": "Correct! Thionyl chloride turns the OH into a good leaving group, and chloride takes its place.",
+      "incorrectFeedback": "Incorrect. OH was swapped for Cl. HCl cannot do that to an acid. Which reagent leaves as gases?",
+      "whereItMatters": "Acid chlorides are a standard way to switch on an acid before making an amide drug.",
+      "chemistryNotes": "<p><strong>Thionyl chloride</strong> turns acids into acid chlorides.</p><ul><li>The acid attacks sulfur and pushes out chloride</li><li>Chloride attacks the C=O</li><li>The leaving group falls apart into SO2 and Cl-</li></ul><p><strong>Watch out:</strong> the by-products SO2 and HCl are toxic gases. They also drive the reaction by escaping.</p>"
+    },
+    {
+      "id": "q45",
+      "level": "advanced",
+      "questionText": "Select the coupling partners for this Suzuki reaction (Pd catalyst and base):",
+      "product": {
+        "name": "Biphenyl",
+        "formula": "C12H10",
+        "imagePath": "assets/molecules/biphenyl.svg",
+        "textRepresentation": "C12H10"
+      },
+      "reagents": [
+        {
+          "id": "phenylboronic-acid",
+          "name": "Phenylboronic Acid",
+          "formula": "C6H7BO2",
+          "imagePath": "assets/molecules/phenylboronic-acid.svg",
+          "textRepresentation": "C6H7BO2"
+        },
+        {
+          "id": "iodobenzene",
+          "name": "Iodobenzene",
+          "formula": "C6H5I",
+          "imagePath": "assets/molecules/iodobenzene.svg",
+          "textRepresentation": "C6H5-I"
+        },
+        {
+          "id": "styrene",
+          "name": "Styrene",
+          "formula": "C8H8",
+          "imagePath": "assets/molecules/styrene.svg",
+          "textRepresentation": "C6H5-CH=CH2"
+        },
+        {
+          "id": "triethylamine",
+          "name": "Triethylamine",
+          "formula": "N(CH2CH3)3",
+          "imagePath": "assets/molecules/triethylamine.svg",
+          "textRepresentation": "Et3N"
+        },
+        {
+          "id": "cyclohexane",
+          "name": "Cyclohexane",
+          "formula": "C6H12",
+          "imagePath": "assets/molecules/cyclohexane.svg",
+          "textRepresentation": "C6H12"
+        },
+        {
+          "id": "phenol",
+          "name": "Phenol",
+          "formula": "C6H6O",
+          "imagePath": "assets/molecules/phenol.svg",
+          "textRepresentation": "C6H6O"
+        }
+      ],
+      "correctReagents": ["phenylboronic-acid", "iodobenzene"],
+      "reactionType": "Suzuki Coupling",
+      "correctFeedback": "Correct! Palladium joins the ring of the boronic acid to the ring of iodobenzene.",
+      "incorrectFeedback": "Incorrect. Two rings are joined directly. One carries a halide, the other a boron group.",
+      "whereItMatters": "Blood pressure drugs such as valsartan and losartan contain a biaryl made by coupling.",
+      "chemistryNotes": "<p><strong>Suzuki coupling</strong> joins two sp2 carbons with palladium.</p><ul><li>Oxidative addition: Pd(0) goes into the C-I bond</li><li>Transmetalation: boron hands its ring to Pd. The base is essential</li><li>Reductive elimination: the C-C bond forms and Pd(0) returns</li></ul><p><strong>Watch out:</strong> aryl chlorides are much slower and need special ligands.</p>"
+    },
+    {
+      "id": "q46",
+      "level": "advanced",
+      "questionText": "Select the reagents for this enamine (acid catalyst, water removed):",
+      "product": {
+        "name": "1-Pyrrolidino-cyclohexene",
+        "formula": "C10H17N",
+        "imagePath": "assets/molecules/1-pyrrolidinocyclohexene.svg",
+        "textRepresentation": "C10H17N"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexanone",
+          "name": "Cyclohexanone",
+          "formula": "C6H10O",
+          "imagePath": "assets/molecules/cyclohexanone.svg",
+          "textRepresentation": "Cyclohexanone"
+        },
+        {
+          "id": "pyrrolidine",
+          "name": "Pyrrolidine",
+          "formula": "C4H9N",
+          "imagePath": "assets/molecules/pyrrolidine.svg",
+          "textRepresentation": "C4H9N"
+        },
+        {
+          "id": "triethylamine",
+          "name": "Triethylamine",
+          "formula": "N(CH2CH3)3",
+          "imagePath": "assets/molecules/triethylamine.svg",
+          "textRepresentation": "Et3N"
+        },
+        {
+          "id": "methylamine",
+          "name": "Methylamine",
+          "formula": "CH3NH2",
+          "imagePath": "assets/molecules/methylamine.svg",
+          "textRepresentation": "CH3-NH2"
+        },
+        {
+          "id": "cyclohexanol",
+          "name": "Cyclohexanol",
+          "formula": "C6H12O",
+          "imagePath": "assets/molecules/cyclohexanol.svg",
+          "textRepresentation": "Cyclohexanol"
+        },
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        }
+      ],
+      "correctReagents": ["cyclohexanone", "pyrrolidine"],
+      "reactionType": "Enamine Formation",
+      "correctFeedback": "Correct! A secondary amine adds, water leaves, and an alpha H is lost to give the C=C.",
+      "incorrectFeedback": "Incorrect. The nitrogen has no H and sits on a C=C. You need a secondary amine and a ketone.",
+      "whereItMatters": "Class I aldolase enzymes make an enamine to turn a ketone into a nucleophile.",
+      "chemistryNotes": "<p><strong>Enamines</strong> form from ketones and secondary amines.</p><ul><li>The first steps are the same as for an imine</li><li>The iminium ion has no N-H to lose, so it loses an alpha C-H instead</li><li>The far carbon of the C=C is a nucleophile (Stork alkylation)</li></ul><p><strong>Watch out:</strong> primary amines give imines. Tertiary amines cannot do this at all.</p>"
+    },
+    {
+      "id": "q47",
+      "level": "advanced",
+      "questionText": "Select the reagents for this Robinson annulation (base, then heat):",
+      "product": {
+        "name": "Δ1(9)-2-Octalone",
+        "formula": "C10H14O",
+        "imagePath": "assets/molecules/octalone.svg",
+        "textRepresentation": "C10H14O"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexanone",
+          "name": "Cyclohexanone",
+          "formula": "C6H10O",
+          "imagePath": "assets/molecules/cyclohexanone.svg",
+          "textRepresentation": "Cyclohexanone"
+        },
+        {
+          "id": "methyl-vinyl-ketone",
+          "name": "Methyl Vinyl Ketone",
+          "formula": "C4H6O",
+          "imagePath": "assets/molecules/methyl-vinyl-ketone.svg",
+          "textRepresentation": "C4H6O"
+        },
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        },
+        {
+          "id": "ethyl-acrylate",
+          "name": "Ethyl Acrylate",
+          "formula": "C5H8O2",
+          "imagePath": "assets/molecules/ethyl-acrylate.svg",
+          "textRepresentation": "CH2=CH-COOEt"
+        },
+        {
+          "id": "cyclohexanol",
+          "name": "Cyclohexanol",
+          "formula": "C6H12O",
+          "imagePath": "assets/molecules/cyclohexanol.svg",
+          "textRepresentation": "Cyclohexanol"
+        },
+        {
+          "id": "styrene",
+          "name": "Styrene",
+          "formula": "C8H8",
+          "imagePath": "assets/molecules/styrene.svg",
+          "textRepresentation": "C6H5-CH=CH2"
+        }
+      ],
+      "correctReagents": ["cyclohexanone", "methyl-vinyl-ketone"],
+      "reactionType": "Robinson Annulation",
+      "correctFeedback": "Correct! A Michael addition followed by an aldol condensation builds the second ring.",
+      "incorrectFeedback": "Incorrect. A new six-membered ring with an enone was added. Four of its carbons come from one small enone.",
+      "whereItMatters": "It builds the fused rings of steroids, so it is central to hormone synthesis.",
+      "chemistryNotes": "<p><strong>Robinson annulation</strong> builds a six-membered ring onto a ketone.</p><ul><li>The enolate adds to the enone (Michael)</li><li>A second enolate attacks the ring C=O (aldol)</li><li>Losing water gives the conjugated enone</li></ul><p><strong>Watch out:</strong> to find the starting pieces, cut the C=C first, then the bond between the gamma and delta carbons of the enone.</p>"
+    },
+    {
+      "id": "q48",
+      "level": "advanced",
+      "questionText": "Select the reagents for this Baeyer-Villiger oxidation:",
+      "product": {
+        "name": "ε-Caprolactone",
+        "formula": "C6H10O2",
+        "imagePath": "assets/molecules/caprolactone.svg",
+        "textRepresentation": "C6H10O2"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexanone",
+          "name": "Cyclohexanone",
+          "formula": "C6H10O",
+          "imagePath": "assets/molecules/cyclohexanone.svg",
+          "textRepresentation": "Cyclohexanone"
+        },
+        {
+          "id": "mcpba",
+          "name": "mCPBA",
+          "formula": "C7H5ClO3",
+          "imagePath": "assets/molecules/mcpba.svg",
+          "textRepresentation": "C7H5ClO3"
+        },
+        {
+          "id": "sodium-borohydride",
+          "name": "Sodium Borohydride",
+          "formula": "NaBH4",
+          "imagePath": "assets/molecules/sodium-borohydride.svg",
+          "textRepresentation": "NaBH4"
+        },
+        {
+          "id": "cyclohexanol",
+          "name": "Cyclohexanol",
+          "formula": "C6H12O",
+          "imagePath": "assets/molecules/cyclohexanol.svg",
+          "textRepresentation": "Cyclohexanol"
+        },
+        {
+          "id": "benzoic-acid",
+          "name": "Benzoic Acid",
+          "formula": "C7H6O2",
+          "imagePath": "assets/molecules/benzoic-acid.svg",
+          "textRepresentation": "C7H6O2"
+        },
+        {
+          "id": "pyridinium-chlorochromate",
+          "name": "Pyridinium Chlorochromate",
+          "formula": "C5H5NHClCrO3",
+          "imagePath": "assets/molecules/pyridinium-chlorochromate.svg",
+          "textRepresentation": "PCC"
+        }
+      ],
+      "correctReagents": ["cyclohexanone", "mcpba"],
+      "reactionType": "Baeyer-Villiger Oxidation",
+      "correctFeedback": "Correct! The peracid adds to the ketone, then a ring carbon moves onto oxygen and the ring grows by one atom.",
+      "incorrectFeedback": "Incorrect. An oxygen was slipped in next to the C=O. Look for a reagent with a weak O-O bond.",
+      "whereItMatters": "The lactone is polymerized into a plastic used for dissolving stitches.",
+      "chemistryNotes": "<p><strong>Baeyer-Villiger oxidation</strong> turns ketones into esters, and cyclic ketones into lactones.</p><ul><li>The peracid adds to the C=O</li><li>A carbon migrates to oxygen as the O-O bond breaks</li><li>The more substituted carbon usually moves: tertiary, then secondary and phenyl, then primary, then methyl</li></ul><p><strong>Watch out:</strong> an isolated C=C elsewhere in the molecule may be epoxidized by the same reagent.</p>"
+    },
+    {
+      "id": "q49",
+      "level": "advanced",
+      "questionText": "Select the reagents for this Beckmann rearrangement (with heat):",
+      "product": {
+        "name": "ε-Caprolactam",
+        "formula": "C6H11NO",
+        "imagePath": "assets/molecules/caprolactam.svg",
+        "textRepresentation": "C6H11NO"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexanone-oxime",
+          "name": "Cyclohexanone Oxime",
+          "formula": "C6H11NO",
+          "imagePath": "assets/molecules/cyclohexanone-oxime.svg",
+          "textRepresentation": "C6H11NO"
+        },
+        {
+          "id": "sulfuric-acid",
+          "name": "Sulfuric Acid",
+          "formula": "H2SO4",
+          "imagePath": "assets/molecules/sulfuric-acid.svg",
+          "textRepresentation": "H2SO4"
+        },
+        {
+          "id": "sodium-hydroxide",
+          "name": "Sodium Hydroxide",
+          "formula": "NaOH",
+          "imagePath": "assets/molecules/sodium-hydroxide.svg",
+          "textRepresentation": "Na+-OH"
+        },
+        {
+          "id": "cyclohexanol",
+          "name": "Cyclohexanol",
+          "formula": "C6H12O",
+          "imagePath": "assets/molecules/cyclohexanol.svg",
+          "textRepresentation": "Cyclohexanol"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "sodium-borohydride",
+          "name": "Sodium Borohydride",
+          "formula": "NaBH4",
+          "imagePath": "assets/molecules/sodium-borohydride.svg",
+          "textRepresentation": "NaBH4"
+        }
+      ],
+      "correctReagents": ["cyclohexanone-oxime", "sulfuric-acid"],
+      "reactionType": "Beckmann Rearrangement",
+      "correctFeedback": "Correct! Acid makes the N-OH leave as water while a ring carbon moves to nitrogen. Water then gives the lactam.",
+      "incorrectFeedback": "Incorrect. Nitrogen moved into the ring. The starting material already has the C=N, and OH needs help to leave.",
+      "whereItMatters": "Caprolactam is made by the million tonnes and becomes nylon-6.",
+      "chemistryNotes": "<p><strong>The Beckmann rearrangement</strong> turns an oxime into an amide.</p><ul><li>Acid turns N-OH into a good leaving group</li><li>The group opposite (anti) to it moves to nitrogen</li><li>Water adds to the nitrilium ion, and a proton shift gives the amide</li></ul><p><strong>Watch out:</strong> it is the anti group that moves, not simply the bigger one.</p>"
+    },
+    {
+      "id": "q50",
+      "level": "advanced",
+      "questionText": "Select the reagents for the first step of this Gabriel amine synthesis:",
+      "product": {
+        "name": "N-Ethyl-phthalimide",
+        "formula": "C10H9NO2",
+        "imagePath": "assets/molecules/n-ethylphthalimide.svg",
+        "textRepresentation": "C10H9NO2"
+      },
+      "reagents": [
+        {
+          "id": "potassium-phthalimide",
+          "name": "Potassium Phthalimide",
+          "formula": "C8H4KNO2",
+          "imagePath": "assets/molecules/potassium-phthalimide.svg",
+          "textRepresentation": "C8H4KNO2"
+        },
+        {
+          "id": "bromoethane",
+          "name": "Bromoethane",
+          "formula": "C2H5Br",
+          "imagePath": "assets/molecules/bromoethane.svg",
+          "textRepresentation": "Br-CH2CH3"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        },
+        {
+          "id": "bromobenzene",
+          "name": "Bromobenzene",
+          "formula": "C6H5Br",
+          "imagePath": "assets/molecules/bromobenzene.svg",
+          "textRepresentation": "C6H5Br"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "sodium-cyanide",
+          "name": "Sodium Cyanide",
+          "formula": "NaCN",
+          "imagePath": "assets/molecules/sodium-cyanide.svg",
+          "textRepresentation": "Na+-CN"
+        }
+      ],
+      "correctReagents": ["potassium-phthalimide", "bromoethane"],
+      "reactionType": "Gabriel Synthesis",
+      "correctFeedback": "Correct! The phthalimide anion does an SN2 reaction once. Hydrazine then frees pure ethylamine.",
+      "incorrectFeedback": "Incorrect. The nitrogen sits between two C=O groups and gained an ethyl group. You need its salt and a primary halide.",
+      "whereItMatters": "A clean way to make primary amines, without the over-alkylation ammonia gives.",
+      "chemistryNotes": "<p><strong>The Gabriel synthesis</strong> makes primary amines without over-alkylation.</p><ul><li>Phthalimide N-H is acidic (pKa about 8), so the salt is easy to make</li><li>The anion does one SN2 reaction, then has no charge left</li><li>Hydrazine releases the primary amine</li></ul><p><strong>Watch out:</strong> aryl halides do not work, because they cannot do SN2.</p>"
+    },
+    {
+      "id": "q51",
+      "level": "advanced",
+      "questionText": "Select the reagents for this azo dye (kept cold, mildly basic):",
+      "product": {
+        "name": "4-Hydroxy-azobenzene",
+        "formula": "C12H10N2O",
+        "imagePath": "assets/molecules/4-hydroxyazobenzene.svg",
+        "textRepresentation": "C12H10N2O"
+      },
+      "reagents": [
+        {
+          "id": "benzenediazonium-chloride",
+          "name": "Benzene-diazonium Chloride",
+          "formula": "C6H5ClN2",
+          "imagePath": "assets/molecules/benzenediazonium-chloride.svg",
+          "textRepresentation": "C6H5ClN2"
+        },
+        {
+          "id": "phenol",
+          "name": "Phenol",
+          "formula": "C6H6O",
+          "imagePath": "assets/molecules/phenol.svg",
+          "textRepresentation": "C6H6O"
+        },
+        {
+          "id": "aniline",
+          "name": "Aniline",
+          "formula": "C6H7N",
+          "imagePath": "assets/molecules/aniline.svg",
+          "textRepresentation": "C6H7N"
+        },
+        {
+          "id": "benzene",
+          "name": "Benzene",
+          "formula": "C6H6",
+          "imagePath": "assets/molecules/benzene.svg",
+          "textRepresentation": "C6H6"
+        },
+        {
+          "id": "nitrobenzene",
+          "name": "Nitrobenzene",
+          "formula": "C6H5NO2",
+          "imagePath": "assets/molecules/nitrobenzene.svg",
+          "textRepresentation": "C6H5NO2"
+        },
+        {
+          "id": "sodium-chloride",
+          "name": "Sodium Chloride",
+          "formula": "NaCl",
+          "imagePath": "assets/molecules/sodium-chloride.svg",
+          "textRepresentation": "NaCl"
+        }
+      ],
+      "correctReagents": ["benzenediazonium-chloride", "phenol"],
+      "reactionType": "Azo Coupling",
+      "correctFeedback": "Correct! The electron-rich ring of phenol attacks the diazonium ion at the para position.",
+      "incorrectFeedback": "Incorrect. The product has an OH on one ring. Which card brings it, and which one brings N=N?",
+      "whereItMatters": "The azo dye Prontosil was the first sulfa drug, a breakthrough against infections.",
+      "chemistryNotes": "<p><strong>Azo coupling</strong> links two aromatic rings through N=N.</p><ul><li>The diazonium ion is a weak electrophile, so it needs an electron-rich ring</li><li>Attack is mostly para to the OH</li><li>The long conjugated system gives strong yellow to red colours</li></ul><p><strong>Watch out:</strong> diazonium salts are kept near 0 °C. Warm ones lose N2, and dry ones can explode.</p>"
+    },
+    {
+      "id": "q52",
+      "level": "advanced",
+      "questionText": "Select the partners for this copper-catalyzed click reaction:",
+      "product": {
+        "name": "1-Benzyl-4-phenyl-1,2,3-triazole",
+        "formula": "C15H13N3",
+        "imagePath": "assets/molecules/1-benzyl-4-phenyl-1-2-3-triazole.svg",
+        "textRepresentation": "C15H13N3"
+      },
+      "reagents": [
+        {
+          "id": "benzyl-azide",
+          "name": "Benzyl Azide",
+          "formula": "C7H7N3",
+          "imagePath": "assets/molecules/benzyl-azide.svg",
+          "textRepresentation": "C7H7N3"
+        },
+        {
+          "id": "phenylacetylene",
+          "name": "Phenylacetylene",
+          "formula": "C8H6",
+          "imagePath": "assets/molecules/phenylacetylene.svg",
+          "textRepresentation": "C8H6"
+        },
+        {
+          "id": "styrene",
+          "name": "Styrene",
+          "formula": "C8H8",
+          "imagePath": "assets/molecules/styrene.svg",
+          "textRepresentation": "C6H5-CH=CH2"
+        },
+        {
+          "id": "benzyl-alcohol",
+          "name": "Benzyl Alcohol",
+          "formula": "C7H8O",
+          "imagePath": "assets/molecules/benzyl-alcohol.svg",
+          "textRepresentation": "C7H8O"
+        },
+        {
+          "id": "sodium-cyanide",
+          "name": "Sodium Cyanide",
+          "formula": "NaCN",
+          "imagePath": "assets/molecules/sodium-cyanide.svg",
+          "textRepresentation": "Na+-CN"
+        },
+        {
+          "id": "benzene",
+          "name": "Benzene",
+          "formula": "C6H6",
+          "imagePath": "assets/molecules/benzene.svg",
+          "textRepresentation": "C6H6"
+        }
+      ],
+      "correctReagents": ["benzyl-azide", "phenylacetylene"],
+      "reactionType": "Click Chemistry",
+      "correctFeedback": "Correct! The azide and the terminal alkyne join into a 1,4-disubstituted triazole.",
+      "incorrectFeedback": "Incorrect. The ring has three nitrogens in a row. One card has them, and the other needs a triple bond.",
+      "whereItMatters": "Click chemistry won the 2022 Nobel Prize and is used to tag molecules in living systems.",
+      "chemistryNotes": "<p><strong>The azide-alkyne click reaction</strong> makes a triazole.</p><ul><li>Copper(I) binds the alkyne as an acetylide</li><li>Only the 1,4-product forms. Heat without copper gives a mixture</li><li>It works in water and ignores most other groups</li></ul><p><strong>Watch out:</strong> the notebook shows the overall electron flow. With copper it runs in several steps.</p>"
+    },
+    {
+      "id": "q53",
+      "level": "advanced",
+      "questionText": "Select the reagents for this substitution on an aromatic ring:",
+      "product": {
+        "name": "N-Methyl-2,4-dinitroaniline",
+        "formula": "C7H7N3O4",
+        "imagePath": "assets/molecules/n-methyl-2-4-dinitroaniline.svg",
+        "textRepresentation": "C7H7N3O4"
+      },
+      "reagents": [
+        {
+          "id": "1-fluoro-2-4-dinitrobenzene",
+          "name": "1-Fluoro-2,4-dinitrobenzene",
+          "formula": "C6H3FN2O4",
+          "imagePath": "assets/molecules/1-fluoro-2-4-dinitrobenzene.svg",
+          "textRepresentation": "C6H3FN2O4"
+        },
+        {
+          "id": "methylamine",
+          "name": "Methylamine",
+          "formula": "CH3NH2",
+          "imagePath": "assets/molecules/methylamine.svg",
+          "textRepresentation": "CH3-NH2"
+        },
+        {
+          "id": "fluorobenzene",
+          "name": "Fluorobenzene",
+          "formula": "C6H5F",
+          "imagePath": "assets/molecules/fluorobenzene.svg",
+          "textRepresentation": "C6H5F"
+        },
+        {
+          "id": "nitrobenzene",
+          "name": "Nitrobenzene",
+          "formula": "C6H5NO2",
+          "imagePath": "assets/molecules/nitrobenzene.svg",
+          "textRepresentation": "C6H5NO2"
+        },
+        {
+          "id": "triethylamine",
+          "name": "Triethylamine",
+          "formula": "N(CH2CH3)3",
+          "imagePath": "assets/molecules/triethylamine.svg",
+          "textRepresentation": "Et3N"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        }
+      ],
+      "correctReagents": ["1-fluoro-2-4-dinitrobenzene", "methylamine"],
+      "reactionType": "Nucleophilic Aromatic Substitution",
+      "correctFeedback": "Correct! Methylamine adds to the carbon that holds F. The nitro groups hold the charge, then fluoride leaves.",
+      "incorrectFeedback": "Incorrect. The ring keeps both nitro groups and gained NH-CH3. Which leaving group was there before?",
+      "whereItMatters": "Frederick Sanger used this reagent to work out the sequence of insulin.",
+      "chemistryNotes": "<p><strong>SNAr</strong> is addition first, then elimination.</p><ul><li>It needs strong electron-withdrawing groups ortho or para to the leaving group</li><li>The addition is usually the slow step</li><li>Fluoride is the best leaving group here, because it speeds up the addition</li></ul><p><strong>Watch out:</strong> this is the reverse of the order in SN2, where fluoride hardly leaves at all.</p>"
+    },
+    {
+      "id": "q54",
+      "level": "advanced",
+      "questionText": "A paracetamol overdose makes a toxic quinone imine. Select it and the amino acid it binds:",
+      "product": {
+        "name": "3-(Cystein-S-yl)-paracetamol",
+        "formula": "C11H14N2O4S",
+        "imagePath": "assets/molecules/cysteinyl-paracetamol.svg",
+        "textRepresentation": "C11H14N2O4S"
+      },
+      "reagents": [
+        {
+          "id": "napqi",
+          "name": "NAPQI",
+          "formula": "C8H7NO2",
+          "imagePath": "assets/molecules/napqi.svg",
+          "textRepresentation": "C8H7NO2"
+        },
+        {
+          "id": "l-cysteine",
+          "name": "L-Cysteine",
+          "formula": "C3H7NO2S",
+          "imagePath": "assets/molecules/l-cysteine.svg",
+          "textRepresentation": "C3H7NO2S"
+        },
+        {
+          "id": "l-serine",
+          "name": "L-Serine",
+          "formula": "C3H7NO3",
+          "imagePath": "assets/molecules/l-serine.svg",
+          "textRepresentation": "C3H7NO3"
+        },
+        {
+          "id": "glycine",
+          "name": "Glycine",
+          "formula": "C2H5NO2",
+          "imagePath": "assets/molecules/glycine.svg",
+          "textRepresentation": "C2H5NO2"
+        },
+        {
+          "id": "paracetamol",
+          "name": "Paracetamol",
+          "formula": "C8H9NO2",
+          "imagePath": "assets/molecules/paracetamol.svg",
+          "textRepresentation": "C8H9NO2"
+        },
+        {
+          "id": "acetic-anhydride",
+          "name": "Acetic Anhydride",
+          "formula": "C4H6O3",
+          "imagePath": "assets/molecules/acetic-anhydride.svg",
+          "textRepresentation": "C4H6O3"
+        }
+      ],
+      "correctReagents": ["napqi", "l-cysteine"],
+      "reactionType": "Conjugate Addition",
+      "correctFeedback": "Correct! The thiol of cysteine adds to NAPQI. The same reaction with liver proteins damages the liver.",
+      "incorrectFeedback": "Incorrect. The product has a new C-S bond. Which amino acid contains sulfur?",
+      "whereItMatters": "This is paracetamol overdose: NAPQI binds liver proteins once glutathione runs out. Acetylcysteine is the antidote.",
+      "chemistryNotes": "<p><strong>NAPQI</strong> is formed from paracetamol by liver enzymes (cytochrome P450).</p><ul><li>It is a strong electrophile (a Michael acceptor)</li><li>Normally glutathione, which has a cysteine thiol, removes it</li><li>In an overdose glutathione runs out and NAPQI attacks liver proteins</li><li>Acetylcysteine helps the liver make more glutathione</li></ul><p><strong>Watch out:</strong> soft nucleophiles such as thiols react much faster here than OH or NH2 groups.</p>"
+    },
+    {
+      "id": "q55",
+      "level": "advanced",
+      "questionText": "Select the reagents for this Knoevenagel condensation (amine base as catalyst):",
+      "product": {
+        "name": "Diethyl Benzylidene-malonate",
+        "formula": "C19H17P",
+        "imagePath": "assets/molecules/diethyl-benzylidenemalonate.svg",
+        "textRepresentation": "C14H16O4"
+      },
+      "reagents": [
+        {
+          "id": "benzaldehyde",
+          "name": "Benzaldehyde",
+          "formula": "C7H6O",
+          "imagePath": "assets/molecules/benzaldehyde.svg",
+          "textRepresentation": "C6H5-CHO"
+        },
+        {
+          "id": "diethyl-malonate",
+          "name": "Diethyl Malonate",
+          "formula": "C7H12O4",
+          "imagePath": "assets/molecules/diethyl-malonate.svg",
+          "textRepresentation": "CH2(COOEt)2"
+        },
+        {
+          "id": "ethyl-acetate",
+          "name": "Ethyl Acetate",
+          "formula": "C4H8O2",
+          "imagePath": "assets/molecules/ethyl-acetate.svg",
+          "textRepresentation": "CH3-COO-CH2CH3"
+        },
+        {
+          "id": "triethylamine",
+          "name": "Triethylamine",
+          "formula": "N(CH2CH3)3",
+          "imagePath": "assets/molecules/triethylamine.svg",
+          "textRepresentation": "Et3N"
+        },
+        {
+          "id": "benzoic-acid",
+          "name": "Benzoic Acid",
+          "formula": "C7H6O2",
+          "imagePath": "assets/molecules/benzoic-acid.svg",
+          "textRepresentation": "C7H6O2"
+        },
+        {
+          "id": "ethanol",
+          "name": "Ethanol",
+          "formula": "C2H5OH",
+          "imagePath": "assets/molecules/ethanol.svg",
+          "textRepresentation": "HO-CH2CH3"
+        }
+      ],
+      "correctReagents": ["benzaldehyde", "diethyl-malonate"],
+      "reactionType": "Knoevenagel Condensation",
+      "correctFeedback": "Correct! The acidic CH2 of diethyl malonate adds to benzaldehyde, then water leaves.",
+      "incorrectFeedback": "Incorrect. The new C=C carries two ester groups. Which card has a CH2 between two esters?",
+      "whereItMatters": "The blood pressure drug nifedipine is built from a similar condensation.",
+      "chemistryNotes": "<p><strong>The Knoevenagel condensation</strong> is an aldol-type reaction with a very acidic CH2.</p><ul><li>Two C=O groups make the CH2 acidic (pKa about 13), so a weak base is enough</li><li>The anion adds to the aldehyde</li><li>Losing water gives a conjugated C=C</li></ul><p><strong>Watch out:</strong> ordinary esters are not acidic enough for such a weak base.</p>"
+    },
+    {
+      "id": "q56",
+      "level": "advanced",
+      "questionText": "Select the reagents for this cleavage (dimethyl sulfide is added at the end):",
+      "product": {
+        "name": "Acetone",
+        "formula": "C3H6O",
+        "imagePath": "assets/molecules/acetone.svg",
+        "textRepresentation": "CH3-CO-CH3"
+      },
+      "reagents": [
+        {
+          "id": "2-3-dimethylbut-2-ene",
+          "name": "2,3-Dimethylbut-2-ene",
+          "formula": "C6H12",
+          "imagePath": "assets/molecules/2-3-dimethylbut-2-ene.svg",
+          "textRepresentation": "C6H12"
+        },
+        {
+          "id": "ozone",
+          "name": "Ozone",
+          "formula": "O3",
+          "imagePath": "assets/molecules/ozone.svg",
+          "textRepresentation": "O3"
+        },
+        {
+          "id": "bromine",
+          "name": "Bromine",
+          "formula": "Br2",
+          "imagePath": "assets/molecules/bromine.svg",
+          "textRepresentation": "Br2"
+        },
+        {
+          "id": "hydrogen",
+          "name": "Hydrogen",
+          "formula": "H2",
+          "imagePath": "assets/molecules/hydrogen.svg",
+          "textRepresentation": "H2"
+        },
+        {
+          "id": "hydrochloric-acid",
+          "name": "Hydrochloric Acid",
+          "formula": "HCl",
+          "imagePath": "assets/molecules/hydrochloric-acid.svg",
+          "textRepresentation": "HCl"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        }
+      ],
+      "correctReagents": ["2-3-dimethylbut-2-ene", "ozone"],
+      "reactionType": "Ozonolysis",
+      "correctFeedback": "Correct! Ozone cuts the C=C, and each half becomes acetone.",
+      "incorrectFeedback": "Incorrect. One symmetrical alkene was cut into two identical ketones.",
+      "whereItMatters": "Ozone in the air attacks C=C bonds in rubber the same way and makes it crack.",
+      "chemistryNotes": "<p><strong>Ozonolysis</strong> cuts a C=C into two C=O groups.</p><ul><li>Ozone adds across the C=C, then the ring falls apart</li><li>The pieces join again as an ozonide</li><li>Dimethyl sulfide removes the extra oxygen, giving ketones or aldehydes</li></ul><p><strong>Watch out:</strong> with hydrogen peroxide instead of dimethyl sulfide, aldehydes become carboxylic acids. Ozonides can explode, so they are normally reduced straight away.</p>"
+    },
+    {
+      "id": "q57",
+      "level": "advanced",
+      "questionText": "Select the reagents for this Simmons-Smith reaction (zinc-copper couple):",
+      "product": {
+        "name": "Norcarane",
+        "formula": "C7H12",
+        "imagePath": "assets/molecules/norcarane.svg",
+        "textRepresentation": "C7H12"
+      },
+      "reagents": [
+        {
+          "id": "cyclohexene",
+          "name": "Cyclohexene",
+          "formula": "C6H10",
+          "imagePath": "assets/molecules/cyclohexene.svg",
+          "textRepresentation": "C6H10"
+        },
+        {
+          "id": "diiodomethane",
+          "name": "Diiodomethane",
+          "formula": "CH2I2",
+          "imagePath": "assets/molecules/diiodomethane.svg",
+          "textRepresentation": "CH2I2"
+        },
+        {
+          "id": "iodine",
+          "name": "Iodine",
+          "formula": "I2",
+          "imagePath": "assets/molecules/iodine.svg",
+          "textRepresentation": "I2"
+        },
+        {
+          "id": "methanol",
+          "name": "Methanol",
+          "formula": "CH3OH",
+          "imagePath": "assets/molecules/methanol.svg",
+          "textRepresentation": "HO-CH3"
+        },
+        {
+          "id": "cyclohexane",
+          "name": "Cyclohexane",
+          "formula": "C6H12",
+          "imagePath": "assets/molecules/cyclohexane.svg",
+          "textRepresentation": "C6H12"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "formula": "H2O",
+          "imagePath": "assets/molecules/water.svg",
+          "textRepresentation": "H2O"
+        }
+      ],
+      "correctReagents": ["cyclohexene", "diiodomethane"],
+      "reactionType": "Cyclopropanation",
+      "correctFeedback": "Correct! Zinc and CH2I2 make a carbenoid that adds one CH2 to the C=C in a single step.",
+      "incorrectFeedback": "Incorrect. One CH2 was added across the C=C. Which card can lose two iodines and leave CH2 behind?",
+      "whereItMatters": "Cyclopropanes stiffen a drug and slow down its breakdown. Montelukast has one.",
+      "chemistryNotes": "<p><strong>The Simmons-Smith reaction</strong> turns alkenes into cyclopropanes.</p><ul><li>Zinc goes into a C-I bond and gives ICH2ZnI</li><li>Both new C-C bonds form together, on the same face</li><li>A nearby OH group steers the zinc to its own side</li></ul><p><strong>Watch out:</strong> this is a carbenoid, not a free carbene, so it is much gentler.</p>"
+    },
+    {
+      "id": "q58",
+      "level": "advanced",
+      "questionText": "Select the reagents for this Paal-Knorr synthesis:",
+      "product": {
+        "name": "2,5-Dimethylpyrrole",
+        "formula": "C6H9N",
+        "imagePath": "assets/molecules/2-5-dimethylpyrrole.svg",
+        "textRepresentation": "C6H9N"
+      },
+      "reagents": [
+        {
+          "id": "hexane-2-5-dione",
+          "name": "Hexane-2,5-dione",
+          "formula": "C6H10O2",
+          "imagePath": "assets/molecules/hexane-2-5-dione.svg",
+          "textRepresentation": "C6H10O2"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "methylamine",
+          "name": "Methylamine",
+          "formula": "CH3NH2",
+          "imagePath": "assets/molecules/methylamine.svg",
+          "textRepresentation": "CH3-NH2"
+        },
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        },
+        {
+          "id": "triethylamine",
+          "name": "Triethylamine",
+          "formula": "N(CH2CH3)3",
+          "imagePath": "assets/molecules/triethylamine.svg",
+          "textRepresentation": "Et3N"
+        },
+        {
+          "id": "hydrazine",
+          "name": "Hydrazine",
+          "formula": "N2H4",
+          "imagePath": "assets/molecules/hydrazine.svg",
+          "textRepresentation": "N2H4"
+        }
+      ],
+      "correctReagents": ["hexane-2-5-dione", "ammonia"],
+      "reactionType": "Paal-Knorr Synthesis",
+      "correctFeedback": "Correct! Ammonia joins both ketones of the 1,4-diketone, and losing two waters gives the aromatic pyrrole.",
+      "incorrectFeedback": "Incorrect. The five-membered ring has an N-H. Which card brings just one nitrogen, with no carbon attached?",
+      "whereItMatters": "Atorvastatin, a widely used cholesterol drug, has a pyrrole made this way.",
+      "chemistryNotes": "<p><strong>The Paal-Knorr synthesis</strong> makes pyrroles from 1,4-diketones.</p><ul><li>Nitrogen attacks one C=O, then the other</li><li>Losing two waters makes the ring aromatic</li><li>Primary amines give pyrroles with a group on nitrogen</li></ul><p><strong>Watch out:</strong> with acid and no amine, the same diketone gives a furan.</p>"
+    },
+    {
+      "id": "q59",
+      "level": "advanced",
+      "questionText": "Select the reagents for this Fischer indole synthesis (acid and heat):",
+      "product": {
+        "name": "2-Methylindole",
+        "formula": "C9H9N",
+        "imagePath": "assets/molecules/2-methylindole.svg",
+        "textRepresentation": "C9H9N"
+      },
+      "reagents": [
+        {
+          "id": "phenylhydrazine",
+          "name": "Phenylhydrazine",
+          "formula": "C6H8N2",
+          "imagePath": "assets/molecules/phenylhydrazine.svg",
+          "textRepresentation": "C6H8N2"
+        },
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        },
+        {
+          "id": "aniline",
+          "name": "Aniline",
+          "formula": "C6H7N",
+          "imagePath": "assets/molecules/aniline.svg",
+          "textRepresentation": "C6H7N"
+        },
+        {
+          "id": "acetaldehyde",
+          "name": "Acetaldehyde",
+          "formula": "C2H4O",
+          "imagePath": "assets/molecules/acetaldehyde.svg",
+          "textRepresentation": "CH3-CHO"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "benzene",
+          "name": "Benzene",
+          "formula": "C6H6",
+          "imagePath": "assets/molecules/benzene.svg",
+          "textRepresentation": "C6H6"
+        }
+      ],
+      "correctReagents": ["phenylhydrazine", "acetone"],
+      "reactionType": "Fischer Indole Synthesis",
+      "correctFeedback": "Correct! The hydrazone of acetone rearranges, closes the ring and loses ammonia.",
+      "incorrectFeedback": "Incorrect. One nitrogen is lost as ammonia, so the starting material has two. The ketone brings the methyl group.",
+      "whereItMatters": "Serotonin, tryptophan and the triptan migraine drugs all contain an indole.",
+      "chemistryNotes": "<p><strong>The Fischer indole synthesis</strong> makes indoles from arylhydrazines and ketones.</p><ul><li>A hydrazone forms and shifts to its ene-hydrazine form</li><li>A [3,3] shift makes the C-C bond and breaks N-N</li><li>The ring closes and ammonia leaves</li></ul><p><strong>Watch out:</strong> the nitrogen that stays is the one attached to the ring.</p>"
+    },
+    {
+      "id": "q60",
+      "level": "advanced",
+      "questionText": "Select the reagents that open this strained ring, as in penicillin (then neutralized):",
+      "product": {
+        "name": "Methyl 3-Amino-propanoate",
+        "formula": "C4H9NO2",
+        "imagePath": "assets/molecules/methyl-3-aminopropanoate.svg",
+        "textRepresentation": "C4H9NO2"
+      },
+      "reagents": [
+        {
+          "id": "2-azetidinone",
+          "name": "2-Azetidinone",
+          "formula": "C3H5NO",
+          "imagePath": "assets/molecules/2-azetidinone.svg",
+          "textRepresentation": "C3H5NO"
+        },
+        {
+          "id": "sodium-methoxide",
+          "name": "Sodium Methoxide",
+          "formula": "CH3ONa",
+          "imagePath": "assets/molecules/sodium-methoxide.svg",
+          "textRepresentation": "CH3O-Na+"
+        },
+        {
+          "id": "2-pyrrolidinone",
+          "name": "2-Pyrrolidinone",
+          "formula": "C4H7NO",
+          "imagePath": "assets/molecules/2-pyrrolidinone.svg",
+          "textRepresentation": "C4H7NO"
+        },
+        {
+          "id": "ammonia",
+          "name": "Ammonia",
+          "formula": "NH3",
+          "imagePath": "assets/molecules/ammonia.svg",
+          "textRepresentation": "NH3"
+        },
+        {
+          "id": "sodium-chloride",
+          "name": "Sodium Chloride",
+          "formula": "NaCl",
+          "imagePath": "assets/molecules/sodium-chloride.svg",
+          "textRepresentation": "NaCl"
+        },
+        {
+          "id": "acetone",
+          "name": "Acetone",
+          "formula": "C3H6O",
+          "imagePath": "assets/molecules/acetone.svg",
+          "textRepresentation": "CH3-CO-CH3"
+        }
+      ],
+      "correctReagents": ["2-azetidinone", "sodium-methoxide"],
+      "reactionType": "Beta-Lactam Opening",
+      "correctFeedback": "Correct! Methoxide attacks the C=O, and ring strain drives the C-N bond open.",
+      "incorrectFeedback": "Incorrect. The product has three carbons between nitrogen and the ester oxygen. Count the atoms in each ring.",
+      "whereItMatters": "Penicillin works like this: a bacterial enzyme opens the strained ring and gets stuck to it.",
+      "chemistryNotes": "<p><strong>Beta-lactams</strong> are four-membered cyclic amides.</p><ul><li>The 90° angles are strained, so the ring opens easily</li><li>Normal amides, and the five-membered lactam, resist this</li><li>In penicillin a serine OH of a bacterial enzyme is the nucleophile</li></ul><p><strong>Watch out:</strong> bacteria fight back with beta-lactamases, enzymes that open the ring first.</p>"
     }
   ]
 }

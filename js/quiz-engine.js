@@ -16,10 +16,12 @@ const QuizEngine = (() => {
     const QUESTIONS_PER_SESSION = 5;
     
     /**
-     * Load questions from the JSON file
+     * Load a round of questions from the JSON file
+     * @param {string} [level] - Only use questions of this level
+     * @param {Array} [solved] - Ids solved before, oldest first. Unsolved questions come up first, then the oldest.
      * @returns {Promise} A promise that resolves when questions are loaded
      */
-    const loadQuestions = async () => {
+    const loadQuestions = async (level, solved = []) => {
         try {
             const response = await fetch('data/questions.json');
             
@@ -28,15 +30,18 @@ const QuizEngine = (() => {
             }
             
             let data = await response.json();
-            let allQuestions = data.questions;
+            let allQuestions = level ? data.questions.filter(question => question.level === level) : data.questions;
             
             // Shuffle all questions first
             shuffleQuestions(allQuestions);
+            allQuestions.sort((a, b) => solved.indexOf(a.id) - solved.indexOf(b.id));
             
             // Limit to QUESTIONS_PER_SESSION (or use all if fewer are available)
             if (allQuestions.length > QUESTIONS_PER_SESSION) {
                 allQuestions = allQuestions.slice(0, QUESTIONS_PER_SESSION);
             }
+            
+            shuffleQuestions(allQuestions);
             
             // Shuffle each question's cards so the answer isn't given away by position
             allQuestions.forEach(question => shuffleQuestions(question.reagents));
@@ -116,6 +121,14 @@ const QuizEngine = (() => {
     };
     
     /**
+     * Get all questions of this round
+     * @returns {Array} The question objects
+     */
+    const getQuestions = () => {
+        return questions;
+    };
+    
+    /**
      * Get the index of the current question (starts at 0)
      * @returns {number} The index
      */
@@ -146,6 +159,7 @@ const QuizEngine = (() => {
         checkAnswer,
         nextQuestion,
         getCurrentQuestion,
+        getQuestions,
         getCurrentQuestionNumber,
         getTotalQuestions,
         getScore

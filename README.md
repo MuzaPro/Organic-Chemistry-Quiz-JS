@@ -10,14 +10,13 @@ An interactive educational web application designed to help students learn organ
 ## Features
 
 - **Interactive Drag-and-Drop Interface**: Easily move reagents to complete reaction mechanisms
-- **Multiple Reaction Types**: Practice various organic chemistry reactions including:
-  - SN1/SN2 Substitution Reactions
-  - E1/E2 Elimination Reactions
-  - Williamson Ether Synthesis
-  - Esterification
-  - Grignard Reactions
-- **Lab Notebook**: Hand-drawn mechanisms with electron-pushing arrows, plus written notes, for every reaction
-- **Progress Tracking**: Monitor your learning with scoring and progress indicators
+- **60 Reactions in Three Levels**:
+  - Starter (first course, pre-med): substitution, elimination, additions to alkenes, acids and bases, esters, aspirin
+  - Core (second course, medicine, pharmacy): carbonyl chemistry, aromatic substitution, oxidation and reduction, sugars, disulfides, paracetamol
+  - Advanced (chemistry majors and grads): name reactions, palladium coupling, click chemistry, heterocycles, how penicillin works
+- **Lab Notebook**: Hand-drawn mechanisms with electron-pushing arrows, written notes, and where the reaction matters in medicine, biology or industry
+- **Round Review**: Every round ends with its five reactions, each one opening its notebook page
+- **Progress Tracking**: See how much of each level you have solved. Unsolved reactions come up first
 - **Mobile-Friendly Design**: Learn on any device with touch support
 - **Audio Feedback**: Sound effects enhance the learning experience
 
@@ -80,18 +79,21 @@ To add new questions to the quiz, edit the `data/questions.json` file:
 
 1. Each question requires:
    - Unique `id`
+   - Level: `starter`, `core` or `advanced`
    - Question text
    - Product information (what is being synthesized)
    - List of available reagents
    - Correct reagent combination
    - Reaction type
    - Feedback messages
+   - Where the reaction matters in real life
    - Chemistry notes
 
 2. Example question format:
    ```json
    {
      "id": "q6",
+     "level": "core",
      "questionText": "Complete this reaction to form...",
      "product": {
        "name": "Product Name",
@@ -106,6 +108,7 @@ To add new questions to the quiz, edit the `data/questions.json` file:
      "reactionType": "Reaction Type",
      "correctFeedback": "Correct answer feedback",
      "incorrectFeedback": "Incorrect answer feedback",
+     "whereItMatters": "One sentence from medicine, biology or industry",
      "chemistryNotes": "Detailed notes about the reaction"
    }
    ```
@@ -131,7 +134,7 @@ To add new questions to the quiz, edit the `data/questions.json` file:
 The application supports touch interactions on mobile devices:
 - Drag molecules with touch gestures
 - Tap to place or remove molecules
-- Responsive design adapts to different screen sizes
+- On vertical phones the quiz fits one screen, and the lab notes become a pad with a coil on top: swipe to flip the pages
 - Optimized for both portrait and landscape orientations
 
 ## Customization
@@ -192,4 +195,4 @@ Developed with ❤️ for chemistry students
 
 ### Quiz Behavior
 
-The quiz displays 5 random questions per session, chosen from the full question bank. This provides a varied learning experience and encourages repeat plays. If fewer than 5 questions are available in the question bank, all questions will be displayed.
+The quiz shows 5 questions per round, all from the chosen level. Questions the player hasn't solved yet come first, then the ones solved longest ago. The level and the solved questions are remembered in the player's own browser and never sent anywhere.

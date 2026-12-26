@@ -31,6 +31,7 @@ Each question object must include the following fields:
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | String | Unique identifier for the question (e.g., "q6") |
+| `level` | String | `starter`, `core` or `advanced`. Each level has 20 questions |
 | `questionText` | String | The displayed question prompt |
 | `product` | Object | Details of the reaction product (see below) |
 | `reagents` | Array | List of available reagent options (see below) |
@@ -38,6 +39,7 @@ Each question object must include the following fields:
 | `reactionType` | String | Classification of the reaction type |
 | `correctFeedback` | String | Message displayed for correct answers |
 | `incorrectFeedback` | String | Message displayed for incorrect answers |
+| `whereItMatters` | String | One or two short sentences: where the reaction turns up in medicine, biology or industry |
 | `chemistryNotes` | String | Educational notes about the reaction (supports HTML) |
 
 ### Answers
@@ -66,6 +68,7 @@ For reagents, an additional `id` field is required, which must be unique and use
 ```json
 {
   "id": "q6",
+  "level": "core",
   "questionText": "Select the two carbonyl compounds that combine in this base-catalyzed aldol condensation:",
   "product": {
     "name": "4-Phenyl-3-buten-2-one",
@@ -94,6 +97,7 @@ For reagents, an additional `id` field is required, which must be unique and use
   "reactionType": "Aldol Condensation",
   "correctFeedback": "Correct! This is an aldol condensation where benzaldehyde reacts with acetone under basic conditions (NaOH) to form 4-phenyl-3-buten-2-one, also known as benzalacetone.",
   "incorrectFeedback": "Incorrect. Look for the two starting materials, not the catalyst: a ketone that can form an enolate, and an aldehyde with no α-hydrogen for the enolate to attack.",
+  "whereItMatters": "Glycolysis runs this in reverse: aldolase splits a sugar with a retro-aldol.",
   "chemistryNotes": "<p>The <strong>Aldol Condensation</strong> is a powerful C-C bond-forming reaction:</p><ul><li>It occurs between two carbonyl compounds, at least one of which has an α-hydrogen</li><li>Base deprotonates the α-carbon to form an enolate</li><li>The enolate acts as a nucleophile and attacks the carbonyl carbon of the other molecule</li><li>Dehydration occurs to form an α,β-unsaturated carbonyl compound</li></ul>"
 }
 ```

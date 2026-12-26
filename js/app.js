@@ -18,10 +18,37 @@ const middle = (element) => {
     return [r.left + r.width / 2, r.top + r.height / 2];
 };
 
+/* ---------- Level and progress, remembered on this device ---------- */
+
+const LEVEL_SIZE = 20;
+const recall = (key, fallback) => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+};
+const remember = (key, value) => {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private window: play on without it */ }
+};
+
+let level = recall('quiz-level', 'starter');
+let solvedIds = recall('quiz-solved', {});   // question ids per level, last solved at the end
+
+const showLevels = () => {
+    document.querySelectorAll('#levels input').forEach(input => {
+        input.checked = input.value === level;
+        const count = (solvedIds[input.value] || []).length;
+        input.parentElement.querySelector('i').textContent = `${count} of ${LEVEL_SIZE} solved`;
+        input.parentElement.style.setProperty('--done', count / LEVEL_SIZE);
+    });
+};
+
+const rememberSolved = ({ id }) => {
+    solvedIds[level] = [...(solvedIds[level] || []).filter(other => other !== id), id];
+    remember('quiz-solved', solvedIds);
+};
+
 /* ---------- Molecules ---------- */
 
 const ATOM_COLORS = {
-    '#000000': 'currentColor', '#FF0000': 'var(--m-o)', '#0000FF': 'var(--m-n)', '#00CC00': 'var(--m-cl)',
+    '#000000': 'currentColor', '#FF0000': 'var(--m-o)', '#0000FF': 'var(--m-n)', '#00CC00': 'var(--m-cl)', '#33CCCC': 'var(--m-cl)',
     '#7F4C19': 'var(--m-br)', '#FF7F00': 'var(--m-p)', '#CCCC00': 'var(--m-s)', '#A01EEF': 'var(--m-i)'
 };
 const moleculeCache = new Map();
@@ -35,6 +62,13 @@ const loadMolecule = (path) => {
             const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
             [...svg.children].filter(child => child.localName === 'rect').forEach(rect => rect.remove());
             svg.setAttribute('aria-hidden', 'true');
+            // Crop to the molecule, so wide ones can use the full width of a card. Small ones are not blown up.
+            document.body.append(svg);
+            const { x, y, width, height } = svg.getBBox();
+            svg.remove();
+            const w = Math.max(width + 4, 90);
+            const h = Math.max(height + 4, 62);
+            svg.setAttribute('viewBox', `${x + (width - w) / 2} ${y + (height - h) / 2} ${w} ${h}`);
             return svg;
         }).catch(error => {
             console.error(error);
@@ -53,7 +87,7 @@ const drawMolecule = async (molecule, parent) => {
     const name = document.createElement('div');
     name.className = 'name';
     // Let very long names break between their parts, with a hyphen
-    name.textContent = molecule.name.replace(/(cyclohexyl|phenyl|cyclo(?=penta))(?=[a-z])/gi, '$1\u00AD');
+    name.textContent = molecule.name.replace(/(cyclohexyl|phenyl|cyclo(?=penta|hex)|bromo|chloro|fluoro|iodo|aceto|nitro|methyl(?=am|ind|prop)|ethyl(?=benz)|acet(?=al|am)|norbor|phen(?=ox)|ammonium|benzylidene|capro|paraceta|mandelo|pentane|dioxo|azo|phthal|octa|tri(?=azole)|carboxyl|butyl|benzyl|norcar|hydroxy|pyrro)(?=[a-z])/gi, '$1\u00AD');
     parent.replaceChildren(picture, name);
 };
 
@@ -192,6 +226,7 @@ const runFlow = (keyframes, duration) => flow.animate(keyframes, { duration, fil
 const reactionWorks = async (feedback) => {
     solved = true;
     results[QuizEngine.getCurrentQuestionNumber()] = true;
+    rememberSolved(QuizEngine.getCurrentQuestion());
     const time = Effects.calm ? 0 : 1;
     
     AudioManager.play('charge');
@@ -262,13 +297,112 @@ const showWrittenNotes = (show) => {
     $('notes-more').setAttribute('aria-expanded', show);
 };
 
-const openNotebook = () => {
-    const question = QuizEngine.getCurrentQuestion();
+/* On phones the notebook is a pad with a coil on top: one sheet per step, then the
+   result, then the written notes. Sheets flip up over the coil. */
+
+const onPhone = matchMedia('(max-width: 760px)');
+const book = document.querySelector('.book');
+let sheets = [];    // 'step', 'summary' or 'words'
+let sheet = 0;
+
+const drawCoil = () => {
+    const width = $('coil').clientWidth;
+    const count = Math.floor((width - 26) / 22);
+    const first = (width - (count - 1) * 22) / 2;
+    const wire = (path, x) => [['#14171a', 5], ['#5d666f', 3.6], ['#aab4bd', 2, -.5], ['#ffffff', .9, -.9]]
+        .map(([color, thick, shift = 0]) => `<path d="${path}" transform="translate(${x + shift} 0)" stroke="${color}" stroke-width="${thick}"/>`).join('');
+    let holes = '';
+    let back = '';
+    let front = '';
+    for (let i = 0; i < count; i++) {
+        const x = first + i * 22;
+        holes += `<ellipse cx="${x}" cy="38" rx="4.6" ry="5.2" fill="#fff"/><ellipse cx="${x}" cy="37" rx="4.6" ry="5.2" fill="#23282d"/>
+            <path d="M${x + 1} 38C${x - 3} 34 ${x - 3} 30 ${x - 1} 25" stroke="#22344f" stroke-width="5" opacity=".2" transform="translate(4 3)"/>`;
+        // Far side of the loop, in shade, running down behind the pad
+        back += `<path d="M${x + 3} 5C${x + 10} 6 ${x + 12} 14 ${x + 12} 24" stroke="#14171a" stroke-width="4.4"/><path d="M${x + 3} 5C${x + 10} 6 ${x + 12} 14 ${x + 12} 24" stroke="#48515a" stroke-width="2.4"/>`;
+        front += wire('M0 38C-6 30 -8 5 3 5', x);
+    }
+    $('coil').innerHTML = `<g fill="none" stroke-linecap="round">${back}${holes}${front}</g>`;
+};
+
+const showSheet = () => {
+    const kind = sheets[sheet];
+    book.dataset.sheet = kind;
+    book.querySelectorAll('.step').forEach((step, i) => step.classList.toggle('current', kind === 'step' && i === sheet));
+    book.scrollTop = 0;
+    
+    // Crop the drawing to what is in it, so it fills the page
+    const svg = book.querySelector('.step.current svg');
+    if (svg) {
+        svg.style.setProperty('--base', 0);
+        const { x, y, width, height } = svg.getBBox();
+        const w = Math.max(width + 14, 235);
+        svg.setAttribute('viewBox', `${x + (width - w) / 2} ${y - 7} ${w} ${height + 14}`);
+    }
+    $('pad-dots').innerHTML = sheets.map((_, i) => `<i${i === sheet ? ' class="on"' : ''}></i>`).join('');
+    $('pad-dots').setAttribute('aria-label', `Page ${sheet + 1} of ${sheets.length}`);
+    $('pad-back').disabled = sheet === 0;
+    $('pad-next').textContent = sheet === sheets.length - 1 ? 'Done' : sheets[sheet + 1] === 'words' ? 'Read more' : 'Next';
+};
+
+const flip = (direction) => {
+    const goal = sheet + direction;
+    if (goal < 0) return;
+    if (goal >= sheets.length) return $('notes').close();
+    document.querySelectorAll('.book.old').forEach(old => old.remove());
+    const old = book.cloneNode(true);
+    old.classList.add('old');
+    old.setAttribute('aria-hidden', 'true');
+    book.after(old);
+    old.scrollTop = book.scrollTop;
+    sheet = goal;
+    showSheet();
+    AudioManager.play('lift');
+    
+    // Forward: the old sheet lifts off. Back: the earlier sheet drops down again.
+    old.style.zIndex = direction > 0 ? 2 : 0;
+    const flat = { transform: 'perspective(1100px) rotateX(0deg)', filter: 'brightness(1)' };
+    const up = { transform: 'perspective(1100px) rotateX(96deg)', filter: 'brightness(.72)' };
+    Effects.animate(direction > 0 ? old : book, direction > 0 ? [flat, up] : [up, flat],
+        { duration: 460, easing: direction > 0 ? 'cubic-bezier(.45,.05,.75,.6)' : 'cubic-bezier(.2,.6,.35,1)', fill: direction > 0 ? 'forwards' : 'none' });
+    setTimeout(() => old.remove(), Effects.calm ? 0 : 450);
+};
+
+const setupPad = () => {
+    let from = null;
+    book.addEventListener('pointerdown', (event) => { from = onPhone.matches ? [event.clientX, event.clientY] : null; });
+    book.addEventListener('pointerup', (event) => {
+        if (!from) return;
+        const dx = event.clientX - from[0];
+        const dy = event.clientY - from[1];
+        from = null;
+        const scrolls = book.scrollHeight > book.clientHeight + 1;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) flip(dx < 0 ? 1 : -1);
+        else if (!scrolls && Math.abs(dy) > 40) flip(dy < 0 ? 1 : -1);
+        else if (Math.hypot(dx, dy) < 8) {
+            const svg = event.target.closest('.step')?.querySelector('svg');
+            if (svg) svg.replaceWith(svg.cloneNode(true));
+        }
+    });
+    book.addEventListener('pointercancel', () => { from = null; });
+    $('pad-next').addEventListener('click', () => flip(1));
+    $('pad-back').addEventListener('click', () => flip(-1));
+    $('pad-close').addEventListener('click', () => $('notes').close());
+    onPhone.addEventListener('change', () => {
+        if (!$('notes').open) return;
+        if (onPhone.matches) { showSheet(); drawCoil(); }
+    });
+};
+
+const openNotebook = (question) => {
     const page = Mechanisms.get(question.id);
     $('notes-content').innerHTML = question.chemistryNotes;
+    $('note-words').innerHTML = question.chemistryNotes;
+    sheets = [...(page ? [...page.steps.map(() => 'step'), 'summary'] : []), 'words'];
+    sheet = 0;
     
     // A question without a drawing yet still has its written notes
-    document.querySelector('.book').hidden = !page;
+    book.hidden = !page && !onPhone.matches;
     $('notes-replay').hidden = !page;
     $('notes-more').hidden = !page;
     showWrittenNotes(!page);
@@ -289,11 +423,16 @@ const openNotebook = () => {
         $('steps-right').innerHTML = steps.slice(half).join('');
         $('note-gives').innerHTML = html(page.gives);
         $('note-tip').innerHTML = html(page.tip);
+        $('note-use').textContent = question.whereItMatters;
     }
     AudioManager.play('lift');
     $('notes').showModal();
     $('notes').scrollTop = 0;
-    if (page && matchMedia('(min-width: 761px)').matches) {
+    if (onPhone.matches) {
+        showSheet();
+        drawCoil();
+        $('pad-next').focus({ preventScroll: true });
+    } else if (page) {
         Effects.animate(document.querySelector('.page.left'), [{ transform: 'rotateY(105deg)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' });
     }
 };
@@ -310,7 +449,7 @@ const enter = (element) => {
 const startQuiz = async () => {
     busy = true;
     try {
-        await QuizEngine.loadQuestions();
+        await QuizEngine.loadQuestions(level, solvedIds[level]);
     } catch (error) {
         document.querySelector('#intro p').textContent = "The questions didn't load. Check your connection and reload the page.";
         $('start-slider').style.setProperty('--at', 0);
@@ -322,6 +461,28 @@ const startQuiz = async () => {
     $('results').hidden = true;
     enter($('console'));
     await showQuestion();
+};
+
+// The round's reactions, each opening its notebook page
+const showReview = () => {
+    $('review').replaceChildren(...QuizEngine.getQuestions().map((question, i) => {
+        const row = document.createElement('button');
+        row.className = results[i] ? 'solved' : 'missed';
+        row.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${results[i] ? 'M5 13l5 5 9-11' : 'M7 7l10 10M17 7L7 17'}"/></svg><b></b><span>${results[i] ? 'solved' : 'missed'}</span>`;
+        row.querySelector('b').textContent = Mechanisms.get(question.id)?.name || question.reactionType;
+        row.addEventListener('click', () => openNotebook(question));
+        const item = document.createElement('li');
+        item.append(row);
+        return item;
+    }));
+};
+
+const chooseLevel = () => {
+    $('results').hidden = true;
+    showLevels();
+    resetSlider();
+    enter($('intro'));
+    document.querySelector('#levels input:checked').focus({ preventScroll: true });
 };
 
 const showResults = async () => {
@@ -337,7 +498,8 @@ const showResults = async () => {
         share === 1 ? 'Every reaction worked. Perfect run!' :
         share >= .8 ? 'Excellent. Only one got away.' :
         share >= .5 ? 'Good work. Another round will sharpen it.' :
-        'A tough set. The notes help, so try them next round.';
+        'A tough set. Read the notes below, then try again.';
+    showReview();
     enter($('results'));
     $('result-text').focus({ preventScroll: true });
     
@@ -358,6 +520,8 @@ const showResults = async () => {
 };
 
 /* ---------- Slide to start ---------- */
+
+let resetSlider;
 
 const setupSlider = () => {
     const slider = $('start-slider');
@@ -392,12 +556,14 @@ const setupSlider = () => {
         Effects.animate($('intro'), [{ scale: 1, opacity: 1 }, { scale: 1.06, opacity: 0 }], { duration: 300, delay: 180, fill: 'forwards' });
         await sleep(Effects.calm ? 0 : 480);
         startQuiz().then(() => {
-            if (!$('intro').hidden) {
-                $('intro').getAnimations().forEach(animation => animation.cancel());
-                started = false;
-                set(0);
-            }
+            if (!$('intro').hidden) resetSlider();
         });
+    };
+    
+    resetSlider = () => {
+        $('intro').getAnimations().forEach(animation => animation.cancel());
+        started = false;
+        set(0);
     };
     
     knob.addEventListener('pointerdown', (event) => {
@@ -408,7 +574,7 @@ const setupSlider = () => {
     knob.addEventListener('pointermove', (event) => {
         if (grab === null || started) return;
         if (Math.abs(event.clientX - grab) > 4) dragged = true;
-        set((event.clientX - grab) / (slider.clientWidth - 72));
+        set((event.clientX - grab) / (slider.clientWidth - knob.offsetWidth - 16));
     });
     knob.addEventListener('lostpointercapture', () => {
         if (grab === null) return;
@@ -424,6 +590,9 @@ AudioManager.initialize();
 ThemeManager.initialize();
 Effects.initialize();
 setupSlider();
+setupPad();
+if (!document.querySelector(`#levels input[value="${level}"]`)) level = 'starter';
+showLevels();
 
 DragDrop.initialize({
     wells,
@@ -437,9 +606,15 @@ DragDrop.initialize({
 $('main-btn').addEventListener('click', () => solved ? goToNext() : checkAnswer());
 $('skip-btn').addEventListener('click', goToNext);
 $('again-btn').addEventListener('click', startQuiz);
-$('notes-btn').addEventListener('click', openNotebook);
+$('level-btn').addEventListener('click', chooseLevel);
+$('levels').addEventListener('change', (event) => {
+    level = event.target.value;
+    remember('quiz-level', level);
+    AudioManager.play('tick', 4);
+});
+$('notes-btn').addEventListener('click', () => openNotebook(QuizEngine.getCurrentQuestion()));
 $('notes-close').addEventListener('click', () => $('notes').close());
-$('notes').addEventListener('click', (event) => { if (event.target === $('notes')) $('notes').close(); });
+$('notes').addEventListener('click', (event) => { if (event.target === $('notes') && !onPhone.matches) $('notes').close(); });
 $('notes-replay').addEventListener('click', () => {
     // Restarting the drawings restarts their arrow animations
     document.querySelectorAll('.step svg').forEach(svg => { svg.replaceWith(svg.cloneNode(true)); });
