@@ -289,15 +289,26 @@ h1 .small { font-size: clamp(20px, 5vw, 34px); font-weight: 700; color: var(--ho
 .plus::before, .plus::after { content: ""; position: absolute; inset: 10px 0; border-radius: 3px; background: var(--ink); }
 .plus::after { rotate: 90deg; }
 
-.channel { flex: 1; min-width: 40px; max-width: 190px; display: flex; align-items: center; --fill: 0; }
-.groove { flex: 1; height: 18px; border-radius: 9px; box-shadow: var(--press-s); overflow: hidden; }
-.flow {
-    height: 100%; border-radius: 9px;
-    background: linear-gradient(90deg, var(--hot-hi), var(--hot) 70%, #fff2e0);
-    transform: translateX(-101%);
+/* The reaction arrow: one solid shape, as in a textbook. The energy runs through it */
+.channel {
+    --thick: 5px; --head: 24px; --high: 26px;
+    flex: 1; align-self: stretch; min-width: 40px; max-width: 220px;
+    display: grid; grid-template: 1fr auto 1fr / minmax(0, 1fr); gap: 7px;
+    text-align: center;
 }
-.channel svg { width: 34px; margin-left: -8px; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s; }
-.channel.hot svg { stroke: var(--hot); }
+.shaft { transition: filter .15s; }
+.channel.hot .shaft { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--hot) 75%, transparent)); }
+.shaft > div {
+    height: var(--high); overflow: hidden; background: var(--ink);
+    clip-path: polygon(
+        0 calc(50% - var(--thick) / 2), calc(100% - var(--head) * .78) calc(50% - var(--thick) / 2), calc(100% - var(--head)) 0,
+        100% 50%,
+        calc(100% - var(--head)) 100%, calc(100% - var(--head) * .78) calc(50% + var(--thick) / 2), 0 calc(50% + var(--thick) / 2));
+}
+.flow { height: 100%; background: linear-gradient(90deg, var(--hot-hi), var(--hot) 60%); transform: translateX(-101%); }
+.condition { font-size: 17px; line-height: 1.2; font-weight: 500; text-wrap: balance; }
+.condition:first-child { align-self: end; }
+.condition sub, .condition sup { font-size: .72em; line-height: 0; }
 
 .pic { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; pointer-events: none; }
 .pic svg { width: 100%; height: 100%; min-height: 0; display: block; overflow: visible; }
@@ -534,19 +545,19 @@ dialog.single[open] { grid-template-columns: minmax(0, 680px); }
     #second-go { position: absolute; top: 25px; left: 80px; }
     .feedback { position: absolute; top: 68px; left: 14px; right: 14px; height: 76px; min-height: 0; font-size: 15px; line-height: 1.25; }
     .console:has(.feedback:not(:empty)) #question-text { visibility: hidden; }
-    .screen { padding: 12px 9px; border-radius: 22px; }
-    .reaction { gap: 5px; margin: 0; }
-    .well, .product { width: 28.5%; }
+    .screen { padding: 12px 7px; border-radius: 22px; }
+    .reaction { gap: 3px; margin: 0; }
+    .well, .product { width: 23.5%; }
     .well { height: clamp(92px, 17svh, 132px); border-radius: 18px; }
     .well::before { border-radius: 22px; }
     .well .key { inset: 5px; }
-    .plus { width: 12px; height: 12px; }
-    .plus::before, .plus::after { inset: 4.5px 0; }
+    .plus { width: 10px; height: 10px; }
+    .plus::before, .plus::after { inset: 3.5px 0; }
     .product .well { width: 100%; }
     #product { padding: 7px 5px; }
-    .channel { min-width: 22px; }
-    .groove { height: 10px; }
-    .channel svg { width: 18px; margin-left: -6px; }
+    .channel { --thick: 4px; --head: 16px; --high: 18px; min-width: 0; gap: 3px; padding: 0 2px; }
+    .condition { font-size: 12.5px; line-height: 1.25; }
+    .well .name, .product .name { font-size: 11px; line-height: 1; }
     .name { font-size: 12.5px; line-height: 1.05; }
     .tray { grid-template: 1fr 1fr / repeat(3, 1fr); gap: 10px; min-height: 0; }
     .socket { height: auto; max-height: 200px; min-height: 0; border-radius: 18px; }

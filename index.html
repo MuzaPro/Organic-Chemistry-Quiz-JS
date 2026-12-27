@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Jost:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
-    <link rel="stylesheet" href="css/styles.css?v=5">
+    <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
     <canvas id="wall" aria-hidden="true"></canvas>
@@ -69,9 +69,11 @@
                     <div class="well" data-zone="0"></div>
                     <span class="plus" aria-hidden="true"></span>
                     <div class="well" data-zone="1"></div>
-                    <div class="channel" aria-hidden="true">
-                        <div class="groove"><div class="flow"></div></div>
-                        <svg viewBox="0 0 24 24"><path d="M7 4l9 8-9 8"/></svg>
+                    <!-- The reaction arrow, with the conditions above and below it -->
+                    <div class="channel">
+                        <span class="condition" id="over-arrow"></span>
+                        <div class="shaft" aria-hidden="true"><div><div class="flow"></div></div></div>
+                        <span class="condition" id="under-arrow"></span>
                     </div>
                     <div class="product">
                         <div class="well" id="product"></div>
@@ -184,13 +186,13 @@
         <filter id="hand"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
     </svg>
 
-    <script src="js/theme-manager.js?v=5"></script>
-    <script src="js/audio.js?v=5"></script>
-    <script src="js/effects.js?v=5"></script>
-    <script src="js/drag-drop.js?v=5"></script>
-    <script src="js/quiz-engine.js?v=5"></script>
-    <script src="js/mechanisms.js?v=5"></script>
-    <script src="js/electrons.js?v=5"></script>
-    <script src="js/app.js?v=5"></script>
+    <script src="js/theme-manager.js?v=6"></script>
+    <script src="js/audio.js?v=6"></script>
+    <script src="js/effects.js?v=6"></script>
+    <script src="js/drag-drop.js?v=6"></script>
+    <script src="js/quiz-engine.js?v=6"></script>
+    <script src="js/mechanisms.js?v=6"></script>
+    <script src="js/electrons.js?v=6"></script>
+    <script src="js/app.js?v=6"></script>
 </body>
 </html>

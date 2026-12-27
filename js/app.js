@@ -197,6 +197,9 @@ const showQuestion = async () => {
     flow.getAnimations().forEach(animation => animation.cancel());
     $('question-text').textContent = question.questionText.replace(/:\s*$/, '');
     $('second-go').hidden = !QuizEngine.isBack();
+    const [over, under] = question.conditions;
+    $('over-arrow').innerHTML = Mechanisms.formulaHtml(over);
+    $('under-arrow').innerHTML = Mechanisms.formulaHtml(under);
     say('');
     updateProgress();
     updateButtons();

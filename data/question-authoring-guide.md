@@ -37,6 +37,7 @@ Each question object must include the following fields:
 | `product` | Object | Details of the reaction product (see below) |
 | `reagents` | Array | List of available reagent options (see below) |
 | `correctReagents` | Array | List of reagent IDs that form the correct answer |
+| `conditions` | Array | Two short texts: above and below the reaction arrow (catalyst, solvent, heat, workup). One can be empty. Don't name a right card here |
 | `reactionType` | String | Classification of the reaction type |
 | `correctFeedback` | String | Message displayed for correct answers |
 | `incorrectFeedback` | String | A hint, shown when the player picks the same wrong cards again |
@@ -98,6 +99,7 @@ Every wrong card also needs a `whyNot`: at most 95 characters, naming the card a
     // Additional reagents...
   ],
   "correctReagents": ["benzaldehyde", "acetone"],
+  "conditions": ["NaOH (cat.)", "heat"],
   "reactionType": "Aldol Condensation",
   "correctFeedback": "Correct! This is an aldol condensation where benzaldehyde reacts with acetone under basic conditions (NaOH) to form 4-phenyl-3-buten-2-one, also known as benzalacetone.",
   "incorrectFeedback": "Incorrect. Look for the two starting materials, not the catalyst: a ketone that can form an enolate, and an aldehyde with no α-hydrogen for the enolate to attack.",

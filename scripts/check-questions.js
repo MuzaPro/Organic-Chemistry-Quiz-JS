@@ -47,6 +47,11 @@ const checkQuestions = (data) => {
         if (seenIds.has(question.id)) report('id is used twice');
         seenIds.add(question.id);
         
+        const conditions = question.conditions;
+        if (!Array.isArray(conditions) || conditions.length !== 2 || conditions.some(text => typeof text !== 'string')) {
+            report('conditions must be two texts: above and below the arrow (either can be empty)');
+        } else if (!conditions.some(Boolean)) report('conditions: say something above or below the arrow');
+        
         const reagents = question.reagents || [];
         const reagentIds = reagents.map(reagent => reagent.id);
         if (new Set(reagentIds).size !== reagentIds.length) report('the same reagent id appears twice');

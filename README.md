@@ -110,6 +110,7 @@ To add new questions to the quiz, edit the `data/questions.json` file:
      "reagents": [
        // List of reagent objects
      ],
+     "conditions": ["above the arrow", "below the arrow"],
      "correctReagents": ["reagent-id-1", "reagent-id-2"],
      "reactionType": "Reaction Type",
      "correctFeedback": "Correct answer feedback",
