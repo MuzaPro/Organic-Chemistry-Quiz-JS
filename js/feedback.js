@@ -13,8 +13,8 @@
 const Feedback = (() => {
     const PROJECT = 'organic-chemistry-quiz';
     // From the Supabase dashboard, under Connect. The publishable key is made to be public: all it can do is add feedback
-    const DATABASE = '';   // https://something.supabase.co
-    const KEY = '';        // sb_publishable_...
+    const DATABASE = 'https://tcjpcgupfcfjeepksooa.supabase.co';
+    const KEY = 'sb_publishable_9F0rxJnSwqOv4AtCM8MiPA_MMD0qsWz';
     
     const STORE = `feedback-${PROJECT}`;
     const TESTER = 'feedback-tester';
