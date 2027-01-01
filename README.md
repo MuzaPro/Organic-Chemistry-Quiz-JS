@@ -185,7 +185,7 @@ Reports are kept on the reviewer's device until the database confirms them, and 
 
 ### Where the reports go
 
-To one Supabase database that several projects can share; the `project` column tells them apart.
+To one Supabase database, `muza-projects`, that several projects can share; the `project` column tells them apart. Steps 1 and 2 are done; they are here in case the database ever has to be made again.
 
 1. In the Supabase dashboard, open the SQL Editor, paste `scripts/feedback-database.sql` and run it. Once, for all projects.
 2. Put the project address and the publishable key at the top of `js/feedback.js`. That key is made to be public: visitors can add feedback, but not read or change any. Never put a secret key there.
