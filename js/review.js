@@ -73,7 +73,7 @@ const Review = (() => {
         if (about?.question !== context.question) $('report-form').reset();
         about = context;
         $('report-about').textContent = `Question ${number(context.question)}: ${options.reactionName(context.question)}`;
-        $('report-from').hidden = Boolean(options.recall('name', ''));
+        $('report-from').hidden = Feedback.isTester() || Boolean(options.recall('name', ''));
         showReady();
         $('report').showModal();
         fitScreen();

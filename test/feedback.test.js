@@ -12,11 +12,12 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'js/feedback.js'), 'ut
     .replace(/DATABASE = '[^']*'/, "DATABASE = 'https://database.test'").replace(/KEY = '[^']*'/, "KEY = 'key'");
 
 // Open the page: the same storage each time, and a database that gives this answer
-const openPage = (storage, answer) => {
+const openPage = (storage, answer, { search = '', code = '' } = {}) => {
     const received = [];
     const events = {};
     const context = vm.createContext({
-        AbortSignal, clearTimeout,
+        AbortSignal, clearTimeout, URLSearchParams,
+        location: { search },
         console: { warn() {} },
         setTimeout: (fn) => { events.later = fn; return 1; },
         localStorage: { getItem: key => storage[key] ?? null, setItem: (key, value) => { storage[key] = value; } },
@@ -27,7 +28,7 @@ const openPage = (storage, answer) => {
             const status = answer();
             if (!status) throw new TypeError('Failed to fetch');
             received.push(JSON.parse(body));
-            return { ok: status < 300, status };
+            return { ok: status < 300, status, json: async () => ({ code }) };
         }
     });
     vm.runInContext(`${source}\nglobalThis.feedback = Feedback;`, context);
@@ -82,8 +83,28 @@ test('it is tried again by itself, and when the connection returns', async () =>
 });
 
 test('feedback that is in the database already counts as sent', async () => {
-    const page = openPage({}, () => 409);
+    const page = openPage({}, () => 409, { code: '23505' });
     page.feedback.add(report);
     await settle();
     assert.strictEqual(page.feedback.getWaiting().length, 0);
+    
+    // Any other conflict is a real failure
+    const other = openPage({}, () => 409, { code: '23503' });
+    other.feedback.add(report);
+    await settle();
+    assert.strictEqual(other.feedback.getWaiting().length, 1);
+});
+
+test('a personal link signs the feedback, also on later visits without it', async () => {
+    const storage = {};
+    openPage(storage, () => 201, { search: '?review&from=Dana-7k2x' });
+    const page = openPage(storage, () => 201, { search: '?review' });
+    page.feedback.add(report);
+    await settle();
+    assert.strictEqual(page.received[0].tester, 'dana-7k2x');
+    
+    const odd = openPage({}, () => 201, { search: '?from=<script>' });
+    odd.feedback.add(report);
+    await settle();
+    assert.strictEqual(odd.received[0].tester, null);
 });

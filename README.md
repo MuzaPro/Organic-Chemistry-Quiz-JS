@@ -185,11 +185,15 @@ Reports are kept on the reviewer's device until the database confirms them, and 
 
 ### Where the reports go
 
-To one Supabase table that several projects can share; the `project` column tells them apart.
+To one Supabase database that several projects can share; the `project` column tells them apart.
 
-1. In the Supabase dashboard, open the SQL Editor, paste `scripts/feedback-table.sql` and run it. Once, for all projects.
+1. In the Supabase dashboard, open the SQL Editor, paste `scripts/feedback-database.sql` and run it. Once, for all projects.
 2. Put the project address and the publishable key at the top of `js/feedback.js`. That key is made to be public: visitors can add feedback, but not read or change any. Never put a secret key there.
-3. Read the reports in the Table Editor, under `feedback`.
+3. Add each tester to the `testers` table, with a name and a background ("organic mechanisms", "electrochemistry"). They get a code.
+4. Send each tester a personal link: `?review&from=their-code`. Their reports are signed from then on, without a login.
+5. Read the reports in the Table Editor, under `feedback_overview`. Each one shows who wrote it and their background.
+
+Testers and feedback both have a `user_id`, empty for now. When a project gets real accounts (Supabase Auth), a login can be tied to a tester there, and feedback from someone who is logged in is linked by itself.
 
 While the address is empty, reports go out through the share menu of the phone, as a normal message.
 

@@ -1,11 +1,14 @@
 /**
  * Feedback
- * Sends feedback to one Supabase table that several projects can share (scripts/feedback-table.sql).
+ * Sends feedback to one Supabase database that several projects can share (scripts/feedback-database.sql).
  * Nothing in this file is about chemistry: copy it to another project and change PROJECT.
  *
  * Feedback is kept in the browser first and only counts as sent once the database has confirmed it.
  * Until then it is tried again: after a while, when the connection returns, and on the next visit.
  * Without a database, or when it can't be reached, it can go out as a normal message instead.
+ *
+ * A personal link (?from=code) says which tester it is. The code is remembered, so projects under the
+ * same address share it. There is nothing to log in to, and a code only signs feedback: it opens nothing.
  */
 const Feedback = (() => {
     const PROJECT = 'organic-chemistry-quiz';
@@ -14,10 +17,12 @@ const Feedback = (() => {
     const KEY = '';        // sb_publishable_...
     
     const STORE = `feedback-${PROJECT}`;
+    const TESTER = 'feedback-tester';
     const LONGEST_WAIT = 20000;   // milliseconds for one message to arrive
     const TRY_AGAIN = 30000;      // milliseconds after a failure
     
     const hasDatabase = Boolean(DATABASE && KEY);
+    let tester = null;         // the code from a personal link
     let list = [];             // all feedback given on this device: { row, sent }
     let sending = false;
     let timer = 0;
@@ -36,8 +41,10 @@ const Feedback = (() => {
             keepalive: true,   // finishes even if the page is closed
             signal: AbortSignal.timeout?.(LONGEST_WAIT)
         });
-        // 409: it is already there, but the answer got lost the first time
-        if (!response.ok && response.status !== 409) throw new Error(`Status ${response.status}`);
+        if (response.ok) return;
+        // 23505: it is already there, but the answer got lost the first time
+        const { code, message } = await response.json().catch(() => ({}));
+        if (code !== '23505') throw new Error(`Status ${response.status} ${message || ''}`);
     };
     
     /** Send everything that is waiting, one by one */
@@ -75,13 +82,13 @@ const Feedback = (() => {
      */
     const add = (row) => {
         const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-        list.push({ row: { id, project: PROJECT, written_at: new Date().toISOString(), ...row }, sent: false });
+        list.push({ row: { id, project: PROJECT, tester, written_at: new Date().toISOString(), ...row }, sent: false });
         save();
         sendWaiting();
     };
     
-    const asMessage = ({ title, problems, details, context, reviewer, link }) => [
-        title, problems, details, ...Object.entries(context).filter(([, text]) => text).map(([name, text]) => `${name}: ${text}`), reviewer && `From: ${reviewer}`, link
+    const asMessage = ({ title, problems, details, context, tester, reviewer, link }) => [
+        title, problems, details, ...Object.entries(context).filter(([, text]) => text).map(([name, text]) => `${name}: ${text}`), (reviewer || tester) && `From: ${reviewer || tester}`, link
     ].filter(Boolean).join('\n');
     
     /**
@@ -107,7 +114,13 @@ const Feedback = (() => {
     /** @param {Function} changed - called when something was sent, or couldn't be */
     const initialize = (changed) => {
         onChange = changed;
-        try { list = JSON.parse(localStorage.getItem(STORE)) || []; } catch { list = []; }
+        const code = new URLSearchParams(location.search).get('from')?.toLowerCase();
+        tester = /^[a-z0-9-]{4,40}$/.test(code) ? code : null;
+        try {
+            if (tester) localStorage.setItem(TESTER, tester);
+            else tester = localStorage.getItem(TESTER);
+            list = JSON.parse(localStorage.getItem(STORE)) || [];
+        } catch { /* private window */ }
         addEventListener('online', sendWaiting);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) sendWaiting(); });
         sendWaiting();
@@ -117,6 +130,7 @@ const Feedback = (() => {
         initialize, add, shareWaiting, hasDatabase,
         getWaiting,
         getFor: (item) => list.filter(({ row }) => row.item === item),
-        isSending: () => sending
+        isSending: () => sending,
+        isTester: () => Boolean(tester)
     };
 })();
