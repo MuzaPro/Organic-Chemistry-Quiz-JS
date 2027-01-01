@@ -65,6 +65,8 @@ organic-chemistry-quiz/
 │   ├── drag-drop.js        # Dragging and magnetic slots
 │   ├── effects.js          # Honeycomb wall, light and bursts
 │   ├── theme-manager.js    # Light and dark mode
+│   ├── review.js           # Review version, for friends who check the chemistry
+│   ├── feedback.js         # Sends their reports to a database
 │   └── audio.js            # Sound effects
 │
 ├── data/
@@ -168,6 +170,31 @@ The application supports touch interactions on mobile devices:
 - Edge (latest)
 - Mobile browsers (iOS Safari, Android Chrome)
 
+## Review Version
+
+**[Review the questions](https://muzapro.github.io/Organic-Chemistry-Quiz-JS/?review)**: the same game with `?review` in the address, for people who know chemistry.
+
+- Every question of a level comes up in order, and "Show answer" skips the guessing
+- "Report a problem" is on every screen: tap what is wrong, add a few words if needed, send
+- A report says by itself which question it is about, which cards were tried and which text was on screen
+- The last page of the lab notes also lists the texts players only see after a mistake
+- `?review=q12` opens question 12
+- Reviewing doesn't touch anyone's normal progress
+
+Reports are kept on the reviewer's device until the database confirms them, and are sent again after a lost connection or on the next visit.
+
+### Where the reports go
+
+To one Supabase table that several projects can share; the `project` column tells them apart.
+
+1. In the Supabase dashboard, open the SQL Editor, paste `scripts/feedback-table.sql` and run it. Once, for all projects.
+2. Put the project address and the publishable key at the top of `js/feedback.js`. That key is made to be public: visitors can add feedback, but not read or change any. Never put a secret key there.
+3. Read the reports in the Table Editor, under `feedback`.
+
+While the address is empty, reports go out through the share menu of the phone, as a normal message.
+
+For another project, copy `js/feedback.js` and change `PROJECT`.
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
@@ -202,6 +229,6 @@ Developed with ❤️ for chemistry students
 
 ### Quiz Behavior
 
-The quiz shows 5 questions per round. Up to three mistakes from earlier days come first, then reactions the player hasn't solved, then the ones solved longest ago. Only a right answer on the first try counts as solved. Level, topic, solved, missed and saved reactions are remembered in the player's own browser and never sent anywhere.
+The quiz shows 5 questions per round. Up to three mistakes from earlier days come first, then reactions the player hasn't solved, then the ones solved longest ago. Only a right answer on the first try counts as solved. Level, topic, solved, missed and saved reactions are remembered in the player's own browser and never sent anywhere. Only the review version sends something: the reports that reviewers write.
 
 Every wrong card needs a `whyNot` (at most 95 characters). To add electron pushing to a reaction, write one hint per arrow in `js/electrons.js`; the arrows themselves come from `js/mechanisms.js`.

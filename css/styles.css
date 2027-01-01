@@ -365,7 +365,7 @@ h1 .small { font-size: clamp(20px, 5vw, 34px); font-weight: 700; color: var(--ho
 .dial.small { width: 104px; }
 .dial.small .knob { font-size: 25px; }
 .knob b { font-weight: 400; padding-top: .16em; }
-.knob i { width: 1px; height: .95em; background: var(--ink-2); rotate: 32deg; }
+.knob i { flex: none; width: 1px; height: .95em; background: var(--ink-2); rotate: 32deg; }
 .dimple { position: absolute; inset: 0; rotate: var(--turn); transition: rotate .7s var(--spring); }
 .dimple::before { content: ""; position: absolute; left: 50%; top: 5%; width: 13%; aspect-ratio: 1; translate: -50%; border-radius: 50%; box-shadow: var(--press-s); background: var(--face); }
 
@@ -471,10 +471,10 @@ dialog.single[open] { grid-template-columns: minmax(0, 680px); }
 #saved .paper { min-height: 420px; overflow: auto; }
 #saved-empty { margin-top: 18px; font-size: 19px; max-width: 34ch; }
 #saved-list { list-style: none; padding: 0; margin-top: 12px; }
-#saved-list button { width: 100%; padding: 10px 4px; display: grid; text-align: left; border-bottom: 1.5px dashed #b9c6d1; }
-#saved-list button:hover b { color: #1464c0; }
-#saved-list b { font-size: 20px; line-height: 1.25; }
-#saved-list span { font-size: 15px; color: #56626e; }
+:is(#saved-list, #questions-list) button { width: 100%; padding: 10px 4px; display: grid; text-align: left; border-bottom: 1.5px dashed #b9c6d1; }
+:is(#saved-list, #questions-list) button:hover b { color: #1464c0; }
+:is(#saved-list, #questions-list) b { font-size: 20px; line-height: 1.25; }
+:is(#saved-list, #questions-list) span { font-size: 15px; color: #56626e; }
 
 #push:focus { outline: 0; }
 #push h3 { font: 700 21px/1.25 "Kalam", cursive; min-height: 1.25em; }
@@ -498,6 +498,43 @@ dialog.single[open] { grid-template-columns: minmax(0, 680px); }
 .spark, .ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; }
 .spark { width: 16px; height: 18px; background: linear-gradient(145deg, var(--hot-hi), var(--hot)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .ring { width: 156px; height: 156px; margin: -78px; border-radius: 40px; border: 5px solid var(--hot); }
+
+/* The review version (js/review.js) */
+.report-btn { display: flex; align-items: center; justify-content: center; gap: 9px; box-shadow: var(--raise-s), 0 0 0 2.5px var(--hot); }
+.report-btn svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--hot); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+dialog > .report-btn { width: fit-content; margin-top: 16px; font-family: "Jost", sans-serif; color: var(--ink); }
+.reviewing .ribbon { display: none; }
+/* Up to 28 questions in a row: smaller numbers, so both fit on the knob */
+.reviewing .dial .knob { font-size: 52px; }
+.reviewing .dial.small .knob { font-size: 20px; }
+.reviewing .console header { grid-template-columns: 156px 1fr 156px; }
+:is(.words, .written) h3 { margin-top: 20px; font: 600 18px/1.3 "Josefin Sans", sans-serif; }
+#questions-list ul { list-style: none; padding: 0; }
+#questions-list h3 { margin-top: 18px; font: 700 21px/1.3 "Kalam", cursive; text-transform: capitalize; color: #1464c0; }
+#questions .paper { overflow: auto; max-height: calc(100dvh - 120px); }
+#questions-close { margin-left: auto; }
+
+#report { font-family: "Jost", sans-serif; color: var(--ink); }
+#report[open] { grid-template-columns: minmax(0, 480px); }
+#report-form { display: grid; gap: 14px; padding: 22px; border-radius: 30px; background: var(--face); box-shadow: 0 34px 80px #0006; }
+#report header { display: flex; justify-content: space-between; gap: 12px; }
+#report .round { flex: none; }
+#report h2 { font: 600 25px/1.25 "Josefin Sans", sans-serif; }
+#report-about { color: var(--ink-2); line-height: 1.3; }
+.problems { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.problems label { position: relative; display: grid; cursor: pointer; }
+.problems input { position: absolute; opacity: 0; pointer-events: none; }
+.problems span {
+    display: grid; place-items: center; min-height: 46px; padding: 6px 8px; border-radius: 18px;
+    font-size: 16px; line-height: 1.15; text-align: center;
+    background: linear-gradient(145deg, var(--face-hi), var(--face-lo)); box-shadow: var(--raise-s);
+}
+.problems :checked + span { background: var(--face); box-shadow: var(--press-s), 0 0 0 2.5px var(--hot); font-weight: 500; }
+.problems :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 4px; }
+/* At least 16px, or an iPhone zooms in on the field */
+#report textarea, #report-from { width: 100%; padding: 11px 15px; border: 0; border-radius: 16px; background: var(--face); box-shadow: var(--press-s); color: inherit; font: 17px/1.35 "Jost", sans-serif; resize: none; }
+#report ::placeholder { color: var(--ink-2); opacity: 1; }
+#report-send { min-height: 50px; }
 
 #coil, .pager, .words { display: none; }
 
@@ -617,6 +654,29 @@ dialog.single[open] { grid-template-columns: minmax(0, 680px); }
     .pager .round { flex: none; width: 48px; height: 48px; }
     .pager .round:disabled { opacity: .35; }
     .pager .btn { min-width: 118px; height: 48px; padding: 0 16px; }
+
+    /* The review version has two rows of buttons: look and report, answer and go on */
+    .reviewing .console header { grid-template-columns: 1fr auto; }
+    .reviewing .console .actions { flex-wrap: wrap; }
+    .reviewing #notes-btn { order: -2; }
+    .console .report-btn { order: -1; flex: 1 0 calc(100% - 140px); }
+    .report-btn { padding-inline: 8px; white-space: nowrap; font-size: clamp(14px, 4.4vw, 17px); }
+    .reviewing .dial .knob { font-size: 25px; }
+    .reviewing .dial.small .knob { font-size: 12.5px; }
+    dialog > .report-btn { width: auto; margin: 0 14px max(14px, env(safe-area-inset-bottom)); }
+    dialog.single > .report-btn { margin: 12px 0 0; }
+    #report { overflow: auto; }
+    #report[open] { grid-template: none / minmax(0, 1fr); align-content: safe end; }
+    #report-form { padding: 18px 16px max(16px, env(safe-area-inset-bottom)); gap: 12px; border-radius: 28px 28px 0 0; }
+    .problems { gap: 9px; }
+    .problems span { min-height: 44px; font-size: 15.5px; }
+    #questions .paper { max-height: none; }
+}
+
+/* Narrow phones: keep the two rows of buttons of the review version */
+@media (max-width: 350px) {
+    .reviewing .console .btn { padding-inline: 10px; }
+    .report-btn { gap: 5px; }
 }
 
 /* Phones where the start screen would just miss fitting */

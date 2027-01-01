@@ -13,6 +13,7 @@ const QuizEngine = (() => {
     let position = 0;      // place in the queue
     let results = [];      // per question of the round: 'won' (right first time), 'helped' (right after a mistake) or 'missed'
     let tries = 0;         // wrong answers since the current question appeared
+    let once = false;      // a list: every question is asked one time only
     
     /** Load the question file, once */
     const loadBank = async () => {
@@ -61,12 +62,30 @@ const QuizEngine = (() => {
             solved.includes(id) ? 3 + solved.indexOf(id) : 1;
         round = shuffle(findQuestions(choice)).sort((a, b) => rank(a) - rank(b)).slice(0, QUESTIONS_PER_SESSION);
         shuffle(round);
+        begin(false);
+    };
+    
+    /** Go through all of these questions, in the order of the question file. For the review version */
+    const startList = async (choice) => {
+        await loadBank();
+        round = findQuestions(choice);
+        begin(true);
+    };
+    
+    const begin = (isList) => {
         // Shuffle each question's cards so the answer isn't given away by position
         round.forEach(question => shuffle(question.reagents));
         queue = round.map((_, i) => i);
+        once = isList;
         position = 0;
         tries = 0;
         results = [];
+    };
+    
+    /** In a list: go straight to one question */
+    const goTo = (id) => {
+        position = Math.max(0, round.findIndex(question => question.id === id));
+        tries = 0;
     };
     
     const getCurrentQuestion = () => round[queue[position]];
@@ -75,7 +94,7 @@ const QuizEngine = (() => {
     const isBack = () => position >= round.length;
     
     // Ask a missed question once more at the end of the round
-    const bringBack = () => { if (!isBack()) queue.push(queue[position]); };
+    const bringBack = () => { if (!once && !isBack()) queue.push(queue[position]); };
     
     /**
      * Check two reagents, in any order
@@ -127,6 +146,8 @@ const QuizEngine = (() => {
         loadBank,
         findQuestions,
         startRound,
+        startList,
+        goTo,
         checkAnswer,
         skip,
         nextQuestion,

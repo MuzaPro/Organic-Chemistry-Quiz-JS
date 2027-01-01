@@ -186,3 +186,18 @@ test('push the electrons: a hint for every arrow, and equal arrows count as equa
     assert.strictEqual(electrons.meaning('c1-h>c1-c2@30'), electrons.meaning('h-c1>c2'));
     assert.notStrictEqual(electrons.meaning('c-br>br@-34'), electrons.meaning('c-br>c'));
 });
+
+test('a list has every question that fits, in order, and never repeats one', async () => {
+    const engine = await startEngine(bank.questions, { level: 'core' });
+    await engine.startList({ level: 'core' });
+    const ids = bank.questions.filter(question => question.level === 'core').map(question => question.id);
+    assert.deepStrictEqual(Array.from(engine.getQuestions(), question => question.id), ids);
+    
+    engine.goTo(ids[7]);
+    assert.strictEqual(engine.getCurrentQuestion().id, ids[7]);
+    engine.goTo(ids[19]);
+    const { reagents, correctReagents } = engine.getCurrentQuestion();
+    engine.checkAnswer(reagents.map(({ id }) => id).filter(id => !correctReagents.includes(id)).slice(0, 2));
+    assert.strictEqual(engine.getRepeats().length, 0);
+    assert.ok(engine.isLast());
+});
